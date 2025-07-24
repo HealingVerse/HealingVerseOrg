@@ -1,0 +1,56 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 15
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Unity.XR.Interaction.Toolkit.Samples.StarterAssets", "Unity.XR.Interaction.Toolkit.Samples.StarterAssets.csproj", "{CFB7A2C3-7336-2EE9-4B2B-46757BD1C6D7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assembly-CSharp", "Assembly-CSharp.csproj", "{B864FA6B-3840-D128-2C61-C5CCB8AF6F3D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Unity.XR.Interaction.Toolkit.Samples.Hands", "Unity.XR.Interaction.Toolkit.Samples.Hands.csproj", "{079C793B-A933-486C-4378-BD07A7B632CF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Unity.XR.Hands.Samples.VisualizerSample", "Unity.XR.Hands.Samples.VisualizerSample.csproj", "{44F0E3C2-63A4-6564-B1D8-BE143B0886D0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Unity.XR.Hands.Samples.Gestures", "Unity.XR.Hands.Samples.Gestures.csproj", "{B94F6B29-13E3-B300-BA2B-D3868E9BFBF8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Unity.XR.Interaction.Toolkit.Samples.Hands.Editor", "Unity.XR.Interaction.Toolkit.Samples.Hands.Editor.csproj", "{D442AD52-79F6-0E58-6EBC-3E9CFF7891EB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Unity.XR.Interaction.Toolkit.Samples.StarterAssets.Editor", "Unity.XR.Interaction.Toolkit.Samples.StarterAssets.Editor.csproj", "{97A10E2D-E9A0-52F2-E886-3BCE6FF43736}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{CFB7A2C3-7336-2EE9-4B2B-46757BD1C6D7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CFB7A2C3-7336-2EE9-4B2B-46757BD1C6D7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CFB7A2C3-7336-2EE9-4B2B-46757BD1C6D7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CFB7A2C3-7336-2EE9-4B2B-46757BD1C6D7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B864FA6B-3840-D128-2C61-C5CCB8AF6F3D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B864FA6B-3840-D128-2C61-C5CCB8AF6F3D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B864FA6B-3840-D128-2C61-C5CCB8AF6F3D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B864FA6B-3840-D128-2C61-C5CCB8AF6F3D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{079C793B-A933-486C-4378-BD07A7B632CF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{079C793B-A933-486C-4378-BD07A7B632CF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{079C793B-A933-486C-4378-BD07A7B632CF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{079C793B-A933-486C-4378-BD07A7B632CF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{44F0E3C2-63A4-6564-B1D8-BE143B0886D0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{44F0E3C2-63A4-6564-B1D8-BE143B0886D0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{44F0E3C2-63A4-6564-B1D8-BE143B0886D0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{44F0E3C2-63A4-6564-B1D8-BE143B0886D0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B94F6B29-13E3-B300-BA2B-D3868E9BFBF8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B94F6B29-13E3-B300-BA2B-D3868E9BFBF8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B94F6B29-13E3-B300-BA2B-D3868E9BFBF8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B94F6B29-13E3-B300-BA2B-D3868E9BFBF8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D442AD52-79F6-0E58-6EBC-3E9CFF7891EB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D442AD52-79F6-0E58-6EBC-3E9CFF7891EB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D442AD52-79F6-0E58-6EBC-3E9CFF7891EB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D442AD52-79F6-0E58-6EBC-3E9CFF7891EB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{97A10E2D-E9A0-52F2-E886-3BCE6FF43736}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{97A10E2D-E9A0-52F2-E886-3BCE6FF43736}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{97A10E2D-E9A0-52F2-E886-3BCE6FF43736}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{97A10E2D-E9A0-52F2-E886-3BCE6FF43736}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
