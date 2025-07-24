@@ -61,13 +61,13 @@
     <Analyzer Include="D:\UnityEditor\6000.1.12f1\Editor\Data\Tools\Unity.SourceGenerators\Unity.UIToolkit.SourceGenerator.dll" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Library\PackageCache\com.unity.xr.hands@b137b9cef9d8\Editor\BaseXRHandsEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.xr.hands@b137b9cef9d8\Editor\OpenXR\ModifyAndroidManifest.cs" />
-    <Compile Include="Library\PackageCache\com.unity.xr.hands@b137b9cef9d8\Editor\XRHandTrackingEventsEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.xr.hands@b137b9cef9d8\Editor\XRHandSkeletonDriverEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.xr.hands@860f3562c229\Editor\BaseXRHandsEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.xr.hands@860f3562c229\Editor\OpenXR\ModifyAndroidManifest.cs" />
+    <Compile Include="Library\PackageCache\com.unity.xr.hands@860f3562c229\Editor\XRHandTrackingEventsEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.xr.hands@860f3562c229\Editor\XRHandSkeletonDriverEditor.cs" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Library\PackageCache\com.unity.xr.hands@b137b9cef9d8\Editor\Unity.XR.Hands.Editor.asmdef" />
+    <None Include="Library\PackageCache\com.unity.xr.hands@860f3562c229\Editor\Unity.XR.Hands.Editor.asmdef" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="UnityEngine">
