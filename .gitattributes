@@ -1,0 +1,41 @@
+# ==============================
+# Unity .gitattributes
+# ==============================
+
+# --- Unity 바이너리 파일 (줄바꿈 변환 금지) ---
+*.controller binary
+*.anim binary
+*.prefab binary
+*.unity binary
+*.asset binary
+*.mat binary
+*.cubemap binary
+*.physicMaterial binary
+*.guiskin binary
+
+# --- 모델, 텍스처, 오디오 파일 ---
+*.fbx binary
+*.obj binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.tga binary
+*.psd binary
+*.wav binary
+*.ogg binary
+*.mp3 binary
+
+# --- 스크립트 및 텍스트 파일 (줄바꿈은 자동 관리) ---
+*.cs text
+*.shader text
+*.txt text
+*.json text
+*.xml text
+*.asmdef text
+
+# --- Git이 병합 시 항상 바이너리 우선 (병합 충돌 방지) ---
+*.controller merge=binary
+*.anim merge=binary
+*.prefab merge=binary
+*.unity merge=binary
+*.asset merge=binary
