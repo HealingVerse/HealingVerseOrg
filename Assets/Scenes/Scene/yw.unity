@@ -1180,7 +1180,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4907938576651579925, guid: 1df6986c70fc95148821d53832beae9f, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4907938576651579926, guid: 1df6986c70fc95148821d53832beae9f, type: 3}
       propertyPath: destSpawnName
@@ -1931,6 +1931,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5116f9dd433d9e348b1dfd1db8704867, type: 3}
+--- !u!65 &1149485022 stripped
+BoxCollider:
+  m_CorrespondingSourceObject: {fileID: 4907938576651579927, guid: 1df6986c70fc95148821d53832beae9f, type: 3}
+  m_PrefabInstance: {fileID: 304374956}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1215566131
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1957,7 +1962,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3935753099468124772, guid: 6d3f2785a9108ce458f4f4f702b06a73, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.41
+      value: 3.41
       objectReference: {fileID: 0}
     - target: {fileID: 3935753099468124772, guid: 6d3f2785a9108ce458f4f4f702b06a73, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1997,7 +2002,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3935753099468124773, guid: 6d3f2785a9108ce458f4f4f702b06a73, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3935753099468124775, guid: 6d3f2785a9108ce458f4f4f702b06a73, type: 3}
       propertyPath: spawnName
@@ -2205,6 +2210,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4907938576651579930, guid: 1df6986c70fc95148821d53832beae9f, type: 3}
   m_PrefabInstance: {fileID: 1291668588}
   m_PrefabAsset: {fileID: 0}
+--- !u!65 &1291668594 stripped
+BoxCollider:
+  m_CorrespondingSourceObject: {fileID: 4907938576651579927, guid: 1df6986c70fc95148821d53832beae9f, type: 3}
+  m_PrefabInstance: {fileID: 1291668588}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1297796854
 GameObject:
   m_ObjectHideFlags: 0
@@ -2362,6 +2372,56 @@ MonoBehaviour:
   m_MinRegionArea: 2
   m_NavMeshData: {fileID: 23800000, guid: fae855a8b4aef4245aaefe163969bd44, type: 2}
   m_BuildHeightMesh: 0
+--- !u!1 &1357147548
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1357147550}
+  - component: {fileID: 1357147549}
+  m_Layer: 0
+  m_Name: TeleportController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1357147549
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1357147548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09d8b26c0487ebb40baa7cb4a6e01fed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  teleportTrigger1: {fileID: 1291668594}
+  teleportTrigger2: {fileID: 1149485022}
+  spawnPoint1: {fileID: 1597719706}
+  spawnPoint2: {fileID: 1215566132}
+  isTeleported1: 0
+  isTeleported2: 0
+--- !u!4 &1357147550
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1357147548}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 35.47686, y: 33.1, z: -3.0301}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1403429319
 GameObject:
   m_ObjectHideFlags: 0
@@ -2852,7 +2912,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3935753099468124772, guid: 6d3f2785a9108ce458f4f4f702b06a73, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.41
+      value: 3.41
       objectReference: {fileID: 0}
     - target: {fileID: 3935753099468124772, guid: 6d3f2785a9108ce458f4f4f702b06a73, type: 3}
       propertyPath: m_LocalPosition.z
@@ -4176,3 +4236,4 @@ SceneRoots:
   - {fileID: 910954703}
   - {fileID: 1650576654}
   - {fileID: 1095441866}
+  - {fileID: 1357147550}
