@@ -65,7 +65,7 @@ namespace Scene_Teleportation_Kit.Scripts.player
             if (playerPrefab != null)
             {
                 // ✅ 항상 맵 중앙(0,0,3)에서 시작
-                Vector3 startPosition = new Vector3(0, 0, 3);
+                Vector3 startPosition = new Vector3(418, 53, 444);
                 Instantiate(playerPrefab, startPosition, Quaternion.identity);
             }
         }
