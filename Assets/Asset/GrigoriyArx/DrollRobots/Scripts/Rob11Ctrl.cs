@@ -87,13 +87,13 @@ public class Rob11Ctrl : MonoBehaviour
         {
             if (Input.GetAxis("Vertical")>0.1)
             {
-                Debug.Log("Персонаж толкает объект: ");
+                Debug.Log("пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ: ");
                 anim.SetBool("Push", true);
                 setEmotion(6);
             }
             if (Input.GetAxis("Vertical") < 0.1)
             {
-                Debug.Log("Персонаж толкает объект: ");
+                Debug.Log("пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ: ");
                 anim.SetBool("Push", false);
                 resetEmo();
             }
@@ -281,7 +281,7 @@ public class Rob11Ctrl : MonoBehaviour
         }
         else
         {
-            Debug.LogError("Target Object не назначен!");
+            Debug.LogError("Target Object пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ!");
         }
     }
 
