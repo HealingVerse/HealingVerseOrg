@@ -17,7 +17,7 @@ public class NpcInteraction : MonoBehaviour
     public EmotionChanger emotionChanger;
     public InputActionProperty rightHandPrimaryButton;
 
-    public float maxInteractDistance = 4.0f;  // 이 거리 이내에서만 반응
+    public float maxInteractDistance = 3.0f;  // 이 거리 이내에서만 반응
 
     private int currentTargetIndex = 0;
     private bool isPaused = false;
@@ -74,7 +74,7 @@ public class NpcInteraction : MonoBehaviour
             wasBeingLookedAt = true;
 
             npcDialogBox.SetActive(true);
-            npcText.text = "힐링이 잘되고 있나?";
+            npcText.text = "안녕?";
             if (firstMeet)
             {
                 // 정지 애니메이션

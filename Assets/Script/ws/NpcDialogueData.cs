@@ -56,7 +56,7 @@ public class NpcDialogueData
         else
         {
             string joined = string.Join(", ", remaining);
-            return $"오늘 하루 [{joined}]\n콘텐츠가 남아 있어.\n하나 골라서 해보는 건 어때?";
+            return $"오늘 하루 [{joined}] 콘텐츠가 남아 있어.\n하나 골라서 해보는 건 어때?";
         }
     }
 
