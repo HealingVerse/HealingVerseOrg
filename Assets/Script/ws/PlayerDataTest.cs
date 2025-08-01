@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using System.Linq;
+using System;
 
 public class PlayerDataTest : MonoBehaviour
 {
@@ -11,17 +12,29 @@ public class PlayerDataTest : MonoBehaviour
     public double scoreEE = 0; // 정서적 소진 점수
     public double scoreCY = 0; // 냉소 점수
     public double scorePA = 0; // 직무 효능감 점수
-
+    private string userID = "익명";
     public bool HasCompletedContent(string content) => completedContents.Contains(content);
     public bool AllContentsCompleted() => completedContents.Count >= allContents.Count;
+
+    public void SetUserId(string id) { userID = id; }
+
+    public string GetUserId() { return userID; }
+
+    public void SetUserScore(double ee, double cy, double pa)
+    {
+        scoreEE = Math.Round(ee / 5, 2, MidpointRounding.AwayFromZero);
+        scoreCY = Math.Round(cy / 4, 2, MidpointRounding.AwayFromZero);
+        scorePA = Math.Round(pa / 6, 2, MidpointRounding.AwayFromZero);
+        CheckRecommendedContent();
+    }
 
     public void CheckRecommendedContent()
     {
         recommendedContents.Clear();
 
-        bool addMeditation = (scoreEE / 5 >= 3.71);
-        bool addAISession = (scoreCY / 4 >= 3.56);
-        bool addAchievementGame = (scorePA / 6 >= 3.98);
+        bool addMeditation = (scoreEE >= 3.71);
+        bool addAISession = (scoreCY >= 3.56);
+        bool addAchievementGame = (scorePA >= 3.98);
 
         if (addMeditation) recommendedContents.Add("명상");
         if (addAISession) recommendedContents.Add("AI 상담");

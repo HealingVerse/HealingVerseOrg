@@ -179,10 +179,10 @@ TextureImporter:
       name: Npc UI_3
       rect:
         serializedVersion: 2
-        x: 1118
-        y: 349
-        width: 213
-        height: 58
+        x: 744
+        y: 280
+        width: 258
+        height: 66
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
