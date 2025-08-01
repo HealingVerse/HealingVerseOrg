@@ -143,7 +143,7 @@ Transform:
   m_GameObject: {fileID: 2817318875846603598}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -3.23732, y: -0.85921, z: -3.24295}
+  m_LocalPosition: {x: -3, y: 0, z: -3}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -276,7 +276,7 @@ Transform:
   m_GameObject: {fileID: 4458460589313321534}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 2.76268, y: -0.85921, z: -3.24295}
+  m_LocalPosition: {x: 3, y: 0, z: -3}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -343,7 +343,7 @@ Transform:
   m_GameObject: {fileID: 5886735268237178684}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 2.76268, y: -0.85921, z: 2.75705}
+  m_LocalPosition: {x: 3, y: 0, z: 3}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -374,7 +374,7 @@ Transform:
   m_GameObject: {fileID: 7611923015907197496}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -3.23732, y: -0.85921, z: 2.75705}
+  m_LocalPosition: {x: -3, y: 0, z: 3}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -546,15 +546,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4592618355574810010, guid: 225c410353041e64fa20cd0de74081b0, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.23732
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4592618355574810010, guid: 225c410353041e64fa20cd0de74081b0, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.65921
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4592618355574810010, guid: 225c410353041e64fa20cd0de74081b0, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.24295
+      value: -3
       objectReference: {fileID: 0}
     - target: {fileID: 4592618355574810010, guid: 225c410353041e64fa20cd0de74081b0, type: 3}
       propertyPath: m_LocalRotation.w
@@ -665,7 +665,8 @@ MonoBehaviour:
   - {fileID: 4743833947792903138}
   moveSpeed: 0.3
   rotationSpeed: 5
-  arriveThreshold: 0.2
+  arriveThreshold: 1.15
+  lostDistance: 15
   npcDialogBox: {fileID: 1587756914156741811}
   robotColorManager: {fileID: 2232656152073669033}
   emotionChanger: {fileID: 7097194507291370587}

@@ -4,11 +4,11 @@ using TMPro;
 public class MainLobbyUIManager : MonoBehaviour
 {
     public static MainLobbyUIManager Instance;
-    public PlayerDataTest platerData;
+    public PlayerDataTest playerData;
     public GameObject lobbyUI;
     private TextMeshProUGUI lobbyText;
 
-    void Awake()
+    void Start()
     {
         if (Instance == null)
         {
@@ -18,16 +18,12 @@ public class MainLobbyUIManager : MonoBehaviour
         {
             Debug.LogWarning("Singleton Error");
         }
-    }
-
-    void Start()
-    {
         if (lobbyUI != null)
         {
             lobbyText = lobbyUI.GetComponentInChildren<TextMeshProUGUI>();
             // UI에 표시
-            string joined = string.Join(", ", platerData.recommendedContents);
-            lobbyText.text = $"{platerData.GetUserId()}님의 추천 콘텐츠 : [{joined}]";
+            string joined = string.Join(", ", playerData.recommendedContents);
+            lobbyText.text = $"{playerData.GetUserId()}님의 추천 콘텐츠 : [{joined}]";
         }
     }
 
@@ -37,8 +33,8 @@ public class MainLobbyUIManager : MonoBehaviour
         {
             lobbyUI.SetActive(true);
             // UI에 표시
-            string joined = string.Join(", ", platerData.recommendedContents);
-            lobbyText.text = $"{platerData.GetUserId()}님의 추천 콘텐츠 : [{joined}]";
+            string joined = string.Join(", ", playerData.recommendedContents);
+            lobbyText.text = $"{playerData.GetUserId()}님의 추천 콘텐츠 : [{joined}]";
             lobbyUI.SetActive(false);
         }
     }

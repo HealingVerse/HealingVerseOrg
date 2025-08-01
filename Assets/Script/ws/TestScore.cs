@@ -7,7 +7,7 @@ public class TestScore : MonoBehaviour
     public double testScorePA = 0; // 직무 효능감 점수
     public string testUserId;
     public PlayerDataTest playerData;
-    void Start()
+    void Awake()
     {
         playerData.SetUserId(testUserId);
         playerData.SetUserScore(testScoreEE, tsetScoreCY, testScorePA);
