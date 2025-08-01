@@ -42,11 +42,29 @@ namespace Scene_Teleportation_Kit.Scripts.teleport
             SceneManager.UnloadSceneAsync(currentScene);
         }
 
-        private void Teleport(Teleportable teleportable) {
+        private void Teleport(Teleportable teleportable)
+        {
             SpawnPoint spawnPoint = FindSpawnPoint(destSpawnName);
-            if (spawnPoint != null) {
+            if (spawnPoint != null)
+            {
                 teleportable.GetComponent<PlayerMovementTeleport>().TeleportTo(spawnPoint.transform);
             }
+
+            // ✅ 여기서 Teleportcontroller에 신호 보내기
+            Teleportcontroller controller = FindObjectOfType<Teleportcontroller>();
+            if (controller != null)
+            {
+                // 현재 트리거가 Teleporter1인지 Teleporter2인지 판별 필요
+                if (gameObject.name.Contains("1"))
+                {
+                    controller.setIsTeleported1True();
+                }
+                else
+                {
+                    controller.setIsTeleported2True();
+                }
+            }
+
             teleportable.canTeleport = true;
         }
 

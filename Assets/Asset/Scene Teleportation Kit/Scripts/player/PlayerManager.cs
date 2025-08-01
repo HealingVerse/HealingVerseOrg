@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+﻿/*using UnityEngine;
 
 namespace Scene_Teleportation_Kit.Scripts.player
 {
@@ -37,4 +37,38 @@ namespace Scene_Teleportation_Kit.Scripts.player
             return null;
         }
     }
+}*/
+
+using UnityEngine;
+
+namespace Scene_Teleportation_Kit.Scripts.player
+{
+    public class PlayerManager : MonoBehaviour
+    {
+        public GameObject playerPrefab;
+
+        public static PlayerManager Instance { get; private set; }
+
+        private void Awake()
+        {
+            if (Instance != null && Instance != this)
+            {
+                Destroy(gameObject);
+                return;
+            }
+            Instance = this;
+            DontDestroyOnLoad(gameObject);
+        }
+
+        void Start()
+        {
+            if (playerPrefab != null)
+            {
+                // ✅ 항상 맵 중앙(0,0,3)에서 시작
+                Vector3 startPosition = new Vector3(418, 53, 444);
+                Instantiate(playerPrefab, startPosition, Quaternion.identity);
+            }
+        }
+    }
 }
+
