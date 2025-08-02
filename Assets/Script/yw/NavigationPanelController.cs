@@ -1,16 +1,160 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class NavigationPanelController : MonoBehaviour
 {
+
+    //컴포넌트
+    public QuestionPanelController QuestionPanelController;
+    public Button nextButton;
+    public Button backButton;
+
+    //Toggle들
+    public Toggle[] toggles;
+
+    //section 별 포인트
+    private int EEPoint;
+    private int CYPoint;
+    private int PAPoint;
+
+    //설문 선택지 저장 배열
+    private int[] selectedPointArray;
+
+    //섹션 분할 변수
+    private int seperateSection;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        for(int i = 0; i < toggles.Length; i++)
+        {
+            int index = i;
+            toggles[i].isOn = false;
+            toggles[i].onValueChanged.AddListener((bool isOn) => OnToggleChanged(index, isOn));
+        }
+
+        EEPoint = 0;
+        CYPoint = 0;
+        PAPoint = 0;
+
+        selectedPointArray = new int[15];
+
+        for (int i = 0; i < selectedPointArray.Length; i++) selectedPointArray[i] = -1;
+
+        seperateSection = 1;
+
+        nextButton.onClick.AddListener(OnNextButtonClicked);
+        backButton.onClick.AddListener(OnBackButtonClicked);
     }
 
-    // Update is called once per frame
-    void Update()
+    public void OnNextButtonClicked()
     {
-        
+        QuestionPanelController.setText(true);
+        seperateSection++;
+        ClearAllToggles();
+        if (selectedPointArray[seperateSection - 1] != -1) { 
+            if(seperateSection >= 10)
+            {
+                toggles[6 - (selectedPointArray[seperateSection -1])].SetIsOnWithoutNotify(true);
+            }
+            else
+            {
+                toggles[selectedPointArray[seperateSection - 1]].SetIsOnWithoutNotify(true);
+            }
+        }
+    }
+
+    public void OnBackButtonClicked()
+    {
+        QuestionPanelController.setText(false);
+        seperateSection--;
+        ClearAllToggles();
+        if (selectedPointArray[seperateSection - 1] != -1)
+        {
+            if (seperateSection >= 10)
+            {
+                toggles[6 - (selectedPointArray[seperateSection - 1])].SetIsOnWithoutNotify(true);
+            }
+            else
+            {
+                toggles[selectedPointArray[seperateSection - 1]].SetIsOnWithoutNotify(true);
+            }
+        }
+    }
+
+    public void OnToggleChanged(int index, bool isOn)
+    {
+        int score = index;
+
+        if(isOn)
+        {
+
+            for (int i = 0; i < toggles.Length; i++)
+            {
+                if (i != index)
+                    toggles[i].SetIsOnWithoutNotify(false);
+            }
+
+
+            if (seperateSection >= 1 && seperateSection <= 5)
+            {
+                EEPoint += score;
+                selectedPointArray[seperateSection - 1] = score;
+            }
+
+            else if(seperateSection >= 6 && seperateSection <= 9)
+            {
+                CYPoint += score;
+                selectedPointArray[seperateSection - 1] = score;
+            }
+
+            else {
+                PAPoint += (6-score);
+                selectedPointArray[seperateSection - 1] = (6 - score);
+            }
+        }
+
+        else
+        {
+            if (seperateSection >= 1 && seperateSection <= 5)
+            {
+                EEPoint -= score;
+                selectedPointArray[seperateSection - 1] = -1;
+            }
+
+            else if (seperateSection >= 6 && seperateSection <= 9)
+            {
+                CYPoint -= score;
+                selectedPointArray[seperateSection - 1] = -1;
+
+            }
+
+            else
+            {
+                PAPoint -= (6-score);
+                selectedPointArray[seperateSection - 1] = -1;
+            }
+        }
+    }
+
+    private void ClearAllToggles()
+    {
+        for (int i = 0; i < toggles.Length; i++)
+        {
+            toggles[i].SetIsOnWithoutNotify(false); // 이벤트 호출 없이 상태만 해제
+        }
+    }
+
+    public int getEEPoint()
+    {
+        return EEPoint;
+    }
+    public int gCYEEPoint()
+    {
+        return CYPoint;
+    }
+    public int getPAPoint()
+    {
+        return PAPoint;
     }
 }
