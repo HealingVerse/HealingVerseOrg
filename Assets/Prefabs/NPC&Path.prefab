@@ -177,11 +177,11 @@ RectTransform:
   m_GameObject: {fileID: 3003293552794688104}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.05, y: 0.05, z: 0.01}
+  m_LocalScale: {x: 0.1, y: 0.1, z: 0.1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1394683653106866976}
-  m_Father: {fileID: 870294458877528951}
+  m_Father: {fileID: 7447866152113114587}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -312,6 +312,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 870294458877528951}
+  - {fileID: 4190272867453915240}
   - {fileID: 8295029998660215407}
   - {fileID: 2425825020222146496}
   - {fileID: 5663001343521733922}
@@ -606,10 +607,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 4592618355574810010, guid: 225c410353041e64fa20cd0de74081b0, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 4190272867453915240}
+    m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 3816680439377690400, guid: 225c410353041e64fa20cd0de74081b0, type: 3}
       insertIndex: -1
