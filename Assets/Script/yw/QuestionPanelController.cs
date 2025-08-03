@@ -33,21 +33,23 @@ public class QuestionPanelController : MonoBehaviour
         questionText.text = questions[currentQuestionIndex];
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
     public void setText(bool isNext)
     {
         if(isNext)
         {
+
+            if (currentQuestionIndex >= questions.Count - 1)
+                return;
+
             currentQuestionIndex++;
             questionText.text = questions[currentQuestionIndex];
         }
         else
         {
+
+            if (currentQuestionIndex <= 0)
+                return;
+
             currentQuestionIndex--;
             questionText.text = questions[currentQuestionIndex];
         }

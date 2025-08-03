@@ -49,7 +49,13 @@ public class NavigationPanelController : MonoBehaviour
 
     public void OnNextButtonClicked()
     {
+        if (seperateSection >= 15)
+        {
+            return;
+        }
+
         QuestionPanelController.setText(true);
+
         seperateSection++;
         ClearAllToggles();
         if (selectedPointArray[seperateSection - 1] != -1) { 
@@ -66,6 +72,12 @@ public class NavigationPanelController : MonoBehaviour
 
     public void OnBackButtonClicked()
     {
+
+        if (seperateSection <= 1)
+        {
+            return;
+        }
+
         QuestionPanelController.setText(false);
         seperateSection--;
         ClearAllToggles();
