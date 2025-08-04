@@ -266,7 +266,7 @@ Shader "Toon/TEM_CustomTerrain"
 			#pragma multi_compile_fragment _ _ADDITIONAL_LIGHT_SHADOWS
 			#pragma multi_compile _ _FORWARD_PLUS
 			#pragma multi_compile _ _LIGHT_LAYERS
-			#pragma multi_compile_local __ _ALPHATEST_ON
+			//#pragma multi_compile_local __ _ALPHATEST_ON
 			#pragma shader_feature_local _MASKMAP
 
 
@@ -825,7 +825,7 @@ Shader "Toon/TEM_CustomTerrain"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/LODCrossFade.hlsl"
             #endif
 
-			#pragma multi_compile_local __ _ALPHATEST_ON
+			//#pragma multi_compile_local __ _ALPHATEST_ON
 			#pragma shader_feature_local _MASKMAP
 
 
@@ -1135,7 +1135,7 @@ Shader "Toon/TEM_CustomTerrain"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/LODCrossFade.hlsl"
             #endif
 
-			#pragma multi_compile_local __ _ALPHATEST_ON
+			//#pragma multi_compile_local __ _ALPHATEST_ON
 			#pragma shader_feature_local _MASKMAP
 
 
@@ -1960,7 +1960,7 @@ Shader "Toon/TEM_CustomTerrain"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/LODCrossFade.hlsl"
             #endif
 
-			#pragma multi_compile_local __ _ALPHATEST_ON
+			//# pragma multi_compile_local __ _ALPHATEST_ON
 			#pragma shader_feature_local _MASKMAP
 
 
