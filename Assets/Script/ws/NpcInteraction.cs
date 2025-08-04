@@ -176,6 +176,7 @@ public class NpcInteraction : MonoBehaviour
 
         moveSpeed = 0.3f;
         transform.position = Vector3.MoveTowards(transform.position, target.position, moveSpeed * Time.deltaTime);
+        npcDialogBox.transform.position = transform.position + Vector3.up * 0.7f;
 
         // 애니메이션
         anim.SetFloat("Speed", 1f);
