@@ -327,11 +327,6 @@ PrefabInstance:
       addedObject: {fileID: 2016103262}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 64b2754a8e0c1f14cab0ef6d6b7abc77, type: 3}
---- !u!4 &298879448 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1979009485263865736, guid: 64b2754a8e0c1f14cab0ef6d6b7abc77, type: 3}
-  m_PrefabInstance: {fileID: 298879447}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &416001825
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -803,7 +798,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1063784799761666087, guid: ee1d914e3b08647e2afea64eff8eb76e, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -0.0069460054
+      value: -0.0041055493
       objectReference: {fileID: 0}
     - target: {fileID: 1151280678829024352, guid: ee1d914e3b08647e2afea64eff8eb76e, type: 3}
       propertyPath: m_IsActive
@@ -1306,7 +1301,7 @@ MonoBehaviour:
   m_SendPointerHoverToParent: 1
   m_MoveRepeatDelay: 0.5
   m_MoveRepeatRate: 0.1
-  m_XRTrackingOrigin: {fileID: 298879448}
+  m_XRTrackingOrigin: {fileID: 0}
   m_ActionsAsset: {fileID: -944628639613478452, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
   m_PointAction: {fileID: -1654692200621890270, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
   m_MoveAction: {fileID: -8784545083839296357, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
