@@ -5,9 +5,11 @@ public class NavigationPanelController : MonoBehaviour
 {
 
     //컴포넌트
+    public GameObject InventoryUI;
     public QuestionPanelController QuestionPanelController;
     public Button nextButton;
     public Button backButton;
+    public Button endButton;
 
     //Toggle들
     public Toggle[] toggles;
@@ -26,7 +28,10 @@ public class NavigationPanelController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        for(int i = 0; i < toggles.Length; i++)
+
+        endButton.gameObject.SetActive(false);
+
+        for (int i = 0; i < toggles.Length; i++)
         {
             int index = i;
             toggles[i].isOn = false;
@@ -45,6 +50,7 @@ public class NavigationPanelController : MonoBehaviour
 
         nextButton.onClick.AddListener(OnNextButtonClicked);
         backButton.onClick.AddListener(OnBackButtonClicked);
+        endButton.onClick.AddListener(OnEndButtonclicked);
     }
 
     public void OnNextButtonClicked()
@@ -92,6 +98,11 @@ public class NavigationPanelController : MonoBehaviour
                 toggles[selectedPointArray[seperateSection - 1]].SetIsOnWithoutNotify(true);
             }
         }
+    }
+
+    public void OnEndButtonclicked()
+    {
+        InventoryUI.SetActive(false);
     }
 
     public void OnToggleChanged(int index, bool isOn)
@@ -147,6 +158,15 @@ public class NavigationPanelController : MonoBehaviour
                 selectedPointArray[seperateSection - 1] = -1;
             }
         }
+
+        if (AllQuestionsAnswered())
+        {
+            endButton.gameObject.SetActive(true);
+        }
+        else
+        {
+            endButton.gameObject.SetActive(false);
+        }
     }
 
     private void ClearAllToggles()
@@ -155,6 +175,16 @@ public class NavigationPanelController : MonoBehaviour
         {
             toggles[i].SetIsOnWithoutNotify(false); // 이벤트 호출 없이 상태만 해제
         }
+    }
+
+    private bool AllQuestionsAnswered()
+    {
+        for (int i = 0; i < selectedPointArray.Length; i++)
+        {
+            if (selectedPointArray[i] == -1)
+                return false;
+        }
+        return true;
     }
 
     public int getEEPoint()
