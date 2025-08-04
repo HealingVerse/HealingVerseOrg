@@ -1,6 +1,6 @@
 using System;
 using System.Collections;
-using UnityEditor.Searcher;
+//using UnityEditor.Searcher;
 using UnityEngine;
 
 public class Teleportcontroller : MonoBehaviour
