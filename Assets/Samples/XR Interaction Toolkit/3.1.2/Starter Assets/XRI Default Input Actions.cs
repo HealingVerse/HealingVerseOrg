@@ -976,7 +976,7 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
                     ""name"": ""Activate"",
                     ""type"": ""Button"",
                     ""id"": ""0c0991c5-d329-4afc-8892-1076b440477c"",
-                    ""expectedControlType"": ""Button"",
+                    ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
@@ -2641,7 +2641,7 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
                     ""name"": ""Cancel"",
                     ""type"": ""Button"",
                     ""id"": ""448b396b-0885-4543-ac5a-8b3405da6791"",
-                    ""expectedControlType"": ""Button"",
+                    ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
@@ -2687,6 +2687,24 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
                     ""type"": ""PassThrough"",
                     ""id"": ""533aeb95-18b2-4a83-a69d-f6e0be72ff8a"",
                     ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""XRI Click and Submit"",
+                    ""type"": ""Button"",
+                    ""id"": ""e528cc4b-b374-4631-ab84-9fc733ca9c5f"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""XRI Cancel"",
+                    ""type"": ""Button"",
+                    ""id"": ""ae8fda13-76dd-4166-ab36-b5a2d7204e20"",
+                    ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
@@ -3075,6 +3093,50 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""Click"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""f8c58a6d-06a3-4d6f-b0c4-af3a8ca7abb6"",
+                    ""path"": ""<XRController>{LeftHand}/triggerButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""XRI Click and Submit"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""814a6a0c-cdc6-4111-8fed-03e57b4b6000"",
+                    ""path"": ""<XRController>{RightHand}/triggerButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""XRI Click and Submit"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""8009e58a-e66d-424a-85b0-4119625bcb75"",
+                    ""path"": ""<XRController>{LeftHand}/gripPressed"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""XRI Cancel"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""55163d6e-8e5c-4716-ad5f-e792ca1b0647"",
+                    ""path"": ""<XRController>{RightHand}/gripPressed"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""XRI Cancel"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -3584,6 +3646,8 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
         m_XRIUI_ScrollWheel = m_XRIUI.FindAction("ScrollWheel", throwIfNotFound: true);
         m_XRIUI_MiddleClick = m_XRIUI.FindAction("MiddleClick", throwIfNotFound: true);
         m_XRIUI_RightClick = m_XRIUI.FindAction("RightClick", throwIfNotFound: true);
+        m_XRIUI_XRIClickandSubmit = m_XRIUI.FindAction("XRI Click and Submit", throwIfNotFound: true);
+        m_XRIUI_XRICancel = m_XRIUI.FindAction("XRI Cancel", throwIfNotFound: true);
         // Touchscreen Gestures
         m_TouchscreenGestures = asset.FindActionMap("Touchscreen Gestures", throwIfNotFound: true);
         m_TouchscreenGestures_TapStartPosition = m_TouchscreenGestures.FindAction("Tap Start Position", throwIfNotFound: true);
@@ -5091,6 +5155,8 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
     private readonly InputAction m_XRIUI_ScrollWheel;
     private readonly InputAction m_XRIUI_MiddleClick;
     private readonly InputAction m_XRIUI_RightClick;
+    private readonly InputAction m_XRIUI_XRIClickandSubmit;
+    private readonly InputAction m_XRIUI_XRICancel;
     /// <summary>
     /// Provides access to input actions defined in input action map "XRI UI".
     /// </summary>
@@ -5134,6 +5200,14 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
         /// Provides access to the underlying input action "XRIUI/RightClick".
         /// </summary>
         public InputAction @RightClick => m_Wrapper.m_XRIUI_RightClick;
+        /// <summary>
+        /// Provides access to the underlying input action "XRIUI/XRIClickandSubmit".
+        /// </summary>
+        public InputAction @XRIClickandSubmit => m_Wrapper.m_XRIUI_XRIClickandSubmit;
+        /// <summary>
+        /// Provides access to the underlying input action "XRIUI/XRICancel".
+        /// </summary>
+        public InputAction @XRICancel => m_Wrapper.m_XRIUI_XRICancel;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -5184,6 +5258,12 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
             @RightClick.started += instance.OnRightClick;
             @RightClick.performed += instance.OnRightClick;
             @RightClick.canceled += instance.OnRightClick;
+            @XRIClickandSubmit.started += instance.OnXRIClickandSubmit;
+            @XRIClickandSubmit.performed += instance.OnXRIClickandSubmit;
+            @XRIClickandSubmit.canceled += instance.OnXRIClickandSubmit;
+            @XRICancel.started += instance.OnXRICancel;
+            @XRICancel.performed += instance.OnXRICancel;
+            @XRICancel.canceled += instance.OnXRICancel;
         }
 
         /// <summary>
@@ -5219,6 +5299,12 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
             @RightClick.started -= instance.OnRightClick;
             @RightClick.performed -= instance.OnRightClick;
             @RightClick.canceled -= instance.OnRightClick;
+            @XRIClickandSubmit.started -= instance.OnXRIClickandSubmit;
+            @XRIClickandSubmit.performed -= instance.OnXRIClickandSubmit;
+            @XRIClickandSubmit.canceled -= instance.OnXRIClickandSubmit;
+            @XRICancel.started -= instance.OnXRICancel;
+            @XRICancel.performed -= instance.OnXRICancel;
+            @XRICancel.canceled -= instance.OnXRICancel;
         }
 
         /// <summary>
@@ -6088,6 +6174,20 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnRightClick(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "XRI Click and Submit" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnXRIClickandSubmit(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "XRI Cancel" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnXRICancel(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Touchscreen Gestures" which allows adding and removing callbacks.
