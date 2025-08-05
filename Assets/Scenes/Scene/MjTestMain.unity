@@ -322,9 +322,29 @@ PrefabInstance:
       propertyPath: destinationScene
       value: 
       objectReference: {fileID: 102900000, guid: 5753e21a13eefb04a9284cbf9e369987, type: 3}
+    - target: {fileID: 2207280288384339288, guid: 1bd6e71e06a9c43449379a9a3cb29f8d, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207280288384339288, guid: 1bd6e71e06a9c43449379a9a3cb29f8d, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207280288384339288, guid: 1bd6e71e06a9c43449379a9a3cb29f8d, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 3665487470356915288, guid: 1bd6e71e06a9c43449379a9a3cb29f8d, type: 3}
       propertyPath: spawnName
       value: AiToMap
+      objectReference: {fileID: 0}
+    - target: {fileID: 3667606999924630553, guid: 1bd6e71e06a9c43449379a9a3cb29f8d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3667606999924630553, guid: 1bd6e71e06a9c43449379a9a3cb29f8d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -6.55
       objectReference: {fileID: 0}
     - target: {fileID: 3667606999924630554, guid: 1bd6e71e06a9c43449379a9a3cb29f8d, type: 3}
       propertyPath: spawnName
@@ -699,17 +719,21 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vr Part Origin
       objectReference: {fileID: 0}
+    - target: {fileID: 6139481403571075111, guid: d4328273b8527d547a0ed3e0581f1e49, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 11.24
+      objectReference: {fileID: 0}
     - target: {fileID: 7629187312965024006, guid: d4328273b8527d547a0ed3e0581f1e49, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 402.34433
+      value: 398.19
       objectReference: {fileID: 0}
     - target: {fileID: 7629187312965024006, guid: d4328273b8527d547a0ed3e0581f1e49, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 52.892
+      value: 54.045
       objectReference: {fileID: 0}
     - target: {fileID: 7629187312965024006, guid: d4328273b8527d547a0ed3e0581f1e49, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 446.05405
+      value: 456.17
       objectReference: {fileID: 0}
     - target: {fileID: 7629187312965024006, guid: d4328273b8527d547a0ed3e0581f1e49, type: 3}
       propertyPath: m_LocalRotation.w
@@ -2739,7 +2763,7 @@ PrefabInstance:
     - target: {fileID: 6814463676175026007, guid: 862cf775fdb5e8248b64c8380b80c580, type: 3}
       propertyPath: m_NavMeshData
       value: 
-      objectReference: {fileID: 23800000, guid: b0610358ed4c2524196c9b9f7a4599f8, type: 2}
+      objectReference: {fileID: 23800000, guid: 3947d02648b37f8419b1774ced58456c, type: 2}
     - target: {fileID: 6994514072422874971, guid: 862cf775fdb5e8248b64c8380b80c580, type: 3}
       propertyPath: m_IsActive
       value: 0
