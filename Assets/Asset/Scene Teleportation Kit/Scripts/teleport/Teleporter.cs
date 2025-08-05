@@ -43,7 +43,7 @@ namespace Scene_Teleportation_Kit.Scripts.teleport
             SceneManager.UnloadSceneAsync(currentScene);
         }
 
-        private void Teleport(Teleportable teleportable)
+        /*private void Teleport(Teleportable teleportable)
         {
             SpawnPoint spawnPoint = FindSpawnPoint(destSpawnName);
             if (spawnPoint != null)
@@ -64,6 +64,41 @@ namespace Scene_Teleportation_Kit.Scripts.teleport
                 {
                     controller.setIsTeleported2True();
                 }
+            }
+
+            teleportable.canTeleport = true;
+        }*/
+
+        private void Teleport(Teleportable teleportable)
+        {
+            // 1. 스폰 포인트 찾기
+            SpawnPoint spawnPoint = FindSpawnPoint(destSpawnName);
+            if (spawnPoint != null)
+            {
+                // 2. PlayerMovementTeleport 기반으로 텔레포트
+                PlayerMovementTeleport playerTeleport = teleportable.GetComponent<PlayerMovementTeleport>();
+                if (playerTeleport != null)
+                {
+                    playerTeleport.TeleportTo(spawnPoint.transform);
+                }
+                else
+                {
+                    Debug.LogError("[Teleporter] PlayerMovementTeleport가 " + teleportable.name + "에 없음!");
+                }
+            }
+            else
+            {
+                Debug.LogError("[Teleporter] 지정된 SpawnPoint(" + destSpawnName + ")를 찾을 수 없음!");
+            }
+
+            // ✅ 기존 Teleportcontroller 신호 처리 부분 유지
+            Teleportcontroller controller = FindObjectOfType<Teleportcontroller>();
+            if (controller != null)
+            {
+                if (gameObject.name.Contains("1"))
+                    controller.setIsTeleported1True();
+                else
+                    controller.setIsTeleported2True();
             }
 
             teleportable.canTeleport = true;
