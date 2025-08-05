@@ -2,13 +2,10 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using TMPro;
 
-public class NpcInteractionTest : MonoBehaviour
+public class NpcInteractionFollowPlayer : MonoBehaviour
 {
-    public Transform[] waypoints;
     public float moveSpeed = 0.3f;
     public float rotationSpeed = 5f;
-    public float arriveThreshold = 1.15f;
-    public float lostDistance = 15f;
 
     public GameObject npcDialogBox;         // 말풍선
     private TextMeshProUGUI npcText;        // 말풍선 안의 텍스트
@@ -18,14 +15,9 @@ public class NpcInteractionTest : MonoBehaviour
     public InputActionProperty rightHandPrimaryButton;
 
     public float maxInteractDistance = 3.0f;  // 이 거리 이내에서만 반응
-
-    private int currentTargetIndex = 0;
-    private bool isPaused = false;
     private bool wasBeingLookedAt = false;
     private bool firstMeet = true;
     private bool isTalking = false;
-    private Quaternion targetRotation;
-    private bool isRotating = false;
     public Transform PlayerTarget;
     public float followSpeed = 1.5f;     // 이동 속도
     public float followDistance = 1.5f;  // 카메라와의 거리 유지
@@ -45,20 +37,14 @@ public class NpcInteractionTest : MonoBehaviour
 
     void Update()
     {
-        if (npcDialogBox.activeSelf && !isRotating)
+        if (npcDialogBox.activeSelf)
         {
             RotateTowardCamera(); // 플레이어 쳐다보기
         }
         FaceBubbleToCamera(); // 말풍선은 항상 카메라 쪽
-        if (isTalking) return;
+        // if (isTalking) return;
         CheckForPlayerLook();
-        HandleRotation();
-
-        //if (!isPaused)
-        //{
-            //MoveAlongWaypoints();
         FollowPlayer();
-        //}
     }
 
     void CheckForPlayerLook()
@@ -80,7 +66,6 @@ public class NpcInteractionTest : MonoBehaviour
         if (isNowLooking && !wasBeingLookedAt)
         {
             // 처음 바라보는 순간
-            isPaused = true;
             wasBeingLookedAt = true;
 
             npcDialogBox.SetActive(true);
@@ -101,29 +86,19 @@ public class NpcInteractionTest : MonoBehaviour
             // 바라보고 있는 동안 → 키 입력 체크!
             if (Input.GetKeyDown(KeyCode.E))
             {
-                GetComponent<NpcDialogueManager>().StartDialogue();
+                GetComponent<NpcDialogueManagerFollowPlayer>().StartDialogue();
             }
             else if (rightHandPrimaryButton.action.WasPressedThisFrame())
             {
-                GetComponent<NpcDialogueManager>().StartDialogue();
+                GetComponent<NpcDialogueManagerFollowPlayer>().StartDialogue();
             }
         }
         else if (!isNowLooking && wasBeingLookedAt)
         {
             // 더 이상 안 바라볼 때
-            isPaused = false;
             wasBeingLookedAt = false;
             firstMeet = true;
 
-            /* 다시 목표 방향을 계산해 회전 시작
-            Vector3 dir = (waypoints[currentTargetIndex].position - transform.position).normalized;
-            Vector3 flatDir = new Vector3(dir.x, 0, dir.z);
-
-            if (flatDir.sqrMagnitude > 0.001f)
-            {
-                targetRotation = Quaternion.LookRotation(flatDir);
-                isRotating = true;
-            }*/
             // 카메라 쪽 다시 바라보도록 설정
             Vector3 dir = (PlayerTarget.position - transform.position).normalized;
             dir.y = 0;
@@ -183,95 +158,6 @@ public class NpcInteractionTest : MonoBehaviour
         {
             npcDialogBox.transform.position = transform.position + Vector3.up * 0.7f;
         }
-    }
-
-    void MoveAlongWaypoints()
-    {
-        if (waypoints.Length == 0) return;
-
-        resetEmo();
-
-        Transform target = waypoints[currentTargetIndex];
-
-        float distanceToTarget = Vector3.Distance(transform.position, target.position);
-
-        if (distanceToTarget < arriveThreshold)
-        {
-            // 도착 처리
-            transform.position = target.position; // 정확히 위치 정렬
-            moveSpeed = 0.01f;
-
-            // 회전 중단: 이미 도착했으므로 방향을 다시 잡을 필요 없음
-            currentTargetIndex = (currentTargetIndex + 1) % waypoints.Length;
-
-            // 다음 회전 방향 계산
-            Vector3 dir = (waypoints[currentTargetIndex].position - transform.position).normalized;
-            Vector3 flatDir = new Vector3(dir.x, 0, dir.z);
-
-            if (flatDir.sqrMagnitude > 0.001f)
-            {
-                targetRotation = Quaternion.LookRotation(flatDir);
-                isRotating = true;
-            }
-
-            anim.SetFloat("Speed", 0f);
-            anim.SetBool("Win", true);
-            setEmotion(1);
-            return;
-        }
-
-        if (Vector3.Distance(transform.position, waypoints[currentTargetIndex].position) > lostDistance)
-        {
-            Debug.LogWarning("NPC가 경로에서 이탈! 현재 타겟 재설정");
-            currentTargetIndex = FindNearestWaypointIndex();
-            // 다시 목표 방향을 계산해 회전 시작
-            Vector3 dir = (waypoints[currentTargetIndex].position - transform.position).normalized;
-            Vector3 flatDir = new Vector3(dir.x, 0, dir.z);
-
-            if (flatDir.sqrMagnitude > 0.001f)
-            {
-                targetRotation = Quaternion.LookRotation(flatDir);
-                isRotating = true;
-            }
-        }
-
-        moveSpeed = 0.3f;
-        transform.position = Vector3.MoveTowards(transform.position, target.position, moveSpeed * Time.deltaTime);
-        npcDialogBox.transform.position = transform.position + Vector3.up * 0.7f;
-
-        // 애니메이션
-        anim.SetFloat("Speed", 1f);
-        anim.SetFloat("Side", 0);
-        anim.SetFloat("run", 0);
-    }
-
-    void HandleRotation()
-    {
-        if (!isRotating) return;
-        transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * rotationSpeed);
-
-        if (Quaternion.Angle(transform.rotation, targetRotation) < 1f)
-        {
-            transform.rotation = targetRotation;
-            isRotating = false;
-        }
-    }
-
-    int FindNearestWaypointIndex()
-    {
-        float minDistance = float.MaxValue;
-        int nearestIndex = 0;
-
-        for (int i = 0; i < waypoints.Length; i++)
-        {
-            float dist = Vector3.Distance(transform.position, waypoints[i].position);
-            if (dist < minDistance)
-            {
-                minDistance = dist;
-                nearestIndex = i;
-            }
-        }
-        return nearestIndex;
     }
 
     void RotateTowardCamera()
