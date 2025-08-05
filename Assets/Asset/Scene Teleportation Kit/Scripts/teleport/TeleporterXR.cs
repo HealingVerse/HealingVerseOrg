@@ -46,28 +46,36 @@ namespace Scene_Teleportation_Kit.Scripts.teleport
 
         private void Teleport(Teleportable teleportable)
         {
-            // 1. 스폰 포인트 찾기
+            // 1. SpawnPoint 찾기
             SpawnPoint spawnPoint = FindSpawnPoint(destSpawnName);
-            if (spawnPoint != null)
+            if (spawnPoint == null)
             {
-                // 2. PlayerMovementTeleport 기반으로 텔레포트
-                XROrigin xrOrigin = teleportable.GetComponent<XROrigin>();
-                if (xrOrigin != null)
-                {
-                    xrOrigin.MoveCameraToWorldLocation(spawnPoint.transform.position);
-                }
-                else
-                {
-                    // XR Origin이 아닐 경우 기본 transform.position 사용
-                    teleportable.transform.position = spawnPoint.transform.position;
-                }
+                Debug.LogError("[TeleporterXR] SpawnPoint(" + destSpawnName + ") 찾을 수 없음!");
+                return;
+            }
+
+            // 2. XR Origin 가져오기
+            XROrigin xrOrigin = teleportable.GetComponent<XROrigin>();
+            if (xrOrigin != null)
+            {
+                // ✅ (a) 카메라 오프셋 계산
+                Vector3 cameraOffset = xrOrigin.Camera.transform.position - xrOrigin.transform.position;
+
+                // ✅ (b) SpawnPoint에서 offset을 빼서 새로운 XR Origin 위치 계산
+                Vector3 newOriginPos = spawnPoint.transform.position - cameraOffset;
+
+                // ✅ (c) XR Origin을 새 위치로 이동
+                xrOrigin.MoveCameraToWorldLocation(newOriginPos);
+
+                Debug.Log("[DEBUG] XR Origin Teleported → " + newOriginPos);
             }
             else
             {
-                Debug.LogError("[Teleporter] 지정된 SpawnPoint(" + destSpawnName + ")를 찾을 수 없음!");
+                // XR Origin이 아닐 경우 transform.position으로 이동
+                teleportable.transform.position = spawnPoint.transform.position;
             }
 
-            // ✅ 기존 Teleportcontroller 신호 처리 부분 유지
+            // 3. TeleportController 신호 유지
             Teleportcontroller controller = FindObjectOfType<Teleportcontroller>();
             if (controller != null)
             {
@@ -77,8 +85,10 @@ namespace Scene_Teleportation_Kit.Scripts.teleport
                     controller.setIsTeleported2True();
             }
 
+            // 4. 텔레포트 가능 상태 복구
             teleportable.canTeleport = true;
         }
+
 
         private SpawnPoint FindSpawnPoint(string spawnName) {
             SpawnPoint[] spawnPoints = FindObjectsOfType<SpawnPoint>();
