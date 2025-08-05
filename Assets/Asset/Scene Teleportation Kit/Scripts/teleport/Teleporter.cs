@@ -9,6 +9,7 @@ namespace Scene_Teleportation_Kit.Scripts.teleport
         public string destSpawnName;
 
         void OnTriggerEnter(Collider collider) {
+            Debug.Log("[Teleporter] Trigger entered by: " + collider.name);
             Teleportable teleportable = collider.GetComponent<Teleportable>();
             if (teleportable != null) {
                 OnEnter(teleportable);
@@ -47,7 +48,7 @@ namespace Scene_Teleportation_Kit.Scripts.teleport
             SpawnPoint spawnPoint = FindSpawnPoint(destSpawnName);
             if (spawnPoint != null)
             {
-                teleportable.GetComponent<PlayerMovementTeleport>().TeleportTo(spawnPoint.transform);
+                teleportable.GetComponent<VRPlayerTeleport>().TeleportTo(spawnPoint.transform);
             }
 
             // ✅ 여기서 Teleportcontroller에 신호 보내기
