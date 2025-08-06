@@ -270,6 +270,14 @@ PrefabInstance:
       propertyPath: teleportTrigger1
       value: 
       objectReference: {fileID: 2131505842}
+    - target: {fileID: 5293316334571697298, guid: dbedfd5c67c0f5b46ac74c89f6f05d93, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6071777048824953009, guid: dbedfd5c67c0f5b46ac74c89f6f05d93, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7070893064754970324, guid: dbedfd5c67c0f5b46ac74c89f6f05d93, type: 3}
       propertyPath: m_Name
       value: TeleportingTest
@@ -1094,6 +1102,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 688730484556167188, guid: d4328273b8527d547a0ed3e0581f1e49, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2492781254200729488, guid: d4328273b8527d547a0ed3e0581f1e49, type: 3}
       propertyPath: m_Name
       value: Vr Part
@@ -1145,6 +1157,10 @@ PrefabInstance:
     - target: {fileID: 7629187312965024006, guid: d4328273b8527d547a0ed3e0581f1e49, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7923234025933839451, guid: d4328273b8527d547a0ed3e0581f1e49, type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
