@@ -5,7 +5,7 @@ public class TestGPT : MonoBehaviour
 {
     public Button TestButton;
     public NLPManager NlpManager;
-    private string SttMessage = "gpt api에 대해서 설명해줘";
+    public string SttMessage;
 
     void Start()
     {
