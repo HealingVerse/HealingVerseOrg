@@ -11,6 +11,8 @@ GameObject:
   - component: {fileID: 8197063393688914117}
   - component: {fileID: 8089511487903041743}
   - component: {fileID: 7878017477878715367}
+  - component: {fileID: 4180596794383560985}
+  - component: {fileID: 7891124824347304515}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -64,3 +66,29 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerData: {fileID: 0}
   lobbyUI: {fileID: 0}
+--- !u!114 &4180596794383560985
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6626411278866434022}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 467fb89d0dd55403499a77aaa5c54f08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  npc: {fileID: 0}
+--- !u!114 &7891124824347304515
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6626411278866434022}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a4e09bca7264470b9007f5037d28ba7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ai: {fileID: 0}
