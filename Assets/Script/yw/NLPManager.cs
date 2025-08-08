@@ -30,7 +30,8 @@ public class NLPManager : MonoBehaviour
             "\\r\\n이 사용자는 K-MBI-GS 기준으로 정서적 소진 " + PlayerDataTest.scoreEE.ToString("0.00") + "점, 냉소 " + PlayerDataTest.scoreCY.ToString("0.00") + "점, 직무 효능감 " + PlayerDataTest.scorePA.ToString("0.00") + "점인 상태야" +
             "\\r\\n이 사용자에게 감정적 지지와 공감적인 피드백을 주고 앞선 수치와 기준을 고려해서 적절하게 대화해줘." +
             "\\r\\n상대방을 판단하지 말고, 친구처럼 편안하게 이야기해줘." +
-            "\\r\\n격식 차리지말고 편안하게 친구처럼 반말써도 돼\";";
+            "\\r\\n격식 차리지말고 편안하게 친구처럼 반말써도 돼." + 
+            "\\r\\n내용에 따라서 3~4 문장만 말해줬으면 좋겠어.\";";
         SendMessageToGPT(gptSetting, (response) =>
         {
             Debug.Log("GPT 응답: " + response);
