@@ -536,14 +536,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1016970811922963316}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.25, y: 0.97, z: 0.75}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.24999475, y: 0.9700008, z: 0.7500014}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8664825805505510004}
   - {fileID: 5045659353402835798}
-  m_Father: {fileID: 1979009485263865736}
+  m_Father: {fileID: 1490075774603513082}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1956268627994835479
 MonoBehaviour:
@@ -2546,6 +2546,7 @@ MonoBehaviour:
   nextButton: {fileID: 8987891192377122853}
   backButton: {fileID: 3115409421290446566}
   endButton: {fileID: 7874909656246251882}
+  playerData: {fileID: 0}
   toggles:
   - {fileID: 4360236459344177060}
   - {fileID: 3769355113456464098}
@@ -3061,15 +3062,15 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3523628474245135857}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 2.76}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 2.760009}
   m_LocalScale: {x: 0.0025, y: 0.0025, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7139443751913334829}
   - {fileID: 4807084846814031798}
   - {fileID: 6973830915376895453}
-  m_Father: {fileID: 1979009485263865736}
+  m_Father: {fileID: 1490075774603513082}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -6651,8 +6652,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1490075774603513082}
-  - {fileID: 8744889031665506422}
-  - {fileID: 5302653033222655027}
   m_Father: {fileID: 3116747027568555001}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &7359184005326491676
@@ -9392,6 +9391,8 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1231840428658274578}
+  - {fileID: 8744889031665506422}
+  - {fileID: 5302653033222655027}
   - {fileID: 2193522195107312717}
   - {fileID: 756744072745583206}
   m_Father: {fileID: 1979009485263865736}
