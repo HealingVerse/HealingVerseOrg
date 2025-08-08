@@ -12,7 +12,7 @@ public class PlayerDataTest : MonoBehaviour
     public double scoreEE = 0; // 정서적 소진 점수
     public double scoreCY = 0; // 냉소 점수
     public double scorePA = 0; // 직무 효능감 점수
-    private string userID = "익명";
+    private string userID = "코드부기";
     public bool HasCompletedContent(string content) => completedContents.Contains(content);
     public bool AllContentsCompleted() => completedContents.Count >= allContents.Count;
 

@@ -7,7 +7,7 @@ public class TriggerVR : MonoBehaviour
     public TeleportationProvider teleportProvider;
     public Transform spawnPoint;
 
-    private bool isCooldown = false;   // Áßº¹ ¹æÁö ÇÃ·¡±×
+    private bool isCooldown = false;   // ì¤‘ë³µ ë°©ì§€ í”Œë˜ê·¸
     private Collider triggerCollider;
 
     private void Awake()
@@ -17,13 +17,13 @@ public class TriggerVR : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (isCooldown) return; // Äğ´Ù¿î ÁßÀÌ¸é ¹«½Ã
+        if (isCooldown) return; // ì¿¨ë‹¤ìš´ ì¤‘ì´ë©´ ë¬´ì‹œ
 
         if (other.CompareTag("Player"))
         {
             if (teleportProvider == null || spawnPoint == null) return;
 
-            isCooldown = true; // Äğ´Ù¿î ½ÃÀÛ
+            isCooldown = true; // ì¿¨ë‹¤ìš´ ì‹œì‘
 
             TeleportRequest request = new TeleportRequest
             {
@@ -32,21 +32,48 @@ public class TriggerVR : MonoBehaviour
             };
 
             teleportProvider.QueueTeleportRequest(request);
-            Debug.Log("[TriggerVR] ÅÚ·¹Æ÷Æ® ½ÇÇà ¡æ " + spawnPoint.position);
+            Debug.Log("[TriggerVR] í…”ë ˆí¬íŠ¸ ì‹¤í–‰ â†’ " + spawnPoint.position);
 
-            // Trigger ºñÈ°¼ºÈ­ ÈÄ 3ÃÊ µÚ ÀçÈ°¼ºÈ­
+            switch (spawnPoint.name)
+            {
+                case "SpawnAI":
+                    BGMManager.Instance.ChangeBGM(1);
+                    MainLobbyUIManager.Instance.HideLobbyUI();
+                    AIManager.Instance.ShowAi();
+                    break;
+                case "SpawnWalk":
+                    BGMManager.Instance.ChangeBGM(2);
+                    MainLobbyUIManager.Instance.HideLobbyUI();
+                    break;
+                case "SpawnMeditation":
+                    BGMManager.Instance.ChangeBGM(2);
+                    MainLobbyUIManager.Instance.HideLobbyUI();
+                    break;
+                case "SpawnGame":
+                    BGMManager.Instance.ChangeBGM(2);
+                    MainLobbyUIManager.Instance.HideLobbyUI();
+                    break;
+                case "SpawnArea":
+                    BGMManager.Instance.ChangeBGM(0);
+                    MainLobbyUIManager.Instance.ShowLobbyUI();
+                    AIManager.Instance.HideAi();
+                    break;
+                default:
+                    break;
+            }
+
+            // Trigger ë¹„í™œì„±í™” í›„ 3ì´ˆ ë’¤ ì¬í™œì„±í™”
             StartCoroutine(ReactivateTrigger(3f));
         }
     }
 
     private IEnumerator ReactivateTrigger(float delay)
     {
-        triggerCollider.enabled = false;  // Trigger ºñÈ°¼ºÈ­
-        Debug.Log("[TriggerVR] Trigger ºñÈ°¼ºÈ­ (Äğ´Ù¿î ½ÃÀÛ)");
+        triggerCollider.enabled = false;  // Trigger ë¹„í™œì„±í™”
+        Debug.Log("[TriggerVR] Trigger ë¹„í™œì„±í™” (ì¿¨ë‹¤ìš´ ì‹œì‘)");
         yield return new WaitForSeconds(delay);
-        triggerCollider.enabled = true;   // Trigger ´Ù½Ã È°¼ºÈ­
-        isCooldown = false;               // Äğ´Ù¿î ÇØÁ¦
-        Debug.Log("[TriggerVR] Trigger ´Ù½Ã È°¼ºÈ­µÊ");
+        triggerCollider.enabled = true;   // Trigger ë‹¤ì‹œ í™œì„±í™”
+        isCooldown = false;               // ì¿¨ë‹¤ìš´ í•´ì œ
+        Debug.Log("[TriggerVR] Trigger ë‹¤ì‹œ í™œì„±í™”ë¨");
     }
 }
-

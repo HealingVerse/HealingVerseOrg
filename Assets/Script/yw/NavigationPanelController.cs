@@ -4,25 +4,25 @@ using UnityEngine.UI;
 public class NavigationPanelController : MonoBehaviour
 {
 
-    //ÄÄÆ÷³ÍÆ®
+    //ì»´í¬ë„ŒíŠ¸
     public GameObject InventoryUI;
     public QuestionPanelController QuestionPanelController;
     public Button nextButton;
     public Button backButton;
     public Button endButton;
-
-    //Toggleµé
+    public PlayerDataTest playerData;
+    //Toggleë“¤
     public Toggle[] toggles;
 
-    //section º° Æ÷ÀÎÆ®
+    //section ë³„ í¬ì¸íŠ¸
     private int EEPoint;
     private int CYPoint;
     private int PAPoint;
 
-    //¼³¹® ¼±ÅÃÁö ÀúÀå ¹è¿­
+    //ì„¤ë¬¸ ì„ íƒì§€ ì €ì¥ ë°°ì—´
     private int[] selectedPointArray;
 
-    //¼½¼Ç ºĞÇÒ º¯¼ö
+    //ì„¹ì…˜ ë¶„í•  ë³€ìˆ˜
     private int seperateSection;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -103,6 +103,7 @@ public class NavigationPanelController : MonoBehaviour
     public void OnEndButtonclicked()
     {
         InventoryUI.SetActive(false);
+        playerData.SetUserScore(EEPoint, CYPoint, PAPoint);
     }
 
     public void OnToggleChanged(int index, bool isOn)
@@ -173,7 +174,7 @@ public class NavigationPanelController : MonoBehaviour
     {
         for (int i = 0; i < toggles.Length; i++)
         {
-            toggles[i].SetIsOnWithoutNotify(false); // ÀÌº¥Æ® È£Ãâ ¾øÀÌ »óÅÂ¸¸ ÇØÁ¦
+            toggles[i].SetIsOnWithoutNotify(false); // ì´ë²¤íŠ¸ í˜¸ì¶œ ì—†ì´ ìƒíƒœë§Œ í•´ì œ
         }
     }
 
@@ -185,18 +186,5 @@ public class NavigationPanelController : MonoBehaviour
                 return false;
         }
         return true;
-    }
-
-    public int getEEPoint()
-    {
-        return EEPoint;
-    }
-    public int gCYEEPoint()
-    {
-        return CYPoint;
-    }
-    public int getPAPoint()
-    {
-        return PAPoint;
     }
 }
