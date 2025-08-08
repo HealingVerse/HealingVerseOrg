@@ -13,17 +13,17 @@ public class NLPManager : MonoBehaviour
     private List<RequestMessage> conversationHistory = new List<RequestMessage>();
     public PlayerDataTest PlayerDataTest;
 
-    private void Awake()
+    public void StartNlp()
     {
         APIKey apiKeyManager = new APIKey();
         apiKey = apiKeyManager.GetGPTKey();
-        gptSetting = "\"³Ê´Â µû¶æÇÏ°í °ø°¨ ´É·ÂÀÌ ¶Ù¾î³­ Á¤½Å°Ç°­ »ó´ã»ç¾ß. " +
-            "\\r\\nÁö±İºÎÅÍ VR È¯°æ¿¡¼­ " + PlayerDataTest.GetUserId() + "¶ó´Â »ç¿ëÀÚÀÇ ¹ø¾Æ¿ô Áõ»óÀ» »ó´ãÇÏ°Ô µÉ °Å¾ß." +
-            "\\r\\n¿ì¸®µéÀº ¼³¹®À» ÅëÇØ ÀÌ»ç¶÷ÀÇ ¹ø¾Æ¿ô ¼öÄ¡¸¦ ÃøÁ¤Çß°í Á¤¼­Àû ¼ÒÁø(EE) : 3.71Á¡ ÀÌ»ó, ³Ã¼Ò(CY) : 3.56Á¡ ÀÌ»ó, Á÷¹« È¿´É°¨(PA) : 3.98Á¡ ÀÌ»óÀÌ¸é °¢ ¼½ÅÍ º°·Î ¹ø¾Æ¿ô À§Çè»óÅÂ¶ó°í ÇÒ ¼ö ÀÖ¾î." +
-            "\\r\\nÀÌ »ç¿ëÀÚ´Â K-MBI-GS ±âÁØÀ¸·Î Á¤¼­Àû ¼ÒÁø " + PlayerDataTest.scoreEE.ToString("0.00")+ "Á¡, ³Ã¼Ò " + PlayerDataTest.scoreCY.ToString("0.00") + "Á¡, Á÷¹« È¿´É°¨ " + PlayerDataTest.scorePA.ToString("0.00") + "Á¡ÀÎ »óÅÂ¾ß" +
-            "\\r\\nÀÌ »ç¿ëÀÚ¿¡°Ô °¨Á¤Àû ÁöÁö¿Í °ø°¨ÀûÀÎ ÇÇµå¹éÀ» ÁÖ°í ¾Õ¼± ¼öÄ¡¿Í ±âÁØÀ» °í·ÁÇØ¼­ ÀûÀıÇÏ°Ô ´ëÈ­ÇØÁà." +
-            "\\r\\n»ó´ë¹æÀ» ÆÇ´ÜÇÏÁö ¸»°í, Ä£±¸Ã³·³ Æí¾ÈÇÏ°Ô ÀÌ¾ß±âÇØÁà." +
-            "\\r\\n°İ½Ä Â÷¸®Áö¸»°í Æí¾ÈÇÏ°Ô Ä£±¸Ã³·³ ¹İ¸»½áµµ µÅ\";";
+        gptSetting = "\"ë„ˆëŠ” ë”°ëœ»í•˜ê³  ê³µê° ëŠ¥ë ¥ì´ ë›°ì–´ë‚œ ì •ì‹ ê±´ê°• ìƒë‹´ì‚¬ì•¼. " +
+            "\\r\\nì§€ê¸ˆë¶€í„° VR í™˜ê²½ì—ì„œ " + PlayerDataTest.GetUserId() + "ë¼ëŠ” ì‚¬ìš©ìì˜ ë²ˆì•„ì›ƒ ì¦ìƒì„ ìƒë‹´í•˜ê²Œ ë  ê±°ì•¼." +
+            "\\r\\nìš°ë¦¬ë“¤ì€ ì„¤ë¬¸ì„ í†µí•´ ì´ì‚¬ëŒì˜ ë²ˆì•„ì›ƒ ìˆ˜ì¹˜ë¥¼ ì¸¡ì •í–ˆê³  ì •ì„œì  ì†Œì§„(EE) : 3.71ì  ì´ìƒ, ëƒ‰ì†Œ(CY) : 3.56ì  ì´ìƒ, ì§ë¬´ íš¨ëŠ¥ê°(PA) : 3.98ì  ì´ìƒì´ë©´ ê° ì„¹í„° ë³„ë¡œ ë²ˆì•„ì›ƒ ìœ„í—˜ìƒíƒœë¼ê³  í•  ìˆ˜ ìˆì–´." +
+            "\\r\\nì´ ì‚¬ìš©ìëŠ” K-MBI-GS ê¸°ì¤€ìœ¼ë¡œ ì •ì„œì  ì†Œì§„ " + PlayerDataTest.scoreEE.ToString("0.00")+ "ì , ëƒ‰ì†Œ " + PlayerDataTest.scoreCY.ToString("0.00") + "ì , ì§ë¬´ íš¨ëŠ¥ê° " + PlayerDataTest.scorePA.ToString("0.00") + "ì ì¸ ìƒíƒœì•¼" +
+            "\\r\\nì´ ì‚¬ìš©ìì—ê²Œ ê°ì •ì  ì§€ì§€ì™€ ê³µê°ì ì¸ í”¼ë“œë°±ì„ ì£¼ê³  ì•ì„  ìˆ˜ì¹˜ì™€ ê¸°ì¤€ì„ ê³ ë ¤í•´ì„œ ì ì ˆí•˜ê²Œ ëŒ€í™”í•´ì¤˜." +
+            "\\r\\nìƒëŒ€ë°©ì„ íŒë‹¨í•˜ì§€ ë§ê³ , ì¹œêµ¬ì²˜ëŸ¼ í¸ì•ˆí•˜ê²Œ ì´ì•¼ê¸°í•´ì¤˜." +
+            "\\r\\nê²©ì‹ ì°¨ë¦¬ì§€ë§ê³  í¸ì•ˆí•˜ê²Œ ì¹œêµ¬ì²˜ëŸ¼ ë°˜ë§ì¨ë„ ë¼\";";
     }
 
     public void SendMessageToGPT(string sttMessage, System.Action<string> onResponse)
@@ -62,7 +62,7 @@ public class NLPManager : MonoBehaviour
             string rawJson = request.downloadHandler.text;
             string parsedResponse = ResponseParse(rawJson);
 
-            // GPT ÀÀ´äµµ È÷½ºÅä¸®¿¡ Ãß°¡
+            // GPT ì‘ë‹µë„ íˆìŠ¤í† ë¦¬ì— ì¶”ê°€
             conversationHistory.Add(new RequestMessage { role = "assistant", content = parsedResponse });
 
             callback?.Invoke(parsedResponse);
@@ -70,7 +70,7 @@ public class NLPManager : MonoBehaviour
         else
         {
             Debug.LogError("[GPT] API Error: " + request.error);
-            callback?.Invoke("API È£Ãâ ½ÇÆĞ");
+            callback?.Invoke("API í˜¸ì¶œ ì‹¤íŒ¨");
         }
     }
 
@@ -83,7 +83,7 @@ public class NLPManager : MonoBehaviour
         }
         catch
         {
-            return "ÀÀ´ä ÆÄ½Ì ½ÇÆĞ";
+            return "ì‘ë‹µ íŒŒì‹± ì‹¤íŒ¨";
         }
     }
 }
