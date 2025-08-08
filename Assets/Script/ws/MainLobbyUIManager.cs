@@ -16,6 +16,7 @@ public class MainLobbyUIManager : MonoBehaviour
         }
         else
         {
+            Destroy(gameObject);
             Debug.LogWarning("Singleton Error");
         }
         if (lobbyUI != null)

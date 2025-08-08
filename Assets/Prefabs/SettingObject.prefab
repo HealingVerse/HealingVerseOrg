@@ -1503,6 +1503,7 @@ MonoBehaviour:
   bgmSource: {fileID: 2967689801943320128}
   bgmClips:
   - {fileID: 8300000, guid: f4baef88c7ae14904bf37109fa31036d, type: 3}
+  - {fileID: 8300000, guid: 5ee0875f1c5d24c208ad22e3eac48600, type: 3}
   - {fileID: 8300000, guid: b969b25aad1664d0cb28bf68cd511c73, type: 3}
   volumeSlider: {fileID: 4725616599138883125}
 --- !u!82 &2967689801943320128
