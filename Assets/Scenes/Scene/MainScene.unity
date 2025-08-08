@@ -1068,6 +1068,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8089511487903041743, guid: 9601f7f54fc694a2e99f6d9aca035bad, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8089511487903041743, guid: 9601f7f54fc694a2e99f6d9aca035bad, type: 3}
       propertyPath: playerData
       value: 
       objectReference: {fileID: 1412318463}
@@ -2234,6 +2238,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 178331010623563878, guid: 64b2754a8e0c1f14cab0ef6d6b7abc77, type: 3}
+      propertyPath: m_MoveSpeed
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 351352628980144084, guid: 64b2754a8e0c1f14cab0ef6d6b7abc77, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -2266,6 +2274,10 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1956268627994835479, guid: 64b2754a8e0c1f14cab0ef6d6b7abc77, type: 3}
+      propertyPath: playerData
+      value: 
+      objectReference: {fileID: 1412318463}
     - target: {fileID: 1979009485263865736, guid: 64b2754a8e0c1f14cab0ef6d6b7abc77, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0.2
@@ -2364,7 +2376,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7040504688132271358, guid: 64b2754a8e0c1f14cab0ef6d6b7abc77, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0.0031246669
+      value: 0.0006469773
       objectReference: {fileID: 0}
     - target: {fileID: 9000402826506820835, guid: 64b2754a8e0c1f14cab0ef6d6b7abc77, type: 3}
       propertyPath: m_AnchorMax.x
@@ -2911,10 +2923,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 27609462051098389, guid: 018c3bf51d7a243de81aaae8e75a93bd, type: 3}
+      propertyPath: m_Height
+      value: 0.5
+      objectReference: {fileID: 0}
     - target: {fileID: 1081373203779349134, guid: 018c3bf51d7a243de81aaae8e75a93bd, type: 3}
       propertyPath: PlayerTarget
       value: 
       objectReference: {fileID: 1600111437}
+    - target: {fileID: 1081373203779349134, guid: 018c3bf51d7a243de81aaae8e75a93bd, type: 3}
+      propertyPath: rightHandPrimaryButton.m_Reference
+      value: 
+      objectReference: {fileID: 4082941254493219820, guid: c348712bda248c246b8c49b3db54643f, type: 3}
+    - target: {fileID: 1081373203779349134, guid: 018c3bf51d7a243de81aaae8e75a93bd, type: 3}
+      propertyPath: rightHandPrimaryButton.m_UseReference
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1497316860649801256, guid: 018c3bf51d7a243de81aaae8e75a93bd, type: 3}
       propertyPath: playerData
       value: 
