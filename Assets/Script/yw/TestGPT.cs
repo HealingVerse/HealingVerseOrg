@@ -16,7 +16,7 @@ public class TestGPT : MonoBehaviour
     {
         NlpManager.SendMessageToGPT(SttMessage, (response) =>
         {
-            Debug.Log("GPT ÀÀ´ä: " + response);
+            Debug.Log("GPT ì‘ë‹µ: " + response);
         });
     }
 }
