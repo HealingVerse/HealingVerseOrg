@@ -1,6 +1,8 @@
 using UnityEngine;
 using System.Collections;
 using UnityEngine.Android;
+using UnityEngine.UI;
+using TMPro;
 
 public class MicRecorder : MonoBehaviour
 {
@@ -11,68 +13,80 @@ public class MicRecorder : MonoBehaviour
 
     private AudioClip recordedClip;
     private bool isRecording = false;
+    public Button endAIBtn;
+    public Button recordBtn;
+    private TextMeshProUGUI btnText;
 
     void Start()
     {
-        // ·±Å¸ÀÓ ¸¶ÀÌÅ© ±ÇÇÑ ¿äÃ»
+        btnText = recordBtn.GetComponentInChildren<TextMeshProUGUI>();
+        // ëŸ°íƒ€ì„ ë§ˆì´í¬ ê¶Œí•œ ìš”ì²­
         if (!Permission.HasUserAuthorizedPermission(Permission.Microphone))
         {
-            Debug.Log("¸¶ÀÌÅ© ±ÇÇÑÀÌ ¾øÀ½. ¿äÃ» Áß...");
+            Debug.Log("ë§ˆì´í¬ ê¶Œí•œì´ ì—†ìŒ. ìš”ì²­ ì¤‘...");
             Permission.RequestUserPermission(Permission.Microphone);
         }
         else
         {
-            Debug.Log("¸¶ÀÌÅ© ±ÇÇÑ ÀÌ¹Ì Çã¿ëµÊ.");
+            Debug.Log("ë§ˆì´í¬ ê¶Œí•œ ì´ë¯¸ í—ˆìš©ë¨.");
         }
     }
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.R))
         {
-            Debug.Log("[EditorTest] R Å°·Î ToggleRecording È£Ãâ");
+            Debug.Log("[EditorTest] R í‚¤ë¡œ ToggleRecording í˜¸ì¶œ");
             ToggleRecording();
         }
     }
     public void ToggleRecording()
     {
-        Debug.Log("¹öÆ° ´­¸²: ToggleRecording() È£ÃâµÊ"); // ÀÌ°Å Ãß°¡
+        Debug.Log("ë²„íŠ¼ ëˆŒë¦¼: ToggleRecording() í˜¸ì¶œë¨"); // ì´ê±° ì¶”ê°€
         if (isRecording)
+        {
+            btnText.text = "ë§í•˜ê¸°";
             StopRecording();
+            recordBtn.gameObject.SetActive(false);
+        }
         else
+        {
+            btnText.text = "ì¤‘ì§€";
             StartRecording();
+            endAIBtn.gameObject.SetActive(false);
+        }
     }
 
     public void StartRecording()
     {
         if (isRecording) return;
 
-        // ¸¶ÀÌÅ© ÀåÄ¡ ¸ñ·Ï È®ÀÎ
+        // ë§ˆì´í¬ ì¥ì¹˜ ëª©ë¡ í™•ì¸
         if (Microphone.devices.Length == 0)
         {
-            Debug.LogError(" ¸¶ÀÌÅ© ÀåÄ¡ ¾øÀ½");
+            Debug.LogError(" ë§ˆì´í¬ ì¥ì¹˜ ì—†ìŒ");
             return;
         }
 
-        microphoneDevice = Microphone.devices[0]; // ¡ç ¹İµå½Ã ÇÊµå¿¡ ÀúÀåÇØ¾ß ÇÔ
-        Debug.Log("»ç¿ë ÁßÀÎ ¸¶ÀÌÅ©: " + microphoneDevice);
+        microphoneDevice = Microphone.devices[0]; // â† ë°˜ë“œì‹œ í•„ë“œì— ì €ì¥í•´ì•¼ í•¨
+        Debug.Log("ì‚¬ìš© ì¤‘ì¸ ë§ˆì´í¬: " + microphoneDevice);
 
 
-        // ³ìÀ½ ½ÃÀÛ
+        // ë…¹ìŒ ì‹œì‘
         recordedClip = Microphone.Start(microphoneDevice, false, maxRecordTime, sampleRate);
         if (recordedClip == null)
         {
-            Debug.LogError("Microphone.Start() ½ÇÆĞ! AudioClip »ı¼º ¾ÈµÊ");
+            Debug.LogError("Microphone.Start() ì‹¤íŒ¨! AudioClip ìƒì„± ì•ˆë¨");
             return;
         }
 
         if (recordedClip == null)
         {
-            Debug.LogError("³ìÀ½µÈ ¿Àµğ¿À Å¬¸³ÀÌ nullÀÔ´Ï´Ù. Microphone.Start() ½ÇÆĞ °¡´É¼º ÀÖÀ½");
+            Debug.LogError("ë…¹ìŒëœ ì˜¤ë””ì˜¤ í´ë¦½ì´ nullì…ë‹ˆë‹¤. Microphone.Start() ì‹¤íŒ¨ ê°€ëŠ¥ì„± ìˆìŒ");
             return;
         }
 
         isRecording = true;
-        Debug.Log("³ìÀ½ ½ÃÀÛ ¼º°ø");
+        Debug.Log("ë…¹ìŒ ì‹œì‘ ì„±ê³µ");
 
         StartCoroutine(CheckMicStatusRoutine());
     }
@@ -81,7 +95,7 @@ public class MicRecorder : MonoBehaviour
     {
         if (!isRecording) return;
 
-        Debug.Log("³ìÀ½ Á¾·á");
+        Debug.Log("ë…¹ìŒ ì¢…ë£Œ");
         isRecording = false;
 
         StartCoroutine(StopAfterBufferReady(microphoneDevice));
@@ -100,10 +114,10 @@ public class MicRecorder : MonoBehaviour
 
     IEnumerator StopAfterBufferReady(string deviceName)
     {
-        yield return new WaitForSeconds(0.5f); // ÃæºĞÇÑ ½Ã°£ ´ë±â
+        yield return new WaitForSeconds(0.5f); // ì¶©ë¶„í•œ ì‹œê°„ ëŒ€ê¸°
 
         int sampleLength = Microphone.GetPosition(deviceName);
-        Debug.Log($"³ìÀ½ »ùÇÃ ±æÀÌ: {sampleLength}");
+        Debug.Log($"ë…¹ìŒ ìƒ˜í”Œ ê¸¸ì´: {sampleLength}");
 
         if (sampleLength > 0)
         {
@@ -112,19 +126,19 @@ public class MicRecorder : MonoBehaviour
 
             AudioClip trimmedClip = AudioClip.Create("TrimmedClip", sampleLength, recordedClip.channels, recordedClip.frequency, false);
             trimmedClip.SetData(samples, 0);
-            Debug.Log($"clip ±æÀÌ: {trimmedClip.length}ÃÊ, »ùÇÃ: {trimmedClip.samples}, Ã¤³Î: {trimmedClip.channels}");
-            Debug.Log("³ìÀ½ ¿Ï·á ¹× Å¬¸³ »ı¼º ¼º°ø");
+            Debug.Log($"clip ê¸¸ì´: {trimmedClip.length}ì´ˆ, ìƒ˜í”Œ: {trimmedClip.samples}, ì±„ë„: {trimmedClip.channels}");
+            Debug.Log("ë…¹ìŒ ì™„ë£Œ ë° í´ë¦½ ìƒì„± ì„±ê³µ");
 
-            // Google STT ¿¬µ¿
+            // Google STT ì—°ë™
             GoogleSTT stt = FindObjectOfType<GoogleSTT>();
             if (stt != null)
                 StartCoroutine(stt.RecognizeSpeech(trimmedClip));
             else
-                Debug.LogError("GoogleSTT ¿ÀºêÁ§Æ®°¡ ¾À¿¡ ¾ø½À´Ï´Ù!");
+                Debug.LogError("GoogleSTT ì˜¤ë¸Œì íŠ¸ê°€ ì”¬ì— ì—†ìŠµë‹ˆë‹¤!");
         }
         else
         {
-            Debug.LogError("³ìÀ½ ½ÇÆĞ: »ùÇÃ ¾øÀ½");
+            Debug.LogError("ë…¹ìŒ ì‹¤íŒ¨: ìƒ˜í”Œ ì—†ìŒ");
         }
 
         Microphone.End(deviceName);
@@ -136,7 +150,7 @@ public class MicRecorder : MonoBehaviour
         {
             yield return new WaitForSeconds(3f);
             int position = Microphone.GetPosition(microphoneDevice);
-            Debug.Log(" 3ÃÊ¸¶´Ù È®ÀÎ - ÇöÀç ¸¶ÀÌÅ© »ùÇÃ À§Ä¡: " + position);
+            Debug.Log(" 3ì´ˆë§ˆë‹¤ í™•ì¸ - í˜„ì¬ ë§ˆì´í¬ ìƒ˜í”Œ ìœ„ì¹˜: " + position);
         }
     }
 

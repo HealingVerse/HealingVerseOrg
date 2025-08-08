@@ -5,8 +5,8 @@ using System.Text;
 using UnityEngine.UI;
 public class GoogleSTT : MonoBehaviour
 {
-    public string googleApiKey = "AIzaSyAGK9TIcNHwGST-JRd-azyNbrM1yxwMJpU"; // ø©±‚ø° ≈∞ ª¿‘
-    public Text transcriptTextUI;
+    public string googleApiKey = "AIzaSyAGK9TIcNHwGST-JRd-azyNbrM1yxwMJpU"; // Ïó¨Í∏∞Ïóê ÌÇ§ ÏÇΩÏûÖ
+    public NLPManager nlp;
 
     public IEnumerator RecognizeSpeech(AudioClip clip)
     {
@@ -15,13 +15,13 @@ public class GoogleSTT : MonoBehaviour
 
         string jsonBody = $@"
         {{
-            'config': {{
-                'encoding': 'LINEAR16',
-                'sampleRateHertz': 16000,
-                'languageCode': 'ko-KR'
+            ""config"": {{
+                ""encoding"": ""LINEAR16"",
+                ""sampleRateHertz"": {clip.frequency},
+                ""languageCode"": ""ko-KR""
             }},
-            'audio': {{
-                'content': '{base64Audio}'
+            ""audio"": {{
+                ""content"": ""{base64Audio}""
             }}
         }}";
 
@@ -35,23 +35,49 @@ public class GoogleSTT : MonoBehaviour
 
         if (www.result != UnityWebRequest.Result.Success)
         {
-            Debug.LogError("STT ø‰√ª Ω«∆–: " + www.error);
+            Debug.LogError("STT ÏöîÏ≤≠ Ïã§Ìå®: " + www.error);
         }
         else
         {
-            Debug.Log("STT ¿¿¥‰: " + www.downloadHandler.text);
+            Debug.Log("STT ÏùëÎãµ: " + www.downloadHandler.text);
         }
 
-        string transcript = ExtractTranscriptFromJson(www.downloadHandler.text);
-
-        Debug.Log($"STT ∞·∞˙: {transcript}");
-
-        if (transcriptTextUI != null)
-            transcriptTextUI.text = transcript;
+        ExtractTranscriptFromJson(www.downloadHandler.text);
     }
-    private string ExtractTranscriptFromJson(string json)
+    private void ExtractTranscriptFromJson(string json)
     {
-        // Ω«¡¶ JSON ∆ƒΩÃ ±∏¡∂¥¬ ø©±‚ø° ∏¬√Á ±∏«ˆ
-        return "øπΩ√ ≈ÿΩ∫∆Æ"; // ¿”Ω√∑Œ ≈◊Ω∫∆ÆøÎ
+        STTResponse response = JsonUtility.FromJson<STTResponse>(json);
+        if (response.results != null && response.results.Length > 0)
+        {
+            if (response.results[0].alternatives != null && response.results[0].alternatives.Length > 0)
+            {
+                string responseSTT = response.results[0].alternatives[0].transcript;
+                nlp.SendMessageToGPT(responseSTT, (response) =>
+                {
+                    Debug.Log("GPT ÏùëÎãµ: " + response);
+                });
+
+                Debug.Log($"STT Í≤∞Í≥º: {responseSTT}");
+            }
+        }
+    }
+
+    [System.Serializable]
+    public class STTAlternative
+    {
+        public string transcript;
+        public float confidence;
+    }
+
+    [System.Serializable]
+    public class STTResult
+    {
+        public STTAlternative[] alternatives;
+    }
+
+    [System.Serializable]
+    public class STTResponse
+    {
+        public STTResult[] results;
     }
 }

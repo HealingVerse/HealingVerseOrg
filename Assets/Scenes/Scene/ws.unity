@@ -328,6 +328,18 @@ PrefabInstance:
       propertyPath: m_SizeDelta.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6824328432872775487, guid: 75ee349986571d947b74b5504bb41339, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6824328432872775487, guid: 75ee349986571d947b74b5504bb41339, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6824328432872775487, guid: 75ee349986571d947b74b5504bb41339, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7657021264896995303, guid: 75ee349986571d947b74b5504bb41339, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -1124,6 +1136,10 @@ PrefabInstance:
     - target: {fileID: 2798815780188065288, guid: 00cc15251efd04e10a1d7e101f95f1de, type: 3}
       propertyPath: m_Enabled
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2900359803121644596, guid: 00cc15251efd04e10a1d7e101f95f1de, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3392122942663797611, guid: 00cc15251efd04e10a1d7e101f95f1de, type: 3}
       propertyPath: m_Camera

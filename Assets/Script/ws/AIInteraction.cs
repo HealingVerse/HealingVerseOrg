@@ -9,6 +9,7 @@ public class AIInteraction : MonoBehaviour
     public Transform playerRig; // XR Origin
     public Transform aiFrontPosition; // AI 앞에 고정될 위치
     public ContinuousMoveProvider moveProvider;
+    public NLPManager nlp;
 
     void Start()
     {
@@ -20,8 +21,6 @@ public class AIInteraction : MonoBehaviour
     public void StartAiService()
     {
         startBtn.SetActive(false);
-        endBtn.SetActive(true);
-        startTalkBtn.SetActive(true);
         // 1. 플레이어 위치 이동 (y축은 유지)
         Vector3 targetPos = new Vector3(aiFrontPosition.position.x, playerRig.position.y, aiFrontPosition.position.z);
         playerRig.position = targetPos;
@@ -29,6 +28,7 @@ public class AIInteraction : MonoBehaviour
         // 2. 플레이어 이동 비활성화
         if (moveProvider != null)
             moveProvider.enabled = false;
+        nlp.StartNlp();
     }
 
     public void EndAiService()
