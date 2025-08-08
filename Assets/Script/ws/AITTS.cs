@@ -64,7 +64,7 @@ public class AITTS : MonoBehaviour
         string jsonData = @"{
             ""input"": { ""text"": """ + inputText + @""" },
             ""voice"": { ""languageCode"": ""ko-KR"", ""name"": ""ko-KR-Standard-A"" },
-            ""audioConfig"": { ""audioEncoding"": ""MP3"" }
+            ""audioConfig"": { ""audioEncoding"": ""MP3"", ""speakingRate"": 1.2 }
         }";
 
         // Unity에서 HTTP POST 요청을 준비하는 부분으로 JSON 데이터를 byte 배열로 바꿔서 uploadHandler에 넣고 Content-Type을 application/json으로 설정

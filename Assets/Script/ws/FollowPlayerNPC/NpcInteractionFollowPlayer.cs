@@ -14,13 +14,14 @@ public class NpcInteractionFollowPlayer : MonoBehaviour
     public EmotionChanger emotionChanger;
     public InputActionProperty rightHandPrimaryButton;
 
-    public float maxInteractDistance = 3.0f;  // 이 거리 이내에서만 반응
+    public float maxInteractDistance = 4.0f;  // 이 거리 이내에서만 반응
     private bool wasBeingLookedAt = false;
     private bool firstMeet = true;
     private bool isTalking = false;
     public Transform PlayerTarget;
-    public float followSpeed = 1.5f;     // 이동 속도
-    public float followDistance = 1.5f;  // 카메라와의 거리 유지
+    public float followSpeed = 3.0f;     // 이동 속도
+    public float followDistance = 2.5f;  // 사용자와의 거리 유지
+    public float minHeadDistance = 2.0f;  // 카메라와 최소 간격(m)
     public float followHeight = 0f;      // NPC의 높이 조정
 
 
@@ -116,10 +117,51 @@ public class NpcInteractionFollowPlayer : MonoBehaviour
     {
         if (PlayerTarget == null) return;
 
+        Vector3 moveDir  = Vector3.ProjectOnPlane(PlayerTarget.forward, Vector3.up).normalized;           // 플레이어 전진 방향(수평)
+        Vector3 toNpcDir = Vector3.ProjectOnPlane(transform.position - PlayerTarget.position, Vector3.up).normalized; // 플레이어→NPC
+
+        Vector3 sideDir = PlayerTarget.right; // 기본은 오른쪽
+        if (moveDir.sqrMagnitude > 0.0001f && toNpcDir.sqrMagnitude > 0.0001f)
+        {
+            // 플레이어가 NPC 쪽으로 가는지 판단 (임계값 0.5 ≈ 60도 이내)
+            if (Vector3.Dot(moveDir, toNpcDir) > 0.5f)
+            {
+                // 더 옆으로 90도 회전해 피하기
+                sideDir = Quaternion.AngleAxis(90f, Vector3.up) * sideDir;
+            }
+        }
+
         // Vector3 targetPos = PlayerTarget.position - PlayerTarget.forward * followDistance;
-        Vector3 offset = PlayerTarget.right * followDistance;
+        Vector3 offset = sideDir * followDistance;
         Vector3 targetPos = PlayerTarget.position + offset;
         targetPos.y = transform.position.y + followHeight;
+
+        // 카메라와 최소 거리 유지 (수평 기준)
+        Transform head = Camera.main != null ? Camera.main.transform : null;
+        if (head != null)
+        {
+            // 수평 평면에서 카메라→타겟 벡터
+            Vector3 headPos = head.position;
+            Vector3 toTargetFlat = targetPos - headPos;
+            toTargetFlat.y = 0f;
+
+            float flatMag = toTargetFlat.magnitude;
+            // 1e-3f = 0.001f
+            if (flatMag < minHeadDistance && flatMag > 1e-3f)
+            {
+                // 카메라 주위를 반지름 minHeadDistance로 클램프
+                Vector3 clampedFlat = toTargetFlat.normalized * minHeadDistance;
+                targetPos = new Vector3(headPos.x + clampedFlat.x, targetPos.y, headPos.z + clampedFlat.z);
+            }
+            else if (flatMag <= 1e-3f)
+            {
+                // 거의 같은 위치면 카메라 오른쪽으로 최소 거리만큼 밀어냄
+                Vector3 safeRight = Vector3.Cross(Vector3.up, head.forward).normalized;
+                Vector3 clampedFlat = safeRight * minHeadDistance;
+                targetPos = new Vector3(headPos.x + clampedFlat.x, targetPos.y, headPos.z + clampedFlat.z);
+            }
+        }
+
         // 거리 계산
         float distance = Vector3.Distance(transform.position, targetPos);
         Vector3 direction = (targetPos - transform.position).normalized;
