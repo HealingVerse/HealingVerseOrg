@@ -12,6 +12,7 @@ public class AITTS : MonoBehaviour
 {
     public AudioSource audioSource;
     public GameObject aiDialogBox;
+    public GameObject loadingImg;
     private TextMeshProUGUI aiText;
     public Button startTalkBtn;
     public Button endAIBtn;
@@ -24,7 +25,7 @@ public class AITTS : MonoBehaviour
 
     public void StartTTS(string inputText)
     {
-        aiDialogBox.SetActive(true);
+        loadingImg.SetActive(false);
         StartCoroutine(SpeakSentences(inputText));
     }
 
@@ -98,8 +99,9 @@ public class AITTS : MonoBehaviour
                 {
                     AudioClip clip = DownloadHandlerAudioClip.GetContent(clipRequest);
                     audioSource.clip = clip;
-                    audioSource.Play();
                     aiText.text = InsertLineBreaks(inputText);
+                    aiDialogBox.SetActive(true);
+                    audioSource.Play();
                     yield return WaitForAudioEndAndDeleteFile(filePath);
                 }
                 else

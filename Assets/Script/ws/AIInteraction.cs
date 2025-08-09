@@ -6,6 +6,7 @@ public class AIInteraction : MonoBehaviour
     public GameObject startBtn;
     public GameObject endBtn;
     public GameObject startTalkBtn;
+    public GameObject loadingImg;
     public Transform playerRig; // XR Origin
     public Transform aiFrontPosition; // AI 앞에 고정될 위치
     public ContinuousMoveProvider moveProvider;
@@ -14,6 +15,7 @@ public class AIInteraction : MonoBehaviour
     void Start()
     {
         startBtn.SetActive(true);
+        loadingImg.SetActive(false);
         endBtn.SetActive(false);
         startTalkBtn.SetActive(false);
     }
@@ -28,12 +30,14 @@ public class AIInteraction : MonoBehaviour
         // 2. 플레이어 이동 비활성화
         if (moveProvider != null)
             moveProvider.enabled = false;
+        loadingImg.SetActive(true);
         nlp.StartNlp();
     }
 
     public void EndAiService()
     {
         startBtn.SetActive(true);
+        loadingImg.SetActive(false);
         endBtn.SetActive(false);
         startTalkBtn.SetActive(false);
         // 플레이어 이동 활성화

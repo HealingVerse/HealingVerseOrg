@@ -414,11 +414,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 3687906695083819503, guid: 018c3bf51d7a243de81aaae8e75a93bd, type: 3}
   m_PrefabInstance: {fileID: 5755401659872866534}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &315385096 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8400111059495178681, guid: 00cc15251efd04e10a1d7e101f95f1de, type: 3}
-  m_PrefabInstance: {fileID: 2216503562690179712}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &779875949 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7765884662295351279, guid: 75ee349986571d947b74b5504bb41339, type: 3}
@@ -1197,6 +1192,10 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8176623707547854522, guid: 00cc15251efd04e10a1d7e101f95f1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8400111059495178681, guid: 00cc15251efd04e10a1d7e101f95f1de, type: 3}
       propertyPath: m_Name
       value: AI
@@ -1552,7 +1551,7 @@ PrefabInstance:
     - target: {fileID: 7891124824347304515, guid: 9601f7f54fc694a2e99f6d9aca035bad, type: 3}
       propertyPath: ai
       value: 
-      objectReference: {fileID: 315385096}
+      objectReference: {fileID: 0}
     - target: {fileID: 8089511487903041743, guid: 9601f7f54fc694a2e99f6d9aca035bad, type: 3}
       propertyPath: playerData
       value: 
