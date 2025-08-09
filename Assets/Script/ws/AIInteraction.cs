@@ -11,6 +11,7 @@ public class AIInteraction : MonoBehaviour
     public Transform aiFrontPosition; // AI 앞에 고정될 위치
     public ContinuousMoveProvider moveProvider;
     public NLPManager nlp;
+    public PlayerDataTest playerDataTest;
 
     void Start()
     {
@@ -32,6 +33,7 @@ public class AIInteraction : MonoBehaviour
             moveProvider.enabled = false;
         loadingImg.SetActive(true);
         nlp.StartNlp();
+        playerDataTest.CompleteContent("AI 상담");
     }
 
     public void EndAiService()
