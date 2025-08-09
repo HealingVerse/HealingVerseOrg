@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4103305772517778532}
+  - component: {fileID: 9134230240779906609}
   m_Layer: 0
   m_Name: FollowingNPC
   m_TagString: Untagged
@@ -29,9 +30,75 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1473876295781014046}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &9134230240779906609
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3687906695083819503}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf759bab99cc646a8963f6432a7672da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hmd: {fileID: 0}
+  npc: {fileID: 4002722784596334493}
+  npcDialogBox: {fileID: 6534722854558385460}
+  interactAction:
+    m_UseReference: 0
+    m_Action:
+      m_Name: Interact
+      m_Type: 0
+      m_ExpectedControlType: 
+      m_Id: dba2cc95-c02f-4379-ba6b-1fa8724d4c8c
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+      m_Flags: 0
+    m_Reference: {fileID: 0}
+  summonDistance: 2.2
+  sampleRadius: 1
+  maxInteractDistance: 4
+  eyeLevelOffset: -0.1
+  obstacleMask:
+    serializedVersion: 2
+    m_Bits: 1
+--- !u!1 &4002722784596334493
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1473876295781014046}
+  m_Layer: 0
+  m_Name: NPC
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1473876295781014046
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4002722784596334493}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
   - {fileID: 5488600948280900388}
   - {fileID: 7139039605096420785}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 4103305772517778532}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5012334872362122934
 GameObject:
@@ -319,7 +386,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8611771070819587233}
-  m_Father: {fileID: 4103305772517778532}
+  m_Father: {fileID: 1473876295781014046}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -395,7 +462,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 4103305772517778532}
+    m_TransformParent: {fileID: 1473876295781014046}
     m_Modifications:
     - target: {fileID: 3266331064970929988, guid: 225c410353041e64fa20cd0de74081b0, type: 3}
       propertyPath: m_Enabled
@@ -403,7 +470,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3816680439377690400, guid: 225c410353041e64fa20cd0de74081b0, type: 3}
       propertyPath: m_Name
-      value: NPC
+      value: NPCModel
       objectReference: {fileID: 0}
     - target: {fileID: 4592618355574810010, guid: 225c410353041e64fa20cd0de74081b0, type: 3}
       propertyPath: m_LocalScale.x
@@ -471,7 +538,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8355648303213367723, guid: 225c410353041e64fa20cd0de74081b0, type: 3}
       propertyPath: m_Height
-      value: 1
+      value: 0.7
       objectReference: {fileID: 0}
     - target: {fileID: 8355648303213367723, guid: 225c410353041e64fa20cd0de74081b0, type: 3}
       propertyPath: m_Radius
@@ -536,8 +603,9 @@ MonoBehaviour:
   maxInteractDistance: 3
   PlayerTarget: {fileID: 0}
   followSpeed: 1.5
+  heightLerpSpeed: 6
   followDistance: 1.5
-  followHeight: 0
+  minHeadDistance: 2
 --- !u!114 &1497316860649801256
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -16,6 +16,7 @@ public class MicRecorder : MonoBehaviour
     public Button endAIBtn;
     public Button recordBtn;
     private TextMeshProUGUI btnText;
+    public GameObject loadingImg;
 
     void Start()
     {
@@ -46,6 +47,7 @@ public class MicRecorder : MonoBehaviour
         {
             btnText.text = "말하기";
             StopRecording();
+            loadingImg.SetActive(true);
             recordBtn.gameObject.SetActive(false);
         }
         else

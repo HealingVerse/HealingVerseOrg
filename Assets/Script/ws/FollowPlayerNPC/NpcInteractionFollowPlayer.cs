@@ -20,9 +20,9 @@ public class NpcInteractionFollowPlayer : MonoBehaviour
     private bool isTalking = false;
     public Transform PlayerTarget;
     public float followSpeed = 3.0f;     // 이동 속도
+    public float heightLerpSpeed = 6f;
     public float followDistance = 2.5f;  // 사용자와의 거리 유지
     public float minHeadDistance = 2.0f;  // 카메라와 최소 간격(m)
-    public float followHeight = 0f;      // NPC의 높이 조정
 
 
     void Start()
@@ -38,14 +38,11 @@ public class NpcInteractionFollowPlayer : MonoBehaviour
 
     void Update()
     {
-        if (npcDialogBox.activeSelf)
-        {
+        // if (npcDialogBox.activeSelf)
             RotateTowardCamera(); // 플레이어 쳐다보기
-        }
         FaceBubbleToCamera(); // 말풍선은 항상 카메라 쪽
-        // if (isTalking) return;
         CheckForPlayerLook();
-        FollowPlayer();
+        // FollowPlayer();
     }
 
     void CheckForPlayerLook()
@@ -70,6 +67,11 @@ public class NpcInteractionFollowPlayer : MonoBehaviour
             wasBeingLookedAt = true;
 
             npcDialogBox.SetActive(true);
+            // 말풍선 위치 유지
+            if (npcDialogBox != null)
+            {
+                npcDialogBox.transform.position = transform.position + Vector3.up * 0.7f;
+            }
             npcText.text = "안녕?";
             if (firstMeet)
             {
@@ -94,13 +96,13 @@ public class NpcInteractionFollowPlayer : MonoBehaviour
                 GetComponent<NpcDialogueManagerFollowPlayer>().StartDialogue();
             }
         }
-        else if (!isNowLooking && wasBeingLookedAt)
+        else if (!isNowLooking && wasBeingLookedAt && !isTalking)
         {
             // 더 이상 안 바라볼 때
             wasBeingLookedAt = false;
             firstMeet = true;
 
-            // 카메라 쪽 다시 바라보도록 설정
+            /* 카메라 쪽 다시 바라보도록 설정
             Vector3 dir = (PlayerTarget.position - transform.position).normalized;
             dir.y = 0;
             if (dir.sqrMagnitude > 0.001f)
@@ -108,6 +110,7 @@ public class NpcInteractionFollowPlayer : MonoBehaviour
                 Quaternion targetRotation = Quaternion.LookRotation(dir);
                 transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * rotationSpeed);
             }
+            */
 
             npcDialogBox.SetActive(false);
         }
@@ -134,16 +137,26 @@ public class NpcInteractionFollowPlayer : MonoBehaviour
         // Vector3 targetPos = PlayerTarget.position - PlayerTarget.forward * followDistance;
         Vector3 offset = sideDir * followDistance;
         Vector3 targetPos = PlayerTarget.position + offset;
-        targetPos.y = transform.position.y + followHeight;
+        // NPC 높이를 "사용자 눈높이"로 고정
+        Transform head = Camera.main != null ? Camera.main.transform : null;
+
+        if (head != null)
+        {
+            float targetY = head.position.y;
+            // 부드럽게 따라가려면 Lerp, 즉시 맞추려면 바로 대입
+            targetPos.y = Mathf.Lerp(transform.position.y, targetY, Time.deltaTime * heightLerpSpeed);
+        }
+        else
+        {
+            targetPos.y = transform.position.y; // 카메라 없으면 기존 높이 유지
+        }
 
         // 카메라와 최소 거리 유지 (수평 기준)
-        Transform head = Camera.main != null ? Camera.main.transform : null;
         if (head != null)
         {
             // 수평 평면에서 카메라→타겟 벡터
             Vector3 headPos = head.position;
             Vector3 toTargetFlat = targetPos - headPos;
-            toTargetFlat.y = 0f;
 
             float flatMag = toTargetFlat.magnitude;
             // 1e-3f = 0.001f
@@ -161,9 +174,11 @@ public class NpcInteractionFollowPlayer : MonoBehaviour
                 targetPos = new Vector3(headPos.x + clampedFlat.x, targetPos.y, headPos.z + clampedFlat.z);
             }
         }
+        else
+            Debug.Log("head null");
 
         // 거리 계산
-        float distance = Vector3.Distance(transform.position, targetPos);
+            float distance = Vector3.Distance(transform.position, targetPos);
         Vector3 direction = (targetPos - transform.position).normalized;
 
         // 이동 처리

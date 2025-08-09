@@ -475,6 +475,10 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 351352628980144084, guid: 64b2754a8e0c1f14cab0ef6d6b7abc77, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1016970811922963316, guid: 64b2754a8e0c1f14cab0ef6d6b7abc77, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -505,7 +509,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3116747027568555001, guid: 64b2754a8e0c1f14cab0ef6d6b7abc77, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 3.19
+      value: 0.1
       objectReference: {fileID: 0}
     - target: {fileID: 3116747027568555001, guid: 64b2754a8e0c1f14cab0ef6d6b7abc77, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1414,6 +1418,18 @@ PrefabInstance:
       propertyPath: moveProvider
       value: 
       objectReference: {fileID: 712594036}
+    - target: {fileID: 1867136795803930783, guid: 00cc15251efd04e10a1d7e101f95f1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1872898126256062498, guid: 00cc15251efd04e10a1d7e101f95f1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2156947516230551247, guid: 00cc15251efd04e10a1d7e101f95f1de, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2190389750746356114, guid: 00cc15251efd04e10a1d7e101f95f1de, type: 3}
       propertyPath: PlayerDataTest
       value: 
@@ -1458,9 +1474,61 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3893432807266095133, guid: 00cc15251efd04e10a1d7e101f95f1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5756267732378347006, guid: 00cc15251efd04e10a1d7e101f95f1de, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5756267732378347006, guid: 00cc15251efd04e10a1d7e101f95f1de, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5756267732378347006, guid: 00cc15251efd04e10a1d7e101f95f1de, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5756267732378347006, guid: 00cc15251efd04e10a1d7e101f95f1de, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5756267732378347006, guid: 00cc15251efd04e10a1d7e101f95f1de, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5756267732378347006, guid: 00cc15251efd04e10a1d7e101f95f1de, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6904396731977674083, guid: 00cc15251efd04e10a1d7e101f95f1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7555716413742947657, guid: 00cc15251efd04e10a1d7e101f95f1de, type: 3}
+      propertyPath: m_Name
+      value: LoadingImg
+      objectReference: {fileID: 0}
+    - target: {fileID: 7555716413742947657, guid: 00cc15251efd04e10a1d7e101f95f1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8176623707547854522, guid: 00cc15251efd04e10a1d7e101f95f1de, type: 3}
       propertyPath: m_Name
       value: AI
+      objectReference: {fileID: 0}
+    - target: {fileID: 8215905602535478609, guid: 00cc15251efd04e10a1d7e101f95f1de, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8215905602535478609, guid: 00cc15251efd04e10a1d7e101f95f1de, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9049584281182386324, guid: 00cc15251efd04e10a1d7e101f95f1de, type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
