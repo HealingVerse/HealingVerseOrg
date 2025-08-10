@@ -5193,6 +5193,10 @@ PrefabInstance:
       propertyPath: PlayerDataTest
       value: 
       objectReference: {fileID: 1412318463}
+    - target: {fileID: 3841808095970031168, guid: 00cc15251efd04e10a1d7e101f95f1de, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3881795892410993205, guid: 00cc15251efd04e10a1d7e101f95f1de, type: 3}
       propertyPath: m_LocalPosition.x
       value: 596.71
@@ -5277,6 +5281,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5772945103326949558, guid: 00cc15251efd04e10a1d7e101f95f1de, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6372917128264304184, guid: 00cc15251efd04e10a1d7e101f95f1de, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: -15
@@ -5292,6 +5300,10 @@ PrefabInstance:
     - target: {fileID: 8176623707547854522, guid: 00cc15251efd04e10a1d7e101f95f1de, type: 3}
       propertyPath: m_Name
       value: AI
+      objectReference: {fileID: 0}
+    - target: {fileID: 8176623707547854522, guid: 00cc15251efd04e10a1d7e101f95f1de, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8215905602535478609, guid: 00cc15251efd04e10a1d7e101f95f1de, type: 3}
       propertyPath: m_SizeDelta.x
@@ -5320,7 +5332,7 @@ PrefabInstance:
   m_SourcePrefab: {fileID: 100100000, guid: 00cc15251efd04e10a1d7e101f95f1de, type: 3}
 --- !u!1 &2135096736 stripped
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 3841808095970031168, guid: 00cc15251efd04e10a1d7e101f95f1de, type: 3}
+  m_CorrespondingSourceObject: {fileID: 5772945103326949558, guid: 00cc15251efd04e10a1d7e101f95f1de, type: 3}
   m_PrefabInstance: {fileID: 2135096735}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1156308786357140187
