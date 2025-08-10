@@ -38,20 +38,16 @@ public class TriggerVR : MonoBehaviour
             {
                 case "SpawnAI":
                     BGMManager.Instance.ChangeBGM(1);
-                    MainLobbyUIManager.Instance.HideLobbyUI();
                     AIManager.Instance.ShowAi();
                     break;
                 case "SpawnWalk":
                     BGMManager.Instance.ChangeBGM(2);
-                    MainLobbyUIManager.Instance.HideLobbyUI();
                     break;
                 case "SpawnMeditation":
                     BGMManager.Instance.ChangeBGM(2);
-                    MainLobbyUIManager.Instance.HideLobbyUI();
                     break;
                 case "SpawnGame":
                     BGMManager.Instance.ChangeBGM(2);
-                    MainLobbyUIManager.Instance.HideLobbyUI();
                     break;
                 case "SpawnArea":
                     BGMManager.Instance.ChangeBGM(0);

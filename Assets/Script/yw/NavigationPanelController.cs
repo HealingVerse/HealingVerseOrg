@@ -11,6 +11,7 @@ public class NavigationPanelController : MonoBehaviour
     public Button backButton;
     public Button endButton;
     public PlayerDataTest playerData;
+    public GameObject settingUI;
     //Toggle들
     public Toggle[] toggles;
 
@@ -104,6 +105,7 @@ public class NavigationPanelController : MonoBehaviour
     {
         InventoryUI.SetActive(false);
         playerData.SetUserScore(EEPoint, CYPoint, PAPoint);
+        settingUI.SetActive(true);
     }
 
     public void OnToggleChanged(int index, bool isOn)
