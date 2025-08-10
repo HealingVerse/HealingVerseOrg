@@ -16,7 +16,11 @@ public class PlayerDataTest : MonoBehaviour
     public bool HasCompletedContent(string content) => completedContents.Contains(content);
     public bool AllContentsCompleted() => completedContents.Count >= allContents.Count;
 
-    public void SetUserId(string id) { userID = id; }
+    public void SetUserId(string id)
+    {
+        userID = id;
+        MainLobbyUIManager.Instance.UpdateLobbyUI();
+    }
 
     public string GetUserId() { return userID; }
 
@@ -26,6 +30,7 @@ public class PlayerDataTest : MonoBehaviour
         scoreCY = Math.Round(cy / 4, 2, MidpointRounding.AwayFromZero);
         scorePA = Math.Round(pa / 6, 2, MidpointRounding.AwayFromZero);
         CheckRecommendedContent();
+        MainLobbyUIManager.Instance.UpdateLobbyUI();
     }
 
     public void CheckRecommendedContent()

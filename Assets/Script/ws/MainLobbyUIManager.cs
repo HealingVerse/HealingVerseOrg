@@ -28,7 +28,7 @@ public class MainLobbyUIManager : MonoBehaviour
         }
     }
 
-    public void ShowLobbyUI()
+    public void UpdateLobbyUI()
     {
         if (lobbyUI != null)
         {
@@ -37,6 +37,17 @@ public class MainLobbyUIManager : MonoBehaviour
             string joined = string.Join(", ", playerData.recommendedContents);
             lobbyText.text = $"{playerData.GetUserId()}님의 추천 콘텐츠 : [{joined}]";
             lobbyUI.SetActive(false);
+        }
+    }
+
+    public void ShowLobbyUI()
+    {
+        if (lobbyUI != null)
+        {
+            lobbyUI.SetActive(true);
+            // UI에 표시
+            string joined = string.Join(", ", playerData.recommendedContents);
+            lobbyText.text = $"{playerData.GetUserId()}님의 추천 콘텐츠 : [{joined}]";
         }
     }
     public void HideLobbyUI()
