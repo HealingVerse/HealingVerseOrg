@@ -31,6 +31,12 @@ public class SettingsUIManager : MonoBehaviour
         if (!isActive) UpdateScoreDescription(); // 설정창을 켤 때만 설명 업데이트
     }
 
+    public void AppearSettings()
+    {
+        UpdateScoreDescription();
+        settingsPanel.SetActive(true);
+    }
+
     private void UpdateScoreDescription()
     {
         string desc = ScoreAnalysis(playerData);
