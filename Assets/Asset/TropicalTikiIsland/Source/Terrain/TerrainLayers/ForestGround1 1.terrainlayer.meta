@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 82c460657bbb9404a8cf720adea0517d
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 8574412962073106934
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 313587
+  packageName: Tropical Tiki Island (URP)
+  packageVersion: 1.0
+  assetPath: Assets/TropicalTikiIsland/Source/Terrain/TerrainLayers/ForestGround1
+    1.terrainlayer
+  uploadId: 739497

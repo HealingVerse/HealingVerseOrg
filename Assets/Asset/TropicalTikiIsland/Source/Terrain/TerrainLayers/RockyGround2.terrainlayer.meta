@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: a4a8e9e3f60dd1d4994f5b4a5d1464b6
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 8574412962073106934
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 313587
+  packageName: Tropical Tiki Island (URP)
+  packageVersion: 1.0
+  assetPath: Assets/TropicalTikiIsland/Source/Terrain/TerrainLayers/RockyGround2.terrainlayer
+  uploadId: 739497
