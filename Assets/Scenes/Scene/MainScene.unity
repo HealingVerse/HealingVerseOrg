@@ -3444,7 +3444,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1045378510648870119, guid: 64b2754a8e0c1f14cab0ef6d6b7abc77, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0.00020942926
+      value: -0.00014580865
       objectReference: {fileID: 0}
     - target: {fileID: 1428434029170488570, guid: 64b2754a8e0c1f14cab0ef6d6b7abc77, type: 3}
       propertyPath: m_AnchorMax.x
@@ -4478,6 +4478,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1600111437}
     - target: {fileID: 1081373203779349134, guid: 018c3bf51d7a243de81aaae8e75a93bd, type: 3}
+      propertyPath: maxInteractDistance
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1081373203779349134, guid: 018c3bf51d7a243de81aaae8e75a93bd, type: 3}
       propertyPath: rightHandPrimaryButton.m_Reference
       value: 
       objectReference: {fileID: 4082941254493219820, guid: c348712bda248c246b8c49b3db54643f, type: 3}
@@ -4491,7 +4495,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1473876295781014046, guid: 018c3bf51d7a243de81aaae8e75a93bd, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.68
+      value: 0.172
       objectReference: {fileID: 0}
     - target: {fileID: 1473876295781014046, guid: 018c3bf51d7a243de81aaae8e75a93bd, type: 3}
       propertyPath: m_LocalPosition.z
