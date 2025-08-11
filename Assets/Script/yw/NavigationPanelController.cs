@@ -107,6 +107,10 @@ public class NavigationPanelController : MonoBehaviour
         playerData.SetUserScore(EEPoint, CYPoint, PAPoint);
         settingUI.SetActive(true);
         PlayerMoveLogic.Instance.CanMove();
+
+        Debug.Log(EEPoint);
+        Debug.Log(CYPoint);
+        Debug.Log(PAPoint);
     }
 
     public void OnToggleChanged(int index, bool isOn)
@@ -172,6 +176,7 @@ public class NavigationPanelController : MonoBehaviour
             endButton.gameObject.SetActive(false);
         }
     }
+
 
     private void ClearAllToggles()
     {
