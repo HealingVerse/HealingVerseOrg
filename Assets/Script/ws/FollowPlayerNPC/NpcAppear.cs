@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 
 public class NpcAppear : MonoBehaviour
 {
+    public static NpcAppear Instance;
     [Header("Refs")]
     public Transform hmd;                 // Main Camera(HMD)
     public GameObject npc;                // NPC(기본 비활성 권장)
@@ -21,6 +22,18 @@ public class NpcAppear : MonoBehaviour
 
     // 전방 기준 후보 각도(보이는 자리 우선 시도)
     private readonly float[] candidateAngles = { 15f, -15f, 60f, -60f, 90f, -90f, 135f, -135f, 180f };
+
+    void Start()
+    {
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+    }
 
     void Update()
     {
@@ -53,7 +66,7 @@ public class NpcAppear : MonoBehaviour
         }
     }
 
-    bool TryFindSummonSpot(out Vector3 bestPos)
+    public bool TryFindSummonSpot(out Vector3 bestPos)
     {
         bestPos = Vector3.zero;
 

@@ -39,20 +39,26 @@ public class TriggerVR : MonoBehaviour
                 case "SpawnAI":
                     BGMManager.Instance.ChangeBGM(1);
                     AIManager.Instance.ShowAi();
+                    NPCManager.Instance.HideNpc();
                     break;
                 case "SpawnWalk":
                     BGMManager.Instance.ChangeBGM(2);
+                    NPCManager.Instance.HideNpc();
                     break;
                 case "SpawnMeditation":
                     BGMManager.Instance.ChangeBGM(2);
+                    NPCManager.Instance.HideNpc();
                     break;
                 case "SpawnGame":
                     BGMManager.Instance.ChangeBGM(2);
+                    NPCManager.Instance.HideNpc();
                     break;
                 case "SpawnArea":
                     BGMManager.Instance.ChangeBGM(0);
                     MainLobbyUIManager.Instance.ShowLobbyUI();
+                    NPCManager.Instance.ShowNpc();
                     AIManager.Instance.HideAi();
+                    StartCoroutine(SummonNpcAfterTeleport());
                     break;
                 default:
                     break;
@@ -71,5 +77,36 @@ public class TriggerVR : MonoBehaviour
         triggerCollider.enabled = true;   // Trigger 다시 활성화
         isCooldown = false;               // 쿨다운 해제
         Debug.Log("[TriggerVR] Trigger 다시 활성화됨");
+    }
+
+    private IEnumerator SummonNpcAfterTeleport()
+    {
+        // 한 프레임 양보(텔레포트 시작)
+        yield return null;
+
+        // Locomotion이 끝날 때까지 대기
+        var system = teleportProvider.system;
+        float timeout = 2.0f; // 안전 타임아웃
+        float t = 0f;
+        while (system != null && system.busy && t < timeout)
+        {
+            t += Time.deltaTime;
+            yield return null;
+        }
+
+        // HMD 위치가 새 자리로 안정화되도록 한 프레임 더 대기(선택)
+            yield return null;
+
+        if (NpcAppear.Instance != null && NpcAppear.Instance.TryFindSummonSpot(out Vector3 pos))
+        {
+            NpcAppear.Instance.npc.transform.position = pos;
+            NpcAppear.Instance.npc.SetActive(true);
+            Debug.Log("npc : " + NpcAppear.Instance.npc.transform.position);
+            Debug.Log("xr" + NpcAppear.Instance.hmd.transform.position);
+        }
+        else
+        {
+            Debug.LogWarning("NPC 소환 위치를 찾지 못했습니다.");
+        }
     }
 }

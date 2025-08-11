@@ -106,6 +106,7 @@ public class NavigationPanelController : MonoBehaviour
         InventoryUI.SetActive(false);
         playerData.SetUserScore(EEPoint, CYPoint, PAPoint);
         settingUI.SetActive(true);
+        PlayerMoveLogic.Instance.CanMove();
     }
 
     public void OnToggleChanged(int index, bool isOn)
