@@ -25,7 +25,6 @@ public class NavigationPanelController : MonoBehaviour
     //섹션 분할 변수
     private int seperateSection;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
 
@@ -103,13 +102,29 @@ public class NavigationPanelController : MonoBehaviour
     public void OnEndButtonclicked()
     {
         InventoryUI.SetActive(false);
-        playerData.SetUserScore(EEPoint, CYPoint, PAPoint);
-        SettingsUIManager.Instance.AppearSettings();
-        PlayerMoveLogic.Instance.CanMove();
 
-        Debug.Log(EEPoint);
-        Debug.Log(CYPoint);
-        Debug.Log(PAPoint);
+        for(int i = 0; i < selectedPointArray.Length; i++)
+        {
+            if (i <= 4)
+            {
+                EEPoint += selectedPointArray[i];
+            }
+            else if (i <= 8)
+            {
+                CYPoint += selectedPointArray[i];
+            }
+            else {
+                PAPoint += selectedPointArray[i];
+            }
+        }
+
+        //playerData.SetUserScore(EEPoint, CYPoint, PAPoint);
+        //SettingsUIManager.Instance.AppearSettings();
+        //PlayerMoveLogic.Instance.CanMove();
+
+        Debug.Log($"EE Point : {EEPoint:F2}");
+        Debug.Log($"CY Point : {CYPoint:F2}");
+        Debug.Log($"PA Point : {PAPoint:F2}");
     }
 
     public void OnToggleChanged(int index, bool isOn)
@@ -118,28 +133,22 @@ public class NavigationPanelController : MonoBehaviour
 
         if(isOn)
         {
-
             for (int i = 0; i < toggles.Length; i++)
             {
-                if (i != index)
-                    toggles[i].SetIsOnWithoutNotify(false);
+                if (i != index) toggles[i].SetIsOnWithoutNotify(false);
             }
-
 
             if (seperateSection >= 1 && seperateSection <= 5)
             {
-                EEPoint += score;
                 selectedPointArray[seperateSection - 1] = score;
             }
 
             else if(seperateSection >= 6 && seperateSection <= 9)
             {
-                CYPoint += score;
                 selectedPointArray[seperateSection - 1] = score;
             }
 
             else {
-                PAPoint += (6-score);
                 selectedPointArray[seperateSection - 1] = (6 - score);
             }
         }
@@ -148,20 +157,16 @@ public class NavigationPanelController : MonoBehaviour
         {
             if (seperateSection >= 1 && seperateSection <= 5)
             {
-                EEPoint -= score;
                 selectedPointArray[seperateSection - 1] = -1;
             }
 
             else if (seperateSection >= 6 && seperateSection <= 9)
             {
-                CYPoint -= score;
                 selectedPointArray[seperateSection - 1] = -1;
-
             }
 
             else
             {
-                PAPoint -= (6-score);
                 selectedPointArray[seperateSection - 1] = -1;
             }
         }
