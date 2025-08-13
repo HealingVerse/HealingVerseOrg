@@ -37,31 +37,19 @@ public class TriggerVR : MonoBehaviour
             switch (spawnPoint.name)
             {
                 case "SpawnAI":
-                    BGMManager.Instance.ChangeBGM(1);
-                    AIManager.Instance.ShowAi();
-                    NPCManager.Instance.HideNpc();
+                    GoAIMap();
                     break;
                 case "SpawnWalk":
-                    BGMManager.Instance.ChangeBGM(2);
-                    NPCManager.Instance.HideNpc();
-                    WalkManager.Instance.StartWalk();
-                    StartCoroutine(StartWalkAfterTeleport());
+                    GoWalkMap();
                     break;
                 case "SpawnMeditation":
-                    BGMManager.Instance.ChangeBGM(3);
-                    NPCManager.Instance.HideNpc();
+                    GoMeditationMap();
                     break;
                 case "SpawnGame":
-                    BGMManager.Instance.ChangeBGM(3);
-                    NPCManager.Instance.HideNpc();
+                    GoGameMap();
                     break;
                 case "SpawnArea":
-                    BGMManager.Instance.ChangeBGM(0);
-                    MainLobbyUIManager.Instance.ShowLobbyUI();
-                    NPCManager.Instance.ShowNpc();
-                    AIManager.Instance.HideAi();
-                    WalkManager.Instance.EndWalk();
-                    StartCoroutine(SummonNpcAfterTeleport());
+                    GoLobby();
                     break;
                 default:
                     break;
@@ -70,6 +58,39 @@ public class TriggerVR : MonoBehaviour
             // Trigger 비활성화 후 3초 뒤 재활성화
             StartCoroutine(ReactivateTrigger(3f));
         }
+    }
+
+    public void GoAIMap()
+    {
+        BGMManager.Instance.ChangeBGM(1);
+        AIManager.Instance.ShowAi();
+        NPCManager.Instance.HideNpc();
+    }
+    public void GoWalkMap()
+    {
+        BGMManager.Instance.ChangeBGM(2);
+        NPCManager.Instance.HideNpc();
+        WalkManager.Instance.StartWalk();
+        StartCoroutine(StartWalkAfterTeleport());
+    }
+    public void GoGameMap()
+    {
+        BGMManager.Instance.ChangeBGM(3);
+        NPCManager.Instance.HideNpc();
+    }
+    public void GoMeditationMap()
+    {
+        BGMManager.Instance.ChangeBGM(3);
+        NPCManager.Instance.HideNpc();
+    }
+    public void GoLobby()
+    {
+        BGMManager.Instance.ChangeBGM(0);
+        MainLobbyUIManager.Instance.ShowLobbyUI();
+        NPCManager.Instance.ShowNpc();
+        AIManager.Instance.HideAi();
+        WalkManager.Instance.EndWalk();
+        StartCoroutine(SummonNpcAfterTeleport());
     }
 
     private IEnumerator ReactivateTrigger(float delay)
@@ -111,6 +132,7 @@ public class TriggerVR : MonoBehaviour
         {
             Debug.LogWarning("NPC 소환 위치를 찾지 못했습니다.");
         }
+        PlayerMoveLogic.Instance.CanMove();
     }
     
     private IEnumerator StartWalkAfterTeleport()

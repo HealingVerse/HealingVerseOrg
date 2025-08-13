@@ -7,12 +7,13 @@ public class ButtonTeleport : MonoBehaviour
     public TeleportationProvider teleportProvider;
     public Transform spawnPoint;
     public Button teleportButton;
+    public TriggerVR triggerVR;
     
     void Start()
     {
         teleportButton.onClick.AddListener(OnClickteleportButton);
     }
-    
+
     public void OnClickteleportButton()
     {
         TeleportRequest request = new TeleportRequest
@@ -20,7 +21,8 @@ public class ButtonTeleport : MonoBehaviour
             destinationPosition = spawnPoint.position,
             destinationRotation = spawnPoint.rotation
         };
-
         teleportProvider.QueueTeleportRequest(request);
+        triggerVR.GoLobby();
+        gameObject.SetActive(false);
     }
 }
