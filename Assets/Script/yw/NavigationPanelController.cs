@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
+
 public class NavigationPanelController : MonoBehaviour
 {
 
@@ -11,8 +12,10 @@ public class NavigationPanelController : MonoBehaviour
     public Button backButton;
     public Button endButton;
     public PlayerDataTest playerData;
+    
     //Toggle들
     public Toggle[] toggles;
+    public Text[] toggleText;
 
     //section 별 포인트
     private int EEPoint;
@@ -60,8 +63,10 @@ public class NavigationPanelController : MonoBehaviour
         }
 
         QuestionPanelController.setText(true);
-
         seperateSection++;
+
+        if (seperateSection == 10) switchText();
+
         ClearAllToggles();
         if (selectedPointArray[seperateSection - 1] != -1) { 
             if(seperateSection >= 10)
@@ -85,6 +90,9 @@ public class NavigationPanelController : MonoBehaviour
 
         QuestionPanelController.setText(false);
         seperateSection--;
+
+        if (seperateSection == 9) switchText();
+
         ClearAllToggles();
         if (selectedPointArray[seperateSection - 1] != -1)
         {
@@ -181,6 +189,17 @@ public class NavigationPanelController : MonoBehaviour
         }
     }
 
+    public void switchText()
+    {
+        string tempText;
+
+        for (int i = 0; i < toggleText.Length / 2; i++)
+        {
+            tempText = toggleText[i].text;
+            toggleText[i].text = toggleText[toggleText.Length-1-i].text;
+            toggleText[toggleText.Length-1-i].text = tempText;
+        }
+    }
 
     private void ClearAllToggles()
     {
