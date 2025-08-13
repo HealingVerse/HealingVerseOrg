@@ -126,9 +126,9 @@ public class NavigationPanelController : MonoBehaviour
             }
         }
 
-        //playerData.SetUserScore(EEPoint, CYPoint, PAPoint);
-        //SettingsUIManager.Instance.AppearSettings();
-        //PlayerMoveLogic.Instance.CanMove();
+        playerData.SetUserScore(EEPoint, CYPoint, PAPoint);
+        SettingsUIManager.Instance.AppearSettings();
+        PlayerMoveLogic.Instance.CanMove();
 
         Debug.Log($"EE Point : {EEPoint:F2}");
         Debug.Log($"CY Point : {CYPoint:F2}");

@@ -44,13 +44,15 @@ public class TriggerVR : MonoBehaviour
                 case "SpawnWalk":
                     BGMManager.Instance.ChangeBGM(2);
                     NPCManager.Instance.HideNpc();
+                    WalkManager.Instance.StartWalk();
+                    StartCoroutine(StartWalkAfterTeleport());
                     break;
                 case "SpawnMeditation":
-                    BGMManager.Instance.ChangeBGM(2);
+                    BGMManager.Instance.ChangeBGM(3);
                     NPCManager.Instance.HideNpc();
                     break;
                 case "SpawnGame":
-                    BGMManager.Instance.ChangeBGM(2);
+                    BGMManager.Instance.ChangeBGM(3);
                     NPCManager.Instance.HideNpc();
                     break;
                 case "SpawnArea":
@@ -58,6 +60,7 @@ public class TriggerVR : MonoBehaviour
                     MainLobbyUIManager.Instance.ShowLobbyUI();
                     NPCManager.Instance.ShowNpc();
                     AIManager.Instance.HideAi();
+                    WalkManager.Instance.EndWalk();
                     StartCoroutine(SummonNpcAfterTeleport());
                     break;
                 default:
@@ -95,7 +98,7 @@ public class TriggerVR : MonoBehaviour
         }
 
         // HMD 위치가 새 자리로 안정화되도록 한 프레임 더 대기(선택)
-            yield return null;
+        yield return null;
 
         if (NpcAppear.Instance != null && NpcAppear.Instance.TryFindSummonSpot(out Vector3 pos))
         {
@@ -108,5 +111,26 @@ public class TriggerVR : MonoBehaviour
         {
             Debug.LogWarning("NPC 소환 위치를 찾지 못했습니다.");
         }
+    }
+    
+    private IEnumerator StartWalkAfterTeleport()
+    {
+        // 한 프레임 양보(텔레포트 시작)
+        yield return null;
+
+        // Locomotion이 끝날 때까지 대기
+        var system = teleportProvider.system;
+        float timeout = 2.0f; // 안전 타임아웃
+        float t = 0f;
+        while (system != null && system.busy && t < timeout)
+        {
+            t += Time.deltaTime;
+            yield return null;
+        }
+
+        // HMD 위치가 새 자리로 안정화되도록 한 프레임 더 대기(선택)
+        yield return null;
+
+        PlayerMoveLogic.Instance.StopMove();
     }
 }
