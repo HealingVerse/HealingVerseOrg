@@ -48,7 +48,7 @@ public class TriggerVR : MonoBehaviour
                 case "SpawnGame":
                     GoGameMap();
                     break;
-                case "SpawnArea":
+                case "MainSpawn":
                     GoLobby();
                     break;
                 default:
@@ -71,6 +71,7 @@ public class TriggerVR : MonoBehaviour
         BGMManager.Instance.ChangeBGM(2);
         NPCManager.Instance.HideNpc();
         WalkManager.Instance.StartWalk();
+        MainLobbyLightController.Instance.HideLight();
         StartCoroutine(StartWalkAfterTeleport());
     }
     public void GoGameMap()
@@ -90,6 +91,7 @@ public class TriggerVR : MonoBehaviour
         NPCManager.Instance.ShowNpc();
         AIManager.Instance.HideAi();
         WalkManager.Instance.EndWalk();
+        MainLobbyLightController.Instance.ShowLight();
         StartCoroutine(SummonNpcAfterTeleport());
     }
 
