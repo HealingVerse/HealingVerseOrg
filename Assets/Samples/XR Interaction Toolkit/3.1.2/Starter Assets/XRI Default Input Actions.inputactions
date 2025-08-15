@@ -2106,6 +2106,15 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "FaceButtonB_Teleport",
+                    "type": "Button",
+                    "id": "76daceb7-c452-41a2-98c7-54ef47d1140a",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -2436,6 +2445,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "FaceButtonA_Interaction",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "4215b79a-3f2f-4e86-8e61-a0e7a71f6b54",
+                    "path": "<XRController>{RightHand}/secondaryButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "FaceButtonB_Teleport",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

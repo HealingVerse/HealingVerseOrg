@@ -4,6 +4,7 @@ public class WalkTypeManager : MonoBehaviour
 {
     public GameObject walkUI;
     public PlayerDataTest playerData;
+    public AutoPathWalkXRI autoPathWalk;
     public void StartActive()
     {
         walkUI.SetActive(false);
@@ -15,7 +16,12 @@ public class WalkTypeManager : MonoBehaviour
     public void StartPassive()
     {
         walkUI.SetActive(false);
-        // 애니메이션 시작 메서드 호출
+        PlayerMoveLogic.Instance.CanMove();
+        // 산책 애니메이션 시작
+        if (autoPathWalk != null)
+        {
+            autoPathWalk.StartWalk();
+        }
         playerData.CompleteContent("자연 산책");
     }
 }
