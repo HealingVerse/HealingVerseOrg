@@ -2192,6 +2192,15 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""FaceButtonB_Teleport"",
+                    ""type"": ""Button"",
+                    ""id"": ""76daceb7-c452-41a2-98c7-54ef47d1140a"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -2522,6 +2531,17 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""FaceButtonA_Interaction"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""4215b79a-3f2f-4e86-8e61-a0e7a71f6b54"",
+                    ""path"": ""<XRController>{RightHand}/secondaryButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""FaceButtonB_Teleport"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -3690,6 +3710,7 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
         m_XRIRightInteraction_ScaleOverTime = m_XRIRightInteraction.FindAction("Scale Over Time", throwIfNotFound: true);
         m_XRIRightInteraction_Newaction = m_XRIRightInteraction.FindAction("New action", throwIfNotFound: true);
         m_XRIRightInteraction_FaceButtonA_Interaction = m_XRIRightInteraction.FindAction("FaceButtonA_Interaction", throwIfNotFound: true);
+        m_XRIRightInteraction_FaceButtonB_Teleport = m_XRIRightInteraction.FindAction("FaceButtonB_Teleport", throwIfNotFound: true);
         // XRI Right Locomotion
         m_XRIRightLocomotion = asset.FindActionMap("XRI Right Locomotion", throwIfNotFound: true);
         m_XRIRightLocomotion_TeleportMode = m_XRIRightLocomotion.FindAction("Teleport Mode", throwIfNotFound: true);
@@ -4856,6 +4877,7 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
     private readonly InputAction m_XRIRightInteraction_ScaleOverTime;
     private readonly InputAction m_XRIRightInteraction_Newaction;
     private readonly InputAction m_XRIRightInteraction_FaceButtonA_Interaction;
+    private readonly InputAction m_XRIRightInteraction_FaceButtonB_Teleport;
     /// <summary>
     /// Provides access to input actions defined in input action map "XRI Right Interaction".
     /// </summary>
@@ -4924,6 +4946,10 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
         /// </summary>
         public InputAction @FaceButtonA_Interaction => m_Wrapper.m_XRIRightInteraction_FaceButtonA_Interaction;
         /// <summary>
+        /// Provides access to the underlying input action "XRIRightInteraction/FaceButtonB_Teleport".
+        /// </summary>
+        public InputAction @FaceButtonB_Teleport => m_Wrapper.m_XRIRightInteraction_FaceButtonB_Teleport;
+        /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
         public InputActionMap Get() { return m_Wrapper.m_XRIRightInteraction; }
@@ -4991,6 +5017,9 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
             @FaceButtonA_Interaction.started += instance.OnFaceButtonA_Interaction;
             @FaceButtonA_Interaction.performed += instance.OnFaceButtonA_Interaction;
             @FaceButtonA_Interaction.canceled += instance.OnFaceButtonA_Interaction;
+            @FaceButtonB_Teleport.started += instance.OnFaceButtonB_Teleport;
+            @FaceButtonB_Teleport.performed += instance.OnFaceButtonB_Teleport;
+            @FaceButtonB_Teleport.canceled += instance.OnFaceButtonB_Teleport;
         }
 
         /// <summary>
@@ -5044,6 +5073,9 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
             @FaceButtonA_Interaction.started -= instance.OnFaceButtonA_Interaction;
             @FaceButtonA_Interaction.performed -= instance.OnFaceButtonA_Interaction;
             @FaceButtonA_Interaction.canceled -= instance.OnFaceButtonA_Interaction;
+            @FaceButtonB_Teleport.started -= instance.OnFaceButtonB_Teleport;
+            @FaceButtonB_Teleport.performed -= instance.OnFaceButtonB_Teleport;
+            @FaceButtonB_Teleport.canceled -= instance.OnFaceButtonB_Teleport;
         }
 
         /// <summary>
@@ -6170,6 +6202,13 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnFaceButtonA_Interaction(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "FaceButtonB_Teleport" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnFaceButtonB_Teleport(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "XRI Right Locomotion" which allows adding and removing callbacks.
