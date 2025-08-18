@@ -13968,6 +13968,18 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: 0.166
       objectReference: {fileID: 0}
+    - target: {fileID: 4865729755290827164, guid: 00cc15251efd04e10a1d7e101f95f1de, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 170
+      objectReference: {fileID: 0}
+    - target: {fileID: 4865729755290827164, guid: 00cc15251efd04e10a1d7e101f95f1de, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 70
+      objectReference: {fileID: 0}
+    - target: {fileID: 5035852502099036138, guid: 00cc15251efd04e10a1d7e101f95f1de, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 100
+      objectReference: {fileID: 0}
     - target: {fileID: 5756267732378347006, guid: 00cc15251efd04e10a1d7e101f95f1de, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
