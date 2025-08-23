@@ -26,6 +26,8 @@ public class AITTS : MonoBehaviour
     public void StartTTS(string inputText)
     {
         loadingImg.SetActive(false);
+        if (ControllAIAnimation.Instance != null)
+            ControllAIAnimation.Instance.IdleAnim();
         StartCoroutine(SpeakSentences(inputText));
     }
 
@@ -48,6 +50,7 @@ public class AITTS : MonoBehaviour
         startTalkBtn.gameObject.SetActive(true);
         endAIBtn.gameObject.SetActive(true);
         aiDialogBox.SetActive(false);
+        // ControllAIAnimation.Instance.IdleAnim();
     }
 
     IEnumerator RequestTTS(string inputText)

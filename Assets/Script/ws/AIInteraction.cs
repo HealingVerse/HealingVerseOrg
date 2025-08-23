@@ -32,6 +32,8 @@ public class AIInteraction : MonoBehaviour
         if (moveProvider != null)
             moveProvider.enabled = false;
         loadingImg.SetActive(true);
+        if (ControllAIAnimation.Instance != null)
+            ControllAIAnimation.Instance.LoadingAnim();
         nlp.StartNlp();
         playerDataTest.CompleteContent("AI 상담");
     }
@@ -42,6 +44,8 @@ public class AIInteraction : MonoBehaviour
         loadingImg.SetActive(false);
         endBtn.SetActive(false);
         startTalkBtn.SetActive(false);
+        if (ControllAIAnimation.Instance != null)
+            ControllAIAnimation.Instance.IdleAnim();
         // 플레이어 이동 활성화
         if (moveProvider != null)
             moveProvider.enabled = true;

@@ -5,7 +5,7 @@ using System.Text;
 using UnityEngine.UI;
 public class GoogleSTT : MonoBehaviour
 {
-    public string googleApiKey = "AIzaSyAGK9TIcNHwGST-JRd-azyNbrM1yxwMJpU"; // 여기에 키 삽입
+    private string googleApiKey = "AIzaSyAGK9TIcNHwGST-JRd-azyNbrM1yxwMJpU"; // 여기에 키 삽입
     public NLPManager nlp;
 
     public IEnumerator RecognizeSpeech(AudioClip clip)
