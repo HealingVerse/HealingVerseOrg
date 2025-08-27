@@ -49,6 +49,8 @@ public class MicRecorder : MonoBehaviour
             StopRecording();
             loadingImg.SetActive(true);
             recordBtn.gameObject.SetActive(false);
+            if (ControllAIAnimation.Instance != null)
+                ControllAIAnimation.Instance.LoadingAnim();
         }
         else
         {
