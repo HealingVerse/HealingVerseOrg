@@ -39,9 +39,9 @@ public class TriggerVR : MonoBehaviour
                 case "SpawnAI":
                     GoAIMap();
                     break;
-                case "SpawnWalk":
+                /*case "SpawnWalk":
                     GoWalkMap();
-                    break;
+                    break;*/
                 case "SpawnMeditation":
                     GoMeditationMap();
                     break;
@@ -66,14 +66,14 @@ public class TriggerVR : MonoBehaviour
         AIManager.Instance.ShowAi();
         NPCManager.Instance.HideNpc();
     }
-    public void GoWalkMap()
+    /*public void GoWalkMap()
     {
         BGMManager.Instance.ChangeBGM(2);
         NPCManager.Instance.HideNpc();
         WalkManager.Instance.StartWalk();
         MainLobbyLightController.Instance.HideLight();
         StartCoroutine(StartWalkAfterTeleport());
-    }
+    }*/
     public void GoGameMap()
     {
         BGMManager.Instance.ChangeBGM(3);
