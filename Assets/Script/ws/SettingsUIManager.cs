@@ -10,12 +10,12 @@ public class SettingsUIManager : MonoBehaviour
     public PlayerDataTest playerData;
     [SerializeField] InputActionProperty vrSettingButton;
 
-    void Awake()
+    /*void Awake()
     {
         if (Instance == null) Instance = this;
         else Destroy(gameObject);
         if (settingsPanel.activeSelf) settingsPanel.SetActive(false);
-    }
+    }*/
 
     void Update()
     {
