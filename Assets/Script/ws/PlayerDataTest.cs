@@ -33,7 +33,7 @@ public class PlayerDataTest : MonoBehaviour
         scorePA = Math.Round(pa / 6, 2, MidpointRounding.AwayFromZero);
         CheckRecommendedContent();
         //MainLobbyUIManager.Instance.UpdateLobbyUI();
-        StatusManager.SetScore(scoreEE, scoreCY, scorePA);
+        StatusManager.SetScoreAndNotice(scoreEE, scoreCY, scorePA);
     }
 
     public void CheckRecommendedContent()

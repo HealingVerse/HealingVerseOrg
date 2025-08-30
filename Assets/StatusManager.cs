@@ -22,15 +22,12 @@ public class StatusManager : MonoBehaviour
     public double ScoreCY;
     public double ScorePA;
 
-    public void SetScore(double scoreEE, double scoreCY, double scorePA)
+    public void SetScoreAndNotice(double scoreEE, double scoreCY, double scorePA)
     {
         this.ScoreEE = scoreEE;
         this.ScoreCY = scoreCY;
         this.ScorePA = scorePA;
-    }
 
-    public void FillGraphForScore()
-    {
         // 0~6 °Ê 0~1 ¡§±‘»≠
         float normalizeEE = (float)(ScoreEE / 6f);
         float normalizeCY = (float)(ScoreCY / 6f);
