@@ -12,7 +12,6 @@ public class NavigationPanelController : MonoBehaviour
     public Button backButton;
     public Button endButton;
     public PlayerDataTest playerData;
-    public StatusManager statusManager;
     
     //Toggle들
     public Toggle[] toggles;
