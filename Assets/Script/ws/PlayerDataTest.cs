@@ -13,6 +13,7 @@ public class PlayerDataTest : MonoBehaviour
     public double scoreCY = 0; // 냉소 점수
     public double scorePA = 0; // 직무 효능감 점수
     private string userID = "코드부기";
+    private int OverCutOffCount;
 
     public NoticeManager NoticeManager;
 
@@ -33,7 +34,7 @@ public class PlayerDataTest : MonoBehaviour
         scoreCY = Math.Round(cy / 4, 2, MidpointRounding.AwayFromZero);
         scorePA = Math.Round(pa / 6, 2, MidpointRounding.AwayFromZero);
         CheckRecommendedContent();
-        NoticeManager.SetScoreAndNotice(scoreEE, scoreCY, scorePA);
+        NoticeManager.SetScoreAndNotice(scoreEE, scoreCY, scorePA, OverCutOffCount);
     }
 
     public void CheckRecommendedContent()
@@ -49,7 +50,8 @@ public class PlayerDataTest : MonoBehaviour
         if (addAchievementGame) recommendedContents.Add("성취감 게임");
 
         int count = (addMeditation ? 1 : 0) + (addAISession ? 1 : 0) + (addAchievementGame ? 1 : 0);
-        
+        OverCutOffCount = count;
+
         if (count > 2)
         {
             recommendedContents.Clear();

@@ -42,6 +42,8 @@ public class NoticeManager : MonoBehaviour
     public double CutOffCY;
     public double CutOffPA;
 
+    public int OverCutOffCount;
+
     void Start()
     {
         InformationButton.onClick.AddListener(OnClickInformationButton);
@@ -55,11 +57,12 @@ public class NoticeManager : MonoBehaviour
         if (EffectPA != null) EffectPA.gameObject.SetActive(false);
     }
 
-    public void SetScoreAndNotice(double scoreEE, double scoreCY, double scorePA)
+    public void SetScoreAndNotice(double scoreEE, double scoreCY, double scorePA, int OverCutOffCount)
     {
         this.ScoreEE = scoreEE;
         this.ScoreCY = scoreCY;
         this.ScorePA = scorePA;
+        this.OverCutOffCount = OverCutOffCount;
 
         // 0~6 → 0~1 정규화
         float normalizeEE = (float)(ScoreEE / 6f);
@@ -95,7 +98,8 @@ public class NoticeManager : MonoBehaviour
             else EffectPA.gameObject.SetActive(false);
         }
 
-        UpdateSubUITextOneLine();
+        // SubUI Update 파트
+        UpdateSubUI();
     }
 
     public void OnClickInformationButton()
@@ -106,67 +110,77 @@ public class NoticeManager : MonoBehaviour
         }
     }
 
-    private void UpdateSubUITextOneLine()
+    public void UpdateSubUI()
     {
-        var dims = new List<(string key, string name, string rec, double score, double cut)>
+        if (SubUIText == null) return;
+
+        // 유형-추천-점수-컷오프 매핑
+        var dims = new List<(string type, string rec, double score, double cut)>
     {
-        ("EE","정서적 탈진","명상",         ScoreEE, CutOffEE),
-        ("CY","냉소","AI 상담",             ScoreCY, CutOffCY),
-        ("PA","직무 효능감 저하","성취형 게임", ScorePA, CutOffPA),
+        ("정서적 탈진",   "명상",       ScoreEE, CutOffEE),
+        ("냉소",         "AI 상담",    ScoreCY, CutOffCY),
+        ("직무 효능감 저하", "성취감 게임", ScorePA, CutOffPA),
     };
 
-        // 컷오프 이상 항목만
+        // 3개 모두 초과(고강도)
+        if (OverCutOffCount >= 3)
+        {
+            SubUIText.text = "번아웃 유형 : 고강도 번아웃    추천 콘텐츠 : 전문가 상담";
+            return;
+        }
+
+        // 0개(경미): 컷오프에 가장 근접한 영역의 '가벼운' 추천 제시
+        if (OverCutOffCount < 1)
+        {
+            SubUIText.text = "번아웃 유형 : 경미    추천 콘텐츠 : 자율선택";
+            return;
+        }
+
+        // 컷오프 이상인 항목만 추림
         var active = dims.Where(d => d.score >= d.cut).ToList();
 
-        // ① 모두 미만이면 "경미"
-        if (active.Count == 0)
-        {
-            SubUIText.text = "경미";
-            return;
-        }
-
-        double eps = 1e-4;
-        double maxDelta = active.Max(d => d.score - d.cut);
-
-        // 공동 1위(동점) 그룹과 보조 그룹
-        var primary = active.Where(d => (d.score - d.cut) >= maxDelta - eps).ToList();
-        var secondary = active.Except(primary)
-                              .OrderByDescending(d => d.score - d.cut)
-                              .ToList();
-
-        string JoinNames(IEnumerable<(string key, string name, string rec, double score, double cut)> list)
-            => string.Join("/", list.Select(x => x.name));
-        string JoinRecs(IEnumerable<(string key, string name, string rec, double score, double cut)> list)
-            => string.Join("/", list.Select(x => x.rec));
-
-        // ② 출력 (구분자 '·' 없이)
+        // 1개 초과
         if (active.Count == 1)
         {
-            var p = active[0];
-            SubUIText.text = $"유형: {p.name}  추천: {p.rec}";
+            var a = active[0];
+            SubUIText.text = $"번아웃 유형 : {a.type}    추천 콘텐츠 : {a.rec}";
             return;
         }
 
-        // 공동 ‘주요’(동점) 있을 때
-        if (primary.Count >= 2)
+        // 2개 초과
+        if (active.Count == 2)
         {
-            string text = $"주요: {JoinNames(primary)}  추천: {JoinRecs(primary)}";
-            if (secondary.Count > 0)
-                text += $"  보조: {JoinNames(secondary)}";
-            SubUIText.text = text;
+            const double EPS = 1e-4;
+
+            bool tie = System.Math.Abs(active[0].score - active[1].score) <= EPS;
+
+            if (tie)
+            {
+                // 동점이면 PlayerDataTest.recommendedContents의 순서를 따름
+                List<string> order = (PlayerDataTest != null && PlayerDataTest.recommendedContents != null)
+                    ? PlayerDataTest.recommendedContents
+                    : new List<string>();
+
+                // order에 없는 경우 대비: 현재 active의 순서를 fallback로 사용
+                if (order.Count < 2)
+                    order = active.Select(x => x.rec).ToList();
+
+                active = active.OrderBy(x => order.IndexOf(x.rec)).ToList();
+            }
+            else
+            {
+                // 점수 높은 순
+                active = active.OrderByDescending(x => x.score).ToList();
+            }
+
+            string types = string.Join("/", active.Select(x => x.type));
+            string recs = string.Join("/", active.Select(x => x.rec));
+            SubUIText.text = $"번아웃 유형 : {types}    추천 콘텐츠 : {recs}";
             return;
         }
 
-        // 단일 ‘주요’ + 보조들
-        var top = primary[0];
-        if (secondary.Count == 1)
-        {
-            var s = secondary[0];
-            SubUIText.text = $"주요: {top.name}  보조: {s.name}  추천: {top.rec}/{s.rec}";
-        }
-        else // 보조 2개(셋 다 초과)
-        {
-            SubUIText.text = $"주요: {top.name}  보조: {JoinNames(secondary)}  추천: {top.rec}/{JoinRecs(secondary)}";
-        }
+        // 이외 예외상황(안 들어올 케이스지만 안전망)
+        SubUIText.text = "번아웃 유형 : 경미    추천 콘텐츠 : 자율선택";
     }
+
 }
