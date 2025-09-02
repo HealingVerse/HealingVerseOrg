@@ -13,6 +13,9 @@ public class PlayerDataTest : MonoBehaviour
     public double scoreCY = 0; // 냉소 점수
     public double scorePA = 0; // 직무 효능감 점수
     private string userID = "코드부기";
+
+    public NoticeManager NoticeManager;
+
     public bool HasCompletedContent(string content) => completedContents.Contains(content);
     public bool AllContentsCompleted() => completedContents.Count >= allContents.Count;
 
@@ -30,7 +33,7 @@ public class PlayerDataTest : MonoBehaviour
         scoreCY = Math.Round(cy / 4, 2, MidpointRounding.AwayFromZero);
         scorePA = Math.Round(pa / 6, 2, MidpointRounding.AwayFromZero);
         CheckRecommendedContent();
-        MainLobbyUIManager.Instance.UpdateLobbyUI();
+        NoticeManager.SetScoreAndNotice(scoreEE, scoreCY, scorePA);
     }
 
     public void CheckRecommendedContent()
