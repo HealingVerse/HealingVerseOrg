@@ -132,15 +132,16 @@ public class NavigationPanel2 : MonoBehaviour
             else PAPoint += score;               // Q10~Q15
         }
 
-        // 외부 시스템에 점수 전달 + UI 전환/플레이어 이동 허용
-        playerData.SetUserScore(EEPoint, CYPoint, PAPoint);
-        SettingsUIManager.Instance.AppearSettings();
-        PlayerMoveLogic.Instance.CanMove();
-
         // 디버그 로그
         Debug.Log($"EE Point : {EEPoint}");
         Debug.Log($"CY Point : {CYPoint}");
         Debug.Log($"PA Point : {PAPoint}");
+
+        // 외부 시스템에 점수 전달 + UI 전환/플레이어 이동 허용
+        playerData.SetUserScore(EEPoint, CYPoint, PAPoint);
+        SettingsUIManager.Instance.AppearSettings();
+        PlayerMoveLogic.Instance.CanMove();
+        
     }
 
     // ===== 헬퍼 =====
@@ -160,7 +161,17 @@ public class NavigationPanel2 : MonoBehaviour
     {
         int idx = CurrentIndex();
         int saved = selectedPointArray[idx];
-        responseSlider.SetValueWithoutNotify(saved == -1 ? 3 : saved); // 이벤트 호출 없이 표시만 변경
+
+        if (saved == -1)
+        {
+            // 최초 방문 시 '보통(3)'을 실제 응답으로도 기록
+            selectedPointArray[idx] = 3;
+            responseSlider.SetValueWithoutNotify(3);   // 이벤트 없이 표시만
+        }
+        else
+        {
+            responseSlider.SetValueWithoutNotify(saved);
+        }
     }
 
     // 문항 이동 시 라벨 자동 교체
