@@ -8,8 +8,6 @@ public class NpcDialogueData
     {
         switch (content)
         {
-            case "자연 산책":
-                return "자연 산책을 했구나.\n오늘 풍경이나 소리 중에 특히 마음이 머문 순간이 있었을까?\n내일도 그 순간을 다시 떠올려 보자.";
             case "명상":
                 return "명상을 했구나.\n호흡이 가장 편안했던 순간은 언제였는지 떠올려봐.\n그 감각을 오늘 하루에 한 번만 더 꺼내 쓰는 건 어때?";
             case "AI 상담":
@@ -46,6 +44,10 @@ public class NpcDialogueData
             {
                 type = SpecialDialogueType.ExpertRecommend;
                 return "지금 번아웃 정도가 꽤 심각한 것 같아...\n우리 콘텐츠도 즐겨보고, 전문가와의 상담도 꼭 고려해봐.";
+            }
+            else if (user.recommendedContents.Count == 0)
+            {
+                return "지금 번아웃 정도가 심각한 정도는 아니야.\n우리의 여러 콘텐츠를 즐기면서 너의 상태가 회복되길 바래!";
             }
             else
             {

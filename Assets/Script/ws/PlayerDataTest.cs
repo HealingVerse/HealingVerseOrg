@@ -6,13 +6,17 @@ using System;
 public class PlayerDataTest : MonoBehaviour
 {
     public List<string> completedContents = new List<string>();
-    public List<string> allContents = new List<string> { "자연 산책", "명상", "AI 상담", "성취감 게임" };
+    public List<string> allContents = new List<string> { "명상", "AI 상담", "성취감 게임" };
 
     public List<string> recommendedContents = new List<string>();
     public double scoreEE = 0; // 정서적 소진 점수
     public double scoreCY = 0; // 냉소 점수
     public double scorePA = 0; // 직무 효능감 점수
     private string userID = "코드부기";
+    private int OverCutOffCount;
+
+    public NoticeManager NoticeManager;
+
     public bool HasCompletedContent(string content) => completedContents.Contains(content);
     public bool AllContentsCompleted() => completedContents.Count >= allContents.Count;
 
@@ -30,7 +34,7 @@ public class PlayerDataTest : MonoBehaviour
         scoreCY = Math.Round(cy / 4, 2, MidpointRounding.AwayFromZero);
         scorePA = Math.Round(pa / 6, 2, MidpointRounding.AwayFromZero);
         CheckRecommendedContent();
-        MainLobbyUIManager.Instance.UpdateLobbyUI();
+        NoticeManager.SetScoreAndNotice(scoreEE, scoreCY, scorePA, OverCutOffCount);
     }
 
     public void CheckRecommendedContent()
@@ -46,10 +50,9 @@ public class PlayerDataTest : MonoBehaviour
         if (addAchievementGame) recommendedContents.Add("성취감 게임");
 
         int count = (addMeditation ? 1 : 0) + (addAISession ? 1 : 0) + (addAchievementGame ? 1 : 0);
+        OverCutOffCount = count;
 
-        if (count == 0)
-            recommendedContents.Add("자연산책");
-        else if (count > 2)
+        if (count > 2)
         {
             recommendedContents.Clear();
             recommendedContents.Add("전문가 상담");

@@ -125,14 +125,11 @@ public class NavigationPanelController : MonoBehaviour
                 PAPoint += selectedPointArray[i];
             }
         }
-
-        playerData.SetUserScore(EEPoint, CYPoint, PAPoint);
-        SettingsUIManager.Instance.AppearSettings();
-        PlayerMoveLogic.Instance.CanMove();
-
         Debug.Log($"EE Point : {EEPoint:F2}");
         Debug.Log($"CY Point : {CYPoint:F2}");
         Debug.Log($"PA Point : {PAPoint:F2}");
+
+        playerData.SetUserScore(EEPoint, CYPoint, PAPoint);
     }
 
     public void OnToggleChanged(int index, bool isOn)
