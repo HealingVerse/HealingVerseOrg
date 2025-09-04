@@ -139,8 +139,8 @@ public class NavigationPanel2 : MonoBehaviour
 
         // 외부 시스템에 점수 전달 + UI 전환/플레이어 이동 허용
         playerData.SetUserScore(EEPoint, CYPoint, PAPoint);
-        SettingsUIManager.Instance.AppearSettings();
-        PlayerMoveLogic.Instance.CanMove();
+        //SettingsUIManager.Instance.AppearSettings();
+        //PlayerMoveLogic.Instance.CanMove();
         
     }
 
