@@ -33,20 +33,24 @@ public class NoticeManager : MonoBehaviour
     [SerializeField] public Button InformationButton;
     [SerializeField] public GameObject InformationPanel;
 
-    [Header("Scores")]
-    public double ScoreEE;
-    public double ScoreCY;
-    public double ScorePA;
+    private double ScoreEE;
+    private double ScoreCY;
+    private double ScorePA;
+    private double CutOffEE;
+    private double CutOffCY;
+    private double CutOffPA;
+    private int OverCutOffCount;
 
-    public double CutOffEE;
-    public double CutOffCY;
-    public double CutOffPA;
-
-    public int OverCutOffCount;
+    [SerializeField] private Sprite defaultInformationImage;
+    [SerializeField] private Sprite ClickedInformationImage;
+    Image buttonImage;
 
     void Start()
     {
         InformationButton.onClick.AddListener(OnClickInformationButton);
+
+        buttonImage = InformationButton.GetComponent<Image>();
+        buttonImage.sprite = defaultInformationImage;
 
         CutOffEE = 3.71;
         CutOffCY = 3.56;
@@ -108,6 +112,9 @@ public class NoticeManager : MonoBehaviour
         {
             InformationPanel.SetActive(!InformationPanel.activeSelf);
         }
+
+        if (buttonImage.sprite == defaultInformationImage) buttonImage.sprite = ClickedInformationImage;
+        else buttonImage.sprite = defaultInformationImage;
     }
 
     public void UpdateSubUI()
