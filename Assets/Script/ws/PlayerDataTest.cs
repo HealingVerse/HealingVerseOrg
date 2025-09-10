@@ -23,7 +23,7 @@ public class PlayerDataTest : MonoBehaviour
     public void SetUserId(string id)
     {
         userID = id;
-        MainLobbyUIManager.Instance.UpdateLobbyUI();
+        // MainLobbyUIManager.Instance.UpdateLobbyUI();
     }
 
     public string GetUserId() { return userID; }
