@@ -53,16 +53,46 @@ public class LoginSystem : MonoBehaviour
             string nickname = await UserDataLoader.Instance.LoadNickname();
             if (nickname != null)
                 playerData.SetUserId(nickname);
+            int? level = await UserDataLoader.Instance.LoadGameLevel();
+            if (level != null)
+                playerData.SetGameLevel(level.Value);
+            int? total = await UserDataLoader.Instance.LoadGameTotalScore();
+            if (total != null)
+                playerData.SetGameScore(total.Value);
             logInUI.SetActive(false);
             logOutUI.SetActive(true);
+            LoginUiManager.Instance.AfterLogin();
+            bool isSurvey = await UserDataLoader.Instance.IsTimeToSurvey();
+            if (isSurvey)
+            {   // 설문 진행 시작
+                Debug.Log("설문 진행해야 될 시기입니다.");
+                SurveyUIManager.Instance.GoToSurvey();
+            }
+            else
+            {   // 최근 점수 로드
+                bool getReceunt = await UserDataLoader.Instance.GetRecentScore();
+                if (getReceunt)
+                {
+                    playerData.SetUserScore(UserDataLoader.Instance.currentSurveyScore.ee,
+                    UserDataLoader.Instance.currentSurveyScore.cy,
+                    UserDataLoader.Instance.currentSurveyScore.pa);
+                }
+            }
         }
         else
         { // 실패
             Debug.LogError("로그인 실패 " + result);
         }
     }
-    public void LogOut()
+    public void OnLogoutButtonClicked()
     {
+        _ = LogOut();
+    }
+    public async Task LogOut()
+    {
+        // 로그아웃할 때 게임 관련된 데이터 DB에 저장
+        await UserDataLoader.Instance.SaveGameLevel(playerData.GetGameLevel());
+        await UserDataLoader.Instance.SaveGameTotalScore(playerData.GetGameScore());
         AuthService.Instance.LogOut();
         logInUI.SetActive(true);
         logOutUI.SetActive(false);

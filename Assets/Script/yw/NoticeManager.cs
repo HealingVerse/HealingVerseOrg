@@ -68,22 +68,22 @@ public class NoticeManager : MonoBehaviour
         this.ScorePA = scorePA;
         this.OverCutOffCount = OverCutOffCount;
 
-        // 0~6 ¡æ 0~1 Á¤±ÔÈ­
+        // 0~6 â†’ 0~1 ì •ê·œí™”
         float normalizeEE = (float)(ScoreEE / 6f);
         float normalizeCY = (float)(ScoreCY / 6f);
         float normalizePA = (float)(ScorePA / 6f);
 
-        // fillAmount Àû¿ë
+        // fillAmount ì ìš©
         CountEE.fillAmount = normalizeEE;
         CountCY.fillAmount = normalizeCY;
         CountPA.fillAmount = normalizePA;
 
-        // ÅØ½ºÆ® Ç¥½Ãµµ °°ÀÌ ¾÷µ¥ÀÌÆ®
+        // í…ìŠ¤íŠ¸ í‘œì‹œë„ ê°™ì´ ì—…ë°ì´íŠ¸
         ScoreEEText.text = $"{ScoreEE:F2}";
         ScoreCYText.text = $"{ScoreCY:F2}";
         ScorePAText.text = $"{ScorePA:F2}";
 
-        // ÀÌÆåÆ® Á¦¾î ÄÚµå Ãß°¡ ÆÄÆ®
+        // ì´í™íŠ¸ ì œì–´ ì½”ë“œ ì¶”ê°€ íŒŒíŠ¸
         if (EffectEE != null)
         {
             if (ScoreEE >= CutOffEE) EffectEE.gameObject.SetActive(true);
@@ -102,7 +102,7 @@ public class NoticeManager : MonoBehaviour
             else EffectPA.gameObject.SetActive(false);
         }
 
-        // SubUI Update ÆÄÆ®
+        // SubUI Update íŒŒíŠ¸
         UpdateSubUI();
     }
 
@@ -121,40 +121,40 @@ public class NoticeManager : MonoBehaviour
     {
         if (SubUIText == null) return;
 
-        // À¯Çü-ÃßÃµ-Á¡¼ö-ÄÆ¿ÀÇÁ ¸ÅÇÎ
+        // ìœ í˜•-ì¶”ì²œ-ì ìˆ˜-ì»·ì˜¤í”„ ë§¤í•‘
         var dims = new List<(string type, string rec, double score, double cut)>
     {
-        ("Á¤¼­Àû Å»Áø",   "¸í»ó",       ScoreEE, CutOffEE),
-        ("³Ã¼Ò",         "AI »ó´ã",    ScoreCY, CutOffCY),
-        ("Á÷¹« È¿´É°¨ ÀúÇÏ", "¼ºÃë°¨ °ÔÀÓ", ScorePA, CutOffPA),
+        ("ì •ì„œì  íƒˆì§„",   "ëª…ìƒ",       ScoreEE, CutOffEE),
+        ("ëƒ‰ì†Œ",         "AI ìƒë‹´",    ScoreCY, CutOffCY),
+        ("ì§ë¬´ íš¨ëŠ¥ê° ì €í•˜", "ì„±ì·¨ê° ê²Œì„", ScorePA, CutOffPA),
     };
 
-        // 3°³ ¸ğµÎ ÃÊ°ú(°í°­µµ)
+        // 3ê°œ ëª¨ë‘ ì´ˆê³¼(ê³ ê°•ë„)
         if (OverCutOffCount >= 3)
         {
-            SubUIText.text = "¹ø¾Æ¿ô À¯Çü : °í°­µµ ¹ø¾Æ¿ô    ÃßÃµ ÄÜÅÙÃ÷ : Àü¹®°¡ »ó´ã";
+            SubUIText.text = "ë²ˆì•„ì›ƒ ìœ í˜• : ê³ ê°•ë„ ë²ˆì•„ì›ƒ    ì¶”ì²œ ì½˜í…ì¸  : ì „ë¬¸ê°€ ìƒë‹´";
             return;
         }
 
-        // 0°³(°æ¹Ì): ÄÆ¿ÀÇÁ¿¡ °¡Àå ±ÙÁ¢ÇÑ ¿µ¿ªÀÇ '°¡º­¿î' ÃßÃµ Á¦½Ã
+        // 0ê°œ(ê²½ë¯¸): ì»·ì˜¤í”„ì— ê°€ì¥ ê·¼ì ‘í•œ ì˜ì—­ì˜ 'ê°€ë²¼ìš´' ì¶”ì²œ ì œì‹œ
         if (OverCutOffCount < 1)
         {
-            SubUIText.text = "¹ø¾Æ¿ô À¯Çü : °æ¹Ì    ÃßÃµ ÄÜÅÙÃ÷ : ÀÚÀ²¼±ÅÃ";
+            SubUIText.text = "ë²ˆì•„ì›ƒ ìœ í˜• : ê²½ë¯¸    ì¶”ì²œ ì½˜í…ì¸  : ììœ¨ì„ íƒ";
             return;
         }
 
-        // ÄÆ¿ÀÇÁ ÀÌ»óÀÎ Ç×¸ñ¸¸ Ãß¸²
+        // ì»·ì˜¤í”„ ì´ìƒì¸ í•­ëª©ë§Œ ì¶”ë¦¼
         var active = dims.Where(d => d.score >= d.cut).ToList();
 
-        // 1°³ ÃÊ°ú
+        // 1ê°œ ì´ˆê³¼
         if (active.Count == 1)
         {
             var a = active[0];
-            SubUIText.text = $"¹ø¾Æ¿ô À¯Çü : {a.type}    ÃßÃµ ÄÜÅÙÃ÷ : {a.rec}";
+            SubUIText.text = $"ë²ˆì•„ì›ƒ ìœ í˜• : {a.type}    ì¶”ì²œ ì½˜í…ì¸  : {a.rec}";
             return;
         }
 
-        // 2°³ ÃÊ°ú
+        // 2ê°œ ì´ˆê³¼
         if (active.Count == 2)
         {
             const double EPS = 1e-4;
@@ -163,12 +163,12 @@ public class NoticeManager : MonoBehaviour
 
             if (tie)
             {
-                // µ¿Á¡ÀÌ¸é PlayerDataTest.recommendedContentsÀÇ ¼ø¼­¸¦ µû¸§
+                // ë™ì ì´ë©´ PlayerDataTest.recommendedContentsì˜ ìˆœì„œë¥¼ ë”°ë¦„
                 List<string> order = (PlayerDataTest != null && PlayerDataTest.recommendedContents != null)
                     ? PlayerDataTest.recommendedContents
                     : new List<string>();
 
-                // order¿¡ ¾ø´Â °æ¿ì ´ëºñ: ÇöÀç activeÀÇ ¼ø¼­¸¦ fallback·Î »ç¿ë
+                // orderì— ì—†ëŠ” ê²½ìš° ëŒ€ë¹„: í˜„ì¬ activeì˜ ìˆœì„œë¥¼ fallbackë¡œ ì‚¬ìš©
                 if (order.Count < 2)
                     order = active.Select(x => x.rec).ToList();
 
@@ -176,18 +176,18 @@ public class NoticeManager : MonoBehaviour
             }
             else
             {
-                // Á¡¼ö ³ôÀº ¼ø
+                // ì ìˆ˜ ë†’ì€ ìˆœ
                 active = active.OrderByDescending(x => x.score).ToList();
             }
 
             string types = string.Join("/", active.Select(x => x.type));
             string recs = string.Join("/", active.Select(x => x.rec));
-            SubUIText.text = $"¹ø¾Æ¿ô À¯Çü : {types}    ÃßÃµ ÄÜÅÙÃ÷ : {recs}";
+            SubUIText.text = $"ë²ˆì•„ì›ƒ ìœ í˜• : {types}    ì¶”ì²œ ì½˜í…ì¸  : {recs}";
             return;
         }
 
-        // ÀÌ¿Ü ¿¹¿Ü»óÈ²(¾È µé¾î¿Ã ÄÉÀÌ½ºÁö¸¸ ¾ÈÀü¸Á)
-        SubUIText.text = "¹ø¾Æ¿ô À¯Çü : °æ¹Ì    ÃßÃµ ÄÜÅÙÃ÷ : ÀÚÀ²¼±ÅÃ";
+        // ì´ì™¸ ì˜ˆì™¸ìƒí™©(ì•ˆ ë“¤ì–´ì˜¬ ì¼€ì´ìŠ¤ì§€ë§Œ ì•ˆì „ë§)
+        SubUIText.text = "ë²ˆì•„ì›ƒ ìœ í˜• : ê²½ë¯¸    ì¶”ì²œ ì½˜í…ì¸  : ììœ¨ì„ íƒ";
     }
 
 }

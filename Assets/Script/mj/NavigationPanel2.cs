@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using System;
+using System.Threading.Tasks;
 
 public class NavigationPanel2 : MonoBehaviour
 {
@@ -26,7 +28,7 @@ public class NavigationPanel2 : MonoBehaviour
     private int seperateSection;                   // 현재 문항(1~15). UI/사람 읽기용 번호
 
     // 도메인별 합계(EE: 1~5, CY: 6~9, PA: 10~15)
-    private int EEPoint, CYPoint, PAPoint;
+    private double EEPoint, CYPoint, PAPoint;
 
     // 라벨 고정 문자열(라벨은 문항 유형에 따라 좌/우가 바뀜. 저장 로직에는 영향 없음)
     private const string VeryDisagree = "매우 그렇지 않다";
@@ -112,6 +114,10 @@ public class NavigationPanel2 : MonoBehaviour
     // 제출(종료) 처리: 이 시점에 "한 번만" 점수 합산 수행
     public void OnEndButtonClicked()
     {
+        _ = EndServey();
+    }
+    public async Task EndServey()
+    {
         // 설문 패널 숨김
         InventoryUI.SetActive(false);
 
@@ -138,10 +144,14 @@ public class NavigationPanel2 : MonoBehaviour
         Debug.Log($"PA Point : {PAPoint}");
 
         // 외부 시스템에 점수 전달 + UI 전환/플레이어 이동 허용
-        playerData.SetUserScore(EEPoint, CYPoint, PAPoint);
+        double scoreEE = Math.Round(EEPoint / 5, 2, MidpointRounding.AwayFromZero);
+        double scoreCY = Math.Round(CYPoint / 4, 2, MidpointRounding.AwayFromZero);
+        double scorePA = Math.Round(PAPoint / 6, 2, MidpointRounding.AwayFromZero);
+        playerData.SetUserScore(scoreEE, scoreCY, scorePA);
         //SettingsUIManager.Instance.AppearSettings();
         //PlayerMoveLogic.Instance.CanMove();
-        
+        // DB에 점수 저장
+        bool result = await UserDataLoader.Instance.SaveSurveyScore(scoreEE, scoreCY, scorePA);
     }
 
     // ===== 헬퍼 =====
