@@ -16135,7 +16135,7 @@ Transform:
   m_GameObject: {fileID: 843417344}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 156.4, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -16162,6 +16162,12 @@ MonoBehaviour:
   - {fileID: 1644587616}
   - {fileID: 610777893}
   - {fileID: 1038529812}
+  skyboxes:
+  - {fileID: 2100000, guid: fe4e130f9947345a2b213cb5038851a2, type: 2}
+  - {fileID: 2100000, guid: 3eabf3f128aabe14f8e34a7d328085bc, type: 2}
+  - {fileID: 2100000, guid: 92f57fdbf6452d94fa9993ff4cfef6eb, type: 2}
+  - {fileID: 2100000, guid: 860a66ca4259b384f9ec01b687f71c3c, type: 2}
+  fallbackSkybox: {fileID: 0}
 --- !u!4 &846629265 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 362615543968769420, guid: f9ef2a3751b0d5042982e21ed60b693a, type: 3}
