@@ -1,7 +1,9 @@
+// 상단 using 동일
+
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.XR.Interaction.Toolkit.Locomotion.Teleportation;
-using System.Collections;
 
 public class ButtonTeleport : MonoBehaviour
 {
@@ -14,6 +16,9 @@ public class ButtonTeleport : MonoBehaviour
 
     [Header("UI")]
     public Button teleportButton;
+
+    [Header("Guide")]
+    public GuideMoveManager guideMoveManager;
 
     private bool isBusy = false;
 
@@ -55,18 +60,18 @@ public class ButtonTeleport : MonoBehaviour
         var system = teleportProvider.system;
         float t = 0f, timeout = 2f;
 
-        // 텔레포트 진행 대기
         while (system != null && system.busy && t < timeout)
         {
             t += Time.deltaTime;
             yield return null;
         }
-
-        // 한 프레임 여유
-        yield return null;
+        yield return null; // 한 프레임 여유
 
         // 4) 목적지 제외 모두 끄기
         MeditationMapManager.Instance.FinalizeSwitch(targetWorld);
+
+        // 5) 가이드를 목적지 스폰으로 이동 (플레이어 스폰을 fallback으로도 전달)
+        guideMoveManager?.MoveGuideTo(targetWorld, spawnPoint);
 
         isBusy = false;
         if (teleportButton) teleportButton.interactable = true;
