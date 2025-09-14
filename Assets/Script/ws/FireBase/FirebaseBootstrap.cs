@@ -1,4 +1,3 @@
-// FirebaseBootstrap.cs
 using UnityEngine;
 using Firebase;
 using Firebase.Auth;

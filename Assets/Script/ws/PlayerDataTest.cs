@@ -43,6 +43,7 @@ public class PlayerDataTest : MonoBehaviour
 
     public void SetUserScore(double ee, double cy, double pa)
     {
+        _ = ChartManager.Instance.DrawFirstPage();
         scoreEE = ee;
         scoreCY = cy;
         scorePA = pa;

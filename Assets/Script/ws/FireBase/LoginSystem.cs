@@ -1,6 +1,5 @@
 using UnityEngine;
 using System.Threading.Tasks;
-using Firebase;
 using TMPro;
 
 public class LoginSystem : MonoBehaviour
@@ -73,9 +72,9 @@ public class LoginSystem : MonoBehaviour
                 bool getReceunt = await UserDataLoader.Instance.GetRecentScore();
                 if (getReceunt)
                 {
-                    playerData.SetUserScore(UserDataLoader.Instance.currentSurveyScore.ee,
-                    UserDataLoader.Instance.currentSurveyScore.cy,
-                    UserDataLoader.Instance.currentSurveyScore.pa);
+                    playerData.SetUserScore(UserDataLoader.Instance.GetcurrentSurveyScoreEE(),
+                    UserDataLoader.Instance.GetcurrentSurveyScoreCY(),
+                    UserDataLoader.Instance.GetcurrentSurveyScorePA());
                 }
             }
         }

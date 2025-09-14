@@ -2,25 +2,39 @@ using UnityEngine;
 using Firebase.Firestore;
 using System.Threading.Tasks;
 using System;
-using Firebase;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.InteropServices;
 
+
+public class SurveyScore
+{
+    public double ee;
+    public double cy;
+    public double pa;
+    public Timestamp createdAt;
+}
+public class PageCursor
+{
+    public Timestamp createdAt;
+    public String docId;
+}
+public class PagedSurvey
+{
+    public List<SurveyScore> items;
+    public PageCursor nextCursor;
+    public PageCursor prevCursor;
+    public bool hasNext;
+    public bool hasPrev;
+}
 public class UserDataLoader : MonoBehaviour
 {
     public static UserDataLoader Instance;
     static DocumentReference UserDoc(string uid) => FirebaseBootstrap.DB.Collection("users").Document(uid);
     static CollectionReference ScoresCol(string uid) => UserDoc(uid).Collection("scores");
-    public SurveyScore currentSurveyScore;
-    public List<SurveyScore> chartSurveyScore = new List<SurveyScore>();
-    public class SurveyScore
-    {
-        public double ee;
-        public double cy;
-        public double pa;
-        public Timestamp createdAt;
-    }
+    private SurveyScore currentSurveyScore;
+    public double GetcurrentSurveyScoreEE() => currentSurveyScore.ee;
+    public double GetcurrentSurveyScoreCY() => currentSurveyScore.cy;
+    public double GetcurrentSurveyScorePA() => currentSurveyScore.pa;
 
     void Awake()
     {
@@ -166,6 +180,100 @@ public class UserDataLoader : MonoBehaviour
     }
 
     // 차트 그리기용 점수 3개 가져오기 - 페이지 사용
+    public async Task<PagedSurvey> GetChartData(int pageSize = 3, PageCursor startAfter = null, bool prev = false)
+    {
+        if (!AuthService.Instance.IsLoggedIn()) return null;
+        string uid = AuthService.Instance.GetCurrentUserId();
+        if (uid == null)
+        {
+            Debug.LogError("로그인된 사용자가 없습니다.");
+            return null;
+        }
+        try
+        {
+            var q = ScoresCol(uid).OrderByDescending("createdAt").OrderBy(FieldPath.DocumentId);
+            if (startAfter != null && !prev)
+            {   // 
+                q = q.StartAfter(startAfter.createdAt, startAfter.docId);
+            }
+            else if (startAfter != null && prev)
+            {
+                q = q.EndBefore(startAfter.createdAt, startAfter.docId);
+            }
+            q = prev ? q.LimitToLast(pageSize + 1) : q.Limit(pageSize + 1);
+            var snap = await q.GetSnapshotAsync();
+            var docs = snap.Documents.ToList();
+            bool more = docs.Count > pageSize;
+
+            List<DocumentSnapshot> windowDocs = new List<DocumentSnapshot>(pageSize);
+            if (prev)
+            {
+                int take = Math.Min(pageSize, docs.Count);
+                for (int i = docs.Count - take; i < docs.Count; ++i) windowDocs.Add(docs[i]);
+            }
+            else
+            {
+                int take = Math.Min(pageSize, docs.Count);
+                for (int i = 0; i < take; ++i) windowDocs.Add(docs[i]);
+            }
+            
+            var list = new List<SurveyScore>(windowDocs.Count);
+            for (int i = 0; i < windowDocs.Count; ++i)
+            {
+                var d = windowDocs[i];
+                list.Add(new SurveyScore
+                {
+                    ee = d.GetValue<double>("ee"),
+                    cy = d.GetValue<double>("cy"),
+                    pa = d.GetValue<double>("pa"),
+                    createdAt = d.GetValue<Timestamp>("createdAt", ServerTimestampBehavior.Estimate)
+                });
+            }
+            
+            PageCursor first = null, last = null;
+            if (windowDocs.Count > 0)
+            {
+                var f = windowDocs[0];
+                var l = windowDocs[windowDocs.Count - 1];
+                first = new PageCursor
+                {
+                    createdAt = f.GetValue<Timestamp>("createdAt", ServerTimestampBehavior.Estimate),
+                    docId = f.Id
+                };
+                last = new PageCursor
+                {
+                    createdAt = l.GetValue<Timestamp>("createdAt", ServerTimestampBehavior.Estimate),
+                    docId = l.Id
+                };
+            }
+
+            bool hasN = false, hasP = false;
+            if (!prev)
+            {
+                hasN = more;
+                hasP = (startAfter != null);
+            }
+            else
+            {
+                hasP = more;
+                hasN = (startAfter != null);
+            }
+            return new PagedSurvey
+            {
+                items = list,
+                nextCursor = last,
+                prevCursor = first,
+                hasNext = hasN,
+                hasPrev = hasP
+            };
+        }
+        catch (Exception ex)
+        {
+            Debug.LogError($"GetSnapshotAsync 실패: {ex.GetType().Name} | {ex.Message}");
+            Debug.LogException(ex);
+            return null;
+        }
+    }
 
     // 게임 레벨 저장하기
     public async Task SaveGameLevel(int level)
