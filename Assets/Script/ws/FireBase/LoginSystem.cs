@@ -10,6 +10,8 @@ public class LoginSystem : MonoBehaviour
     public TMP_InputField logInEmail;
     public TMP_InputField logInPassword;
     public PlayerDataTest playerData;
+    public GameObject signInUI;
+    public GameObject signUpUI;
     public GameObject logInUI;
     public GameObject logOutUI;
 
@@ -24,11 +26,17 @@ public class LoginSystem : MonoBehaviour
         string p = password.text;
         string n = nickname.text;
 
+        email.text = "";
+        password.text = "";
+        nickname.text = "";
+
         string result = await AuthService.Instance.Register(e, p, n);
 
         if (result == null)
         { // 성공
             Debug.Log("회원가입 성공!");
+            signInUI.SetActive(true);
+            signUpUI.SetActive(false);
         }
         else
         { // 실패
@@ -45,6 +53,9 @@ public class LoginSystem : MonoBehaviour
         string e = logInEmail.text + "@healing.verse";
         string p = logInPassword.text;
         string result = await AuthService.Instance.LogIn(e, p);
+
+        logInEmail.text = "";
+        logInPassword.text = "";
 
         if (result == null)
         { // 성공

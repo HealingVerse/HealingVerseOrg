@@ -3,11 +3,11 @@ using UnityEngine;
 public class LoginUiManager : MonoBehaviour
 {
     public static LoginUiManager Instance;
-    public GameObject optionUi;
-    public GameObject optionLoginUi;
-    public GameObject backBtn;
-    public GameObject optionMainUi;
-    public GameObject keyboard;
+    [SerializeField] private GameObject optionUi;
+    [SerializeField] private GameObject optionLoginUi;
+    [SerializeField] private GameObject backBtn;
+    [SerializeField] private GameObject optionMainUi;
+    [SerializeField] private GameObject keyboard;
 
     void Start()
     {

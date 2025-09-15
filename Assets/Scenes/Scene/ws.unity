@@ -659,6 +659,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 184426360}
   m_CullTransparentMesh: 1
+--- !u!1 &204759980 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4383570523278389377, guid: fe8a02afd0f70479bab43726edc11f21, type: 3}
+  m_PrefabInstance: {fileID: 1260456880}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &234832418
 GameObject:
   m_ObjectHideFlags: 0
@@ -8486,6 +8491,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1065891728}
   m_CullTransparentMesh: 1
+--- !u!1 &1096322980 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5104818876941919101, guid: fe8a02afd0f70479bab43726edc11f21, type: 3}
+  m_PrefabInstance: {fileID: 1260456880}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1102748314
 GameObject:
   m_ObjectHideFlags: 0
@@ -22324,6 +22334,14 @@ PrefabInstance:
       propertyPath: password
       value: 
       objectReference: {fileID: 1916835026}
+    - target: {fileID: 5468975473259366435, guid: 642e30ec4ccba4508af9d6691f29cd8f, type: 3}
+      propertyPath: signInUI
+      value: 
+      objectReference: {fileID: 204759980}
+    - target: {fileID: 5468975473259366435, guid: 642e30ec4ccba4508af9d6691f29cd8f, type: 3}
+      propertyPath: signUpUI
+      value: 
+      objectReference: {fileID: 1096322980}
     - target: {fileID: 5468975473259366435, guid: 642e30ec4ccba4508af9d6691f29cd8f, type: 3}
       propertyPath: logInEmail
       value: 
