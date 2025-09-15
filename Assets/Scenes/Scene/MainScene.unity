@@ -1344,6 +1344,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02c211ed02e98ae4fa23ade9c2b8a5a5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  InhaleButton: {fileID: 427985086}
 --- !u!114 &133196862
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1356,6 +1357,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11cda6a2beb23cd4aa87554ba176eb40, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  NarrationButton: {fileID: 1573486440}
 --- !u!114 &133196863
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1368,6 +1370,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 152c304bba5e25b448395d96a3e1613e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  BackButton: {fileID: 663834742}
+  PlayButton: {fileID: 1615801484}
+  NextButton: {fileID: 1759590498}
+  SessionText: {fileID: 431333594}
 --- !u!114 &133196864
 MonoBehaviour:
   m_ObjectHideFlags: 0

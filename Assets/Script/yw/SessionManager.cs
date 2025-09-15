@@ -1,8 +1,18 @@
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class SessionManager : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
+    [Header("Session Controll UI")]
+    [SerializeField] private Button BackButton;
+    [SerializeField] private Button PlayButton;
+    [SerializeField] private Button NextButton;
+
+    [Header("Session Info UI")]
+    [SerializeField] private TextMeshProUGUI SessionText;
+
     void Start()
     {
         
@@ -13,4 +23,7 @@ public class SessionManager : MonoBehaviour
     {
         
     }
+
+
+
 }
