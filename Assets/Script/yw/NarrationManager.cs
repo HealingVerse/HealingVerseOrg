@@ -3,10 +3,6 @@ using UnityEngine.UI;
 using TMPro;
 using System.Collections;
 using System.Collections.Generic;
-using System.Threading.Tasks;
-
-public interface INarrationProvider { Task<List<string>> FetchAsync(int count, string theme, string tone); }
-public interface ITTSProvider { void Speak(string text); bool IsSpeaking { get; } }
 
 public class NarrationManager : MonoBehaviour
 {
@@ -14,43 +10,46 @@ public class NarrationManager : MonoBehaviour
     [SerializeField] TextMeshProUGUI GuideText;
     [SerializeField] CanvasGroup GuidePanel;
     [SerializeField] float fade = 0.25f;
-    [SerializeField] float minShowSeconds = 2.5f;
-    [SerializeField] float intervalSeconds = 45f;
-    [SerializeField] MonoBehaviour providerBehaviour;
-    [SerializeField] MonoBehaviour ttsBehaviour;
+    [SerializeField] float minShowSeconds = 2f;
+    [SerializeField] float postDelayAfterTtsEnd = 4f;
+    [SerializeField] GPTNarrationProvider provider;
+    [SerializeField] AITTS_SingleShot tts;
     [SerializeField] int highWatermark = 12;
     [SerializeField] int lowWatermark = 5;
     [SerializeField] string theme = "meditation";
     [SerializeField] string tone = "calm";
+    [SerializeField] bool clearOnStop = false;
+    [SerializeField] float firstQueueWaitTimeout = 5f;
+    [SerializeField] float refillWaitTimeout = 5f;
+    [SerializeField] float ttsSafetyTimeout = 30f;
+    [SerializeField] bool logDetail = true;
 
     readonly Queue<string> q = new Queue<string>();
-    INarrationProvider provider;
-    ITTSProvider tts;
-    bool refilling;
     bool playing;
+    bool refilling;
     Coroutine loop;
 
     void Awake()
     {
-        provider = providerBehaviour as INarrationProvider;
-        tts = ttsBehaviour as ITTSProvider;
-        //if (provider == null) provider = new DummyNarrationProvider();
         if (NarrationButton) NarrationButton.onClick.AddListener(Toggle);
         if (GuidePanel) GuidePanel.alpha = 0f;
     }
 
-    public void SetInterval(float sec) { intervalSeconds = Mathf.Max(1f, sec); }
+    public void SetInterval(float sec)
+    {
+        postDelayAfterTtsEnd = Mathf.Max(0f, sec);
+    }
 
     public void Prewarm()
     {
-        if (q.Count >= lowWatermark) return;
-        TryRefill(true);
+        if (q.Count < lowWatermark) StartCoroutine(Refill());
     }
 
-    public void StartPlay(float firstDelay = 5f)
+    public void StartPlay(float firstDelay = 0f)
     {
         StopPlay();
         playing = true;
+        Prewarm();
         loop = StartCoroutine(Loop(firstDelay));
     }
 
@@ -59,87 +58,93 @@ public class NarrationManager : MonoBehaviour
         playing = false;
         if (loop != null) StopCoroutine(loop);
         loop = null;
+        if (tts) tts.StopNow();
+        if (clearOnStop) q.Clear();
         if (GuidePanel) GuidePanel.alpha = 0f;
     }
 
-    public void Pause() { StopPlay(); }
-    public void Resume() { if (!playing) { StartPlay(0f); } }
-
-    public void Toggle()
-    {
-        if (playing) StopPlay();
-        else StartPlay(0.5f);
-    }
+    public void Toggle() { if (playing) StopPlay(); else StartPlay(0.3f); }
 
     IEnumerator Loop(float firstDelay)
     {
-        yield return new WaitForSeconds(firstDelay);
-        TryRefill(false);
-        while (true)
+        if (firstDelay > 0f) yield return new WaitForSeconds(firstDelay);
+
+        float t = 0f;
+        while (q.Count == 0 && t < firstQueueWaitTimeout)
         {
-            if (q.Count == 0) { yield return new WaitForSeconds(0.25f); TryRefill(false); continue; }
+            if (!refilling) Prewarm();
+            t += Time.deltaTime;
+            yield return null;
+        }
+
+        while (playing)
+        {
+            if (q.Count == 0)
+            {
+                if (!refilling) Prewarm();
+                float w = 0f;
+                while (q.Count == 0 && w < refillWaitTimeout)
+                {
+                    w += Time.deltaTime;
+                    yield return null;
+                }
+                if (q.Count == 0) { yield return null; continue; }
+            }
+
             var line = q.Dequeue();
+            if (logDetail) Debug.Log("[Narration] line: " + line);
             if (GuideText) GuideText.text = line;
             if (GuidePanel) yield return FadeTo(1f);
-            if (tts != null) tts.Speak(line);
+
+            if (tts) tts.Speak(line);
 
             float shown = 0f;
+            float safety = 0f;
             while (true)
             {
                 bool talking = tts != null && tts.IsSpeaking;
                 if (!talking && shown >= minShowSeconds) break;
                 shown += Time.deltaTime;
+                safety += Time.deltaTime;
+                if (safety > ttsSafetyTimeout) { if (logDetail) Debug.LogWarning("[Narration] TTS timeout"); break; }
                 yield return null;
             }
 
             if (GuidePanel) yield return FadeTo(0f);
 
-            float wait = intervalSeconds;
-            while (wait > 0f)
-            {
-                wait -= Time.deltaTime;
-                yield return null;
-            }
+            float wait = postDelayAfterTtsEnd;
+            if (logDetail) Debug.Log("[Narration] post wait " + wait + "s");
+            while (wait > 0f) { wait -= Time.deltaTime; yield return null; }
 
-            TryRefill(false);
+            if (q.Count <= lowWatermark) Prewarm();
         }
     }
 
-    void TryRefill(bool force)
+    IEnumerator Refill()
     {
-        if (refilling) return;
-        if (!force && q.Count > lowWatermark) return;
-        StartRefill();
-    }
-
-    async void StartRefill()
-    {
+        if (refilling) yield break;
         refilling = true;
-        int need = Mathf.Max(0, highWatermark - q.Count);
-        if (need > 0)
+
+        var task = provider != null ? provider.FetchAsync(Mathf.Max(1, highWatermark - q.Count), theme, tone) : null;
+        while (task != null && !task.IsCompleted) yield return null;
+
+        if (task != null && task.Result != null)
         {
-            var list = await SafeFetch(need);
-            if (list != null) for (int i = 0; i < list.Count; i++) q.Enqueue(list[i]);
+            for (int i = 0; i < task.Result.Count; i++)
+            {
+                var s = task.Result[i];
+                if (!string.IsNullOrEmpty(s)) q.Enqueue(s);
+            }
+            if (logDetail) Debug.Log("[Narration] refill added: " + task.Result.Count + " (q=" + q.Count + ")");
         }
         refilling = false;
     }
 
-    async Task<List<string>> SafeFetch(int need)
-    {
-        try { return await provider.FetchAsync(need, theme, tone); }
-        catch { return new List<string> { "지금 이 순간의 호흡을 느껴보세요.", "어깨 힘을 풀고, 턱을 이완합니다." }; }
-    }
-
     IEnumerator FadeTo(float a)
     {
-        float s = GuidePanel.alpha;
-        float t = 0f;
-        while (t < fade)
-        {
-            t += Time.deltaTime;
-            GuidePanel.alpha = Mathf.Lerp(s, a, t / fade);
-            yield return null;
-        }
+        if (!GuidePanel) yield break;
+        float s = GuidePanel.alpha, t = 0f;
+        while (t < fade) { t += Time.deltaTime; GuidePanel.alpha = Mathf.Lerp(s, a, t / fade); yield return null; }
         GuidePanel.alpha = a;
     }
 }

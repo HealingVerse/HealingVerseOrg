@@ -6,7 +6,6 @@ public class SessionProfile
     public float inhale = 4f;
     public float hold = 2f;
     public float exhale = 4f;
-    public float messageInterval = 60f;
     public bool narrationOn = true;
     public bool breathOn = true;
     public float durationSec = -1f;
@@ -18,18 +17,24 @@ public class GuideManager : MonoBehaviour
 {
     public static GuideManager I;
 
-    [SerializeField] SessionProfile shortProfile = new SessionProfile { inhale = 4, hold = 2, exhale = 4, messageInterval = 60, narrationOn = true, breathOn = true, durationSec = 300 };
-    [SerializeField] SessionProfile longProfile = new SessionProfile { inhale = 5, hold = 2, exhale = 5, messageInterval = 90, narrationOn = true, breathOn = true, durationSec = 600 };
-    [SerializeField] SessionProfile freeProfile = new SessionProfile { inhale = 4, hold = 2, exhale = 4, messageInterval = 75, narrationOn = true, breathOn = true, durationSec = -1 };
+    [SerializeField] SessionProfile shortProfile = new SessionProfile { inhale = 4, hold = 2, exhale = 4, narrationOn = true, breathOn = true, durationSec = 300 };
+    [SerializeField] SessionProfile longProfile = new SessionProfile { inhale = 5, hold = 2, exhale = 5, narrationOn = true, breathOn = true, durationSec = 600 };
+    [SerializeField] SessionProfile freeProfile = new SessionProfile { inhale = 4, hold = 2, exhale = 4, narrationOn = true, breathOn = true, durationSec = -1 };
 
     [SerializeField] NarrationManager narrationManager;
     [SerializeField] BreathManager breathManager;
+    [SerializeField] float narrationIntervalFixed = 7f;
+    [SerializeField] float narrationFirstDelay = 6f;
 
     public MedState State { get; private set; } = MedState.Idle;
     public SessionProfile Active { get; private set; }
     public float RemainingSec { get; private set; }
 
-    void Awake() { if (I == null) { I = this; DontDestroyOnLoad(gameObject); } else Destroy(gameObject); }
+    void Awake()
+    {
+        if (I == null) { I = this; DontDestroyOnLoad(gameObject); }
+        else Destroy(gameObject);
+    }
 
     void Update()
     {
@@ -53,9 +58,9 @@ public class GuideManager : MonoBehaviour
 
         if (narrationManager)
         {
-            narrationManager.SetInterval(p.messageInterval);
+            narrationManager.SetInterval(narrationIntervalFixed);
             narrationManager.Prewarm();
-            if (p.narrationOn) narrationManager.StartPlay(6f);
+            if (p.narrationOn) narrationManager.StartPlay(narrationFirstDelay);
             else narrationManager.StopPlay();
         }
 
