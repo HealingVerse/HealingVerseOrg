@@ -24,14 +24,7 @@ public class NarrationManager : MonoBehaviour
     [Header("Timeline")]
     [Tooltip("각 문장의 '시작 시점'(초). 오름차순으로 입력하세요.")]
     [SerializeField]
-    private float[] marks = new float[]
-    {
-        // 예시(쉼표 X, 소수점은 . 사용 / 42.8f)
-        0f, 8f, 17f, 26f, 34.2f, 42.8f, 52f, 61f, 69.5f, 78f,
-        87f, 96f, 105f, 114f, 123f, 132f, 140f, 149f, 158f, 167f,
-        175f, 183f, 192f, 200.5f, 209f, 217f, 226f, 234f, 242f, 250f,
-        259f, 267f, 276.5f, 286f, 295f, 304f, 312f, 319.5f
-    };
+    private float[] marks;
 
     [Header("Lines (1~N)")]
     [TextArea(1, 3)]
@@ -69,6 +62,15 @@ public class NarrationManager : MonoBehaviour
         if (guidePanel) guidePanel.alpha = 0f;
         if (guideText) guideText.text = "";
         if (audioSource) audioSource.loop = loop;   // AudioSource와 동기화
+
+        marks = new float[]
+        {
+            // 예시(쉼표 X, 소수점은 . 사용 / 42.8f)
+            0f, 8f, 17f, 26f, 34.2f, 42.8f, 52f, 61f, 69.5f, 78f,
+            87f, 96f, 105f, 114f, 123f, 132f, 140f, 149f, 158f, 167f,
+            175f, 183f, 192f, 200.5f, 209f, 217f, 226f, 234f, 242f, 250f,
+            259f, 267f, 276.5f, 286f, 295f, 304f, 312f, 319.5f
+        };
     }
 
     void Update()
@@ -199,8 +201,8 @@ public class NarrationManager : MonoBehaviour
 
     void OnValidate()
     {
-        if (lines != null && (marks == null || marks.Length != lines.Length))
-            Array.Resize(ref marks, lines.Length);
+        //if (lines != null && (marks == null || marks.Length != lines.Length))
+            //Array.Resize(ref marks, lines.Length);
         if (audioSource) audioSource.loop = loop;
     }
 }
