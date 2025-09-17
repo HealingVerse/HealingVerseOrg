@@ -1305,13 +1305,10 @@ GameObject:
   - component: {fileID: 133196860}
   - component: {fileID: 133196864}
   - component: {fileID: 133196863}
-  - component: {fileID: 133196862}
   - component: {fileID: 133196861}
   - component: {fileID: 133196865}
   - component: {fileID: 133196866}
-  - component: {fileID: 133196868}
   - component: {fileID: 133196867}
-  - component: {fileID: 133196869}
   m_Layer: 0
   m_Name: MeditationGuide
   m_TagString: Untagged
@@ -1349,35 +1346,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   InhaleButton: {fileID: 427985086}
---- !u!114 &133196862
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 133196859}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 11cda6a2beb23cd4aa87554ba176eb40, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  NarrationButton: {fileID: 1573486440}
-  GuideText: {fileID: 548710559}
-  GuidePanel: {fileID: 0}
-  fade: 0.25
-  minShowSeconds: 2.5
-  postDelayAfterTtsEnd: 4
-  provider: {fileID: 133196868}
-  tts: {fileID: 133196867}
-  highWatermark: 12
-  lowWatermark: 5
-  theme: meditation
-  tone: calm
-  clearOnStop: 0
-  firstQueueWaitTimeout: 5
-  refillWaitTimeout: 5
-  ttsSafetyTimeout: 30
-  logDetail: 1
 --- !u!114 &133196863
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1427,10 +1395,11 @@ MonoBehaviour:
     narrationOn: 1
     breathOn: 1
     durationSec: -1
-  narrationManager: {fileID: 133196862}
+  narration: {fileID: 133196867}
   breathManager: {fileID: 133196861}
-  narrationIntervalFixed: 7
-  narrationFirstDelay: 6
+  autoStartGuideOnSessionStart: 0
+  stopGuideOnSessionStop: 1
+  guideLoopDefault: 1
 --- !u!114 &133196865
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1470,13 +1439,13 @@ AudioSource:
   m_GameObject: {fileID: 133196859}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -7039424883773621026, guid: 977cdcd1a5ad44d4791e70fcd1380ddd, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 0fc50d16c4de5164985b5e75c76a5224, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
@@ -1567,44 +1536,99 @@ MonoBehaviour:
   m_GameObject: {fileID: 133196859}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 68d1b4d1543af8b47a82b1059a24ad2e, type: 3}
+  m_Script: {fileID: 11500000, guid: 11cda6a2beb23cd4aa87554ba176eb40, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   audioSource: {fileID: 133196866}
-  apiKey: 
-  languageCode: ko-KR
-  voiceName: ko-KR-Standard-A
-  speakingRate: 1
-  pitch: 0
-  logDetail: 1
---- !u!114 &133196868
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 133196859}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5bf8ff0c5a530f24897dd89a3df38a85, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  apiKey: 
-  endpoint: https://api.openai.com/v1/chat/completions
-  model: gpt-4
-  logDetail: 1
---- !u!225 &133196869
-CanvasGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 133196859}
-  m_Enabled: 1
-  m_Alpha: 1
-  m_Interactable: 1
-  m_BlocksRaycasts: 1
-  m_IgnoreParentGroups: 0
+  narrationButton: {fileID: 1573486440}
+  guideText: {fileID: 548710559}
+  guidePanel: {fileID: 0}
+  useFade: 1
+  fadeSec: 0.25
+  clearTextOnStop: 1
+  loop: 1
+  marks:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  lines:
+  - "\uC9C0\uAE08 \uC774 \uC21C\uAC04, \uD3B8\uC548\uD788 \uC549\uC544\uC8FC\uC138\uC694."
+  - "\uB208\uC744 \uAC10\uACE0 \uAE4A\uAC8C \uC228\uC744 \uB4E4\uC774\uB9C8\uC2ED\uB2C8\uB2E4."
+  - "\uCC9C\uCC9C\uD788 \uB0B4\uC26C\uBA70 \uBAB8\uC758 \uAE34\uC7A5\uC744 \uD480\uC5B4\uBD05\uB2C8\uB2E4."
+  - "\uC5B4\uAE68\uB97C \uAC00\uBCCD\uAC8C \uB0B4\uB824\uB193\uC73C\uC138\uC694."
+  - "\uBAA9\uACFC \uD131\uC758 \uD798\uC744 \uD480\uC5B4\uC90D\uB2C8\uB2E4."
+  - "\uD638\uD761\uC740 \uC790\uC5F0\uC2A4\uB7FD\uAC8C \uD758\uB7EC\uAC00\uB3C4\uB85D
+    \uB450\uC138\uC694."
+  - "\uBC14\uB78C\uC774 \uC2A4\uCCD0\uAC00\uB294 \uB4EF \uBD80\uB4DC\uB7FD\uAC8C
+    \uB4E4\uC774\uB9C8\uC2ED\uB2C8\uB2E4."
+  - "\uD30C\uB3C4\uCC98\uB7FC \uC794\uC794\uD558\uAC8C \uB0B4\uC27D\uB2C8\uB2E4."
+  - "\uAC00\uC2B4\uC774 \uC5F4\uB9AC\uBA70 \uD3B8\uC548\uD568\uC774 \uC2A4\uBA70\uB4ED\uB2C8\uB2E4."
+  - "\uC9C0\uAE08\uC740 \uC544\uBB34\uAC83\uB3C4 \uD560 \uD544\uC694\uAC00 \uC5C6\uC2B5\uB2C8\uB2E4."
+  - "\uADF8\uC800 \uC874\uC7AC\uD558\uB294 \uC774 \uC21C\uAC04\uC744 \uB290\uAEF4\uBD05\uB2C8\uB2E4."
+  - "\uBC1C\uB05D\uBD80\uD130 \uB530\uB73B\uD55C \uAC10\uAC01\uC774 \uC62C\uB77C\uC635\uB2C8\uB2E4."
+  - "\uC885\uC544\uB9AC\uC640 \uD5C8\uBC85\uC9C0\uAC00 \uBB34\uAC81\uAC8C \uC774\uC644\uB429\uB2C8\uB2E4."
+  - "\uD5C8\uB9AC\uAC00 \uBD80\uB4DC\uB7FD\uAC8C \uB0B4\uB824\uC549\uC2B5\uB2C8\uB2E4."
+  - "\uBC30\uAC00 \uD638\uD761\uC5D0 \uB9DE\uCDB0 \uC624\uB974\uB77D\uB0B4\uB9AC\uB77D
+    \uD569\uB2C8\uB2E4."
+  - "\uAC00\uC2B4\uC774 \uB113\uC5B4\uC9C0\uBA70 \uC5EC\uC720\uAC00 \uC0DD\uAE41\uB2C8\uB2E4."
+  - "\uC190\uB05D\uC774 \uD480\uB9AC\uBA70 \uD3B8\uC548\uD574\uC9D1\uB2C8\uB2E4."
+  - "\uB450 \uD314 \uC804\uCCB4\uAC00 \uBB34\uAC81\uAC8C \uAC00\uB77C\uC549\uC2B5\uB2C8\uB2E4."
+  - "\uBAA9\uACFC \uC5B4\uAE68\uAC00 \uD480\uB9AC\uBA70 \uD3C9\uC628\uD574\uC9D1\uB2C8\uB2E4."
+  - "\uC5BC\uAD74 \uADFC\uC721\uC774 \uC774\uC644\uB429\uB2C8\uB2E4."
+  - "\uC774\uB9C8\uB97C \uB9E4\uB044\uB7FD\uAC8C \uD3B4\uBD05\uB2C8\uB2E4."
+  - "\uB208\uAC00\uC758 \uAE34\uC7A5\uC744 \uB0B4\uB824\uB193\uC2B5\uB2C8\uB2E4."
+  - "\uCF54\uB05D\uC5D0 \uB2FF\uB294 \uACF5\uAE30\uB97C \uB290\uAEF4\uBD05\uB2C8\uB2E4."
+  - "\uC785\uC220\uC744 \uBD80\uB4DC\uB7FD\uAC8C \uB2EB\uC2B5\uB2C8\uB2E4."
+  - "\uD131\uC758 \uD798\uC744 \uB193\uC544\uC8FC\uC138\uC694."
+  - "\uBA38\uB9AC \uC804\uCCB4\uAC00 \uAC00\uBCCD\uAC8C \uB5A0\uC624\uB974\uB294
+    \uB4EF\uD569\uB2C8\uB2E4."
+  - "\uC628\uBAB8\uC774 \uACE0\uC694\uD558\uAC8C \uAC00\uB77C\uC549\uC2B5\uB2C8\uB2E4."
+  - "\uB2F9\uC2E0\uC740 \uC548\uC804\uD569\uB2C8\uB2E4."
+  - "\uB2F9\uC2E0\uC740 \uD3C9\uD654\uB86D\uC2B5\uB2C8\uB2E4."
+  - "\uB2F9\uC2E0\uC740 \uCDA9\uBD84\uD788 \uC274 \uC790\uACA9\uC774 \uC788\uC2B5\uB2C8\uB2E4."
+  - "\uB4E4\uC228\uB9C8\uB2E4 \uC0C8\uB85C\uC6C0\uC774 \uB4E4\uC5B4\uC635\uB2C8\uB2E4."
+  - "\uB0A0\uC228\uB9C8\uB2E4 \uBD88\uD544\uC694\uD55C \uAC83\uC774 \uBE60\uC838\uB098\uAC11\uB2C8\uB2E4."
+  - "\uAC71\uC815\uC744 \uB0B4\uC26C\uACE0, \uD3C9\uC628\uC744 \uB4E4\uC774\uB9C8\uC2ED\uB2C8\uB2E4."
+  - "\uAE34\uC7A5\uC744 \uB0B4\uC26C\uACE0, \uC548\uC815\uAC10\uC744 \uB4E4\uC774\uB9C8\uC2ED\uB2C8\uB2E4."
+  - "\uBD88\uC548\uC744 \uB0B4\uC26C\uACE0, \uCC28\uBD84\uD568\uC744 \uB4E4\uC774\uB9C8\uC2ED\uB2C8\uB2E4."
+  - "\uB9C8\uC74C\uC774 \uB9D1\uC544\uC9D1\uB2C8\uB2E4."
+  - "\uC815\uC2E0\uC774 \uACE0\uC694\uD574\uC9D1\uB2C8\uB2E4."
+  - "\uAE4A\uC740 \uD3C9\uD654\uAC00 \uC790\uB9AC\uC7A1\uC2B5\uB2C8\uB2E4."
 --- !u!1 &153306247
 GameObject:
   m_ObjectHideFlags: 0
