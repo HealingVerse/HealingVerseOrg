@@ -5,6 +5,10 @@ using UnityEngine.XR.Interaction.Toolkit;
 
 public class StartButtonAction : MonoBehaviour
 {
+
+    [Header("패널 연결")]
+    public Canvas levelSelectCanvas;
+
     [Header("잠글 이동 컴포넌트 할당(선택)")]
     public MonoBehaviour continuousMoveProvider; // ContinuousMoveProviderBase 파생
     public MonoBehaviour snapTurnProvider;       // SnapTurnProviderBase 파생(선택)
@@ -34,12 +38,6 @@ public class StartButtonAction : MonoBehaviour
         if (started) return;
         started = true;
 
-        // 미리 할당 안 했으면 자동 탐색(씬에 1개만 있다고 가정)
-        if (!continuousMoveProvider)
-            continuousMoveProvider = FindObjectOfType<ContinuousMoveProviderBase>(true) as MonoBehaviour;
-        if (!snapTurnProvider)
-            snapTurnProvider = FindObjectOfType<SnapTurnProviderBase>(true) as MonoBehaviour;
-
         if (continuousMoveProvider) continuousMoveProvider.enabled = false;
         if (snapTurnProvider) snapTurnProvider.enabled = false;
 
@@ -48,6 +46,12 @@ public class StartButtonAction : MonoBehaviour
 
         // 시작 버튼 캔버스 숨김(선택)
         if (rootCanvasToHide) rootCanvasToHide.enabled = false;
+
+        if (levelSelectCanvas)
+        {
+            levelSelectCanvas.gameObject.SetActive(true);
+            levelSelectCanvas.enabled = true;
+        }
 
         // 다음 단계(레벨 선택 열기 등) 호출
         onStarted?.Invoke();
