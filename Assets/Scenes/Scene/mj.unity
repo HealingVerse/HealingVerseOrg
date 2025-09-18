@@ -772,6 +772,11 @@ MonoBehaviour:
   startDelay: 10
   ignoreCollisionsDuringWalk: 1
   maxYStepPerFrame: 0.2
+--- !u!223 &767185135 stripped
+Canvas:
+  m_CorrespondingSourceObject: {fileID: 1132556297141457091, guid: 1a8aa327fa17d8344aeb652c5f129bcf, type: 3}
+  m_PrefabInstance: {fileID: 8427347750831623497}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &966710903
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1272,6 +1277,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: CardGamePrefebs
       objectReference: {fileID: 0}
+    - target: {fileID: 8045097565570135471, guid: 1a8aa327fa17d8344aeb652c5f129bcf, type: 3}
+      propertyPath: failPanel
+      value: 
+      objectReference: {fileID: 767185135}
     - target: {fileID: 8279472765141762001, guid: 1a8aa327fa17d8344aeb652c5f129bcf, type: 3}
       propertyPath: snapTurnProvider
       value: 

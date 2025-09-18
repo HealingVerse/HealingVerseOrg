@@ -14,6 +14,9 @@ public class GameFlowManager : MonoBehaviour
     public Canvas clearPanel;
     public Canvas failPanel;
 
+    Coroutine previewCo;         // 프리뷰 코루틴 핸들
+    float currentTimeLimit;       // 이번 레벨의 원래 제한시간 저장(재시작용)
+
     void Awake()
     {
         if (Instance == null) Instance = this;
@@ -21,6 +24,11 @@ public class GameFlowManager : MonoBehaviour
 
     public void StartLevel(int level, int pairCount, float timeLimit)
     {
+
+        // 이전 코루틴/상태 정리
+        AbortSessionVisualOnly(); // 아래 메서드 호출로 잔여 UI/코루틴 정리
+
+
         currentLevel = level;
         this.pairCount = pairCount;   // 저장
         remainingTime = timeLimit;
@@ -116,5 +124,46 @@ public class GameFlowManager : MonoBehaviour
         
             
     }
+
+    public void AbortToStart()
+    {
+        // 코루틴/타이머 완전 종료
+        if (previewCo != null) { StopCoroutine(previewCo); previewCo = null; }
+        StopAllCoroutines(); // 안전망
+        isPlaying = false;
+        remainingTime = 0f;
+
+        // 상호작용/보드/패널 정리
+        MatchManager.Instance?.SetInputLock(true);
+        hud?.Hide();
+        board?.Clear();
+        ShowCanvas(clearPanel, false);
+        ShowCanvas(failPanel, false);
+        Debug.Log("[GameFlow] Aborted to START.");
+    }
+
+    void AbortSessionVisualOnly()
+    {
+        if (previewCo != null) { StopCoroutine(previewCo); previewCo = null; }
+        isPlaying = false;
+        MatchManager.Instance?.SetInputLock(true);
+        ShowCanvas(clearPanel, false);
+        ShowCanvas(failPanel, false);
+        // 보드/HUD는 새 레벨에서 다시 세팅되므로 여기선 생략 가능(원하면 board.Clear(), hud.Hide() 호출)
+    }
+
+    void ShowCanvas(Canvas cv, bool on)
+    {
+        if (!cv) return;
+        cv.gameObject.SetActive(on);
+        cv.enabled = on;
+    }
+
+    // 실패 패널에서 쓰는 재시작용(원레벨 시간으로)
+    public void RestartCurrentLevel()
+    {
+        StartLevel(currentLevel, pairCount, currentTimeLimit);
+    }
+
 
 }

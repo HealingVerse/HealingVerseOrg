@@ -22,11 +22,14 @@ public class ExitToStartAction : MonoBehaviour
     public GameFlowManager flow;              // 타이머/상태 정리
     public MatchManager match;             // 선택/락 초기화
 
+
     /// <summary>
     /// 클리어/중단 등 어떤 상황에서든 "시작 화면"으로 되돌림
     /// </summary>
     public void ExitToStart()
     {
+        flow?.AbortToStart();
+
         // 1) 이동/회전 복구
         if (continuousMoveProvider) continuousMoveProvider.enabled = true;
         if (snapTurnProvider) snapTurnProvider.enabled = true;
