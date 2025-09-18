@@ -10,16 +10,11 @@ public class SignUpManager : MonoBehaviour
     void Start()
     {
         SignUpButton.onClick.AddListener(OnClickSignUpButton);
-        CheckDuplicatedIDButton.onClick.AddListener(OnClickCheckDuplicatedIDButton);
     }
 
     public void OnClickSignUpButton()
     {
         // 여기다가 db api 연결
     }
-
-    public void OnClickCheckDuplicatedIDButton()
-    {
-        // 여기다가 db api 연결
-    }
+    
 }

@@ -1,0 +1,66 @@
+using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.XR.Interaction.Toolkit.Locomotion.Teleportation;
+
+public class LoginSurveyTransportManager : MonoBehaviour
+{
+    [Header("XR")]
+    public TeleportationProvider teleportProvider;
+
+    [Header("Destination")]
+    [SerializeField] private Transform MainSpawn;
+    [SerializeField] private Transform InventoryLoginSpawn;
+
+    [Header("Buttons")]
+    [SerializeField] private Button InventoryButton;
+    [SerializeField] private Button InventoryEndButton;
+
+    [Header("UI")]
+    [SerializeField] private GameObject InventoryUI;
+    [SerializeField] private GameObject LoginUI;
+
+    private void Start()
+    {
+        if (InventoryButton != null)
+            InventoryButton.onClick.AddListener(() => Transport("InventoryLogin"));
+        if (InventoryEndButton != null)
+            InventoryEndButton.onClick.AddListener(() => Transport("Main"));
+    }
+
+    public void Transport(string destination)
+    {
+        if (teleportProvider == null) return;
+
+        Transform target = null;
+
+        switch (destination.ToLower())   // 소문자로 변환해서 비교 (대소문자 무시)
+        {
+            case "main":
+                target = MainSpawn;
+                break;
+            case "inventory":
+                target = InventoryLoginSpawn;
+                InventoryUI.SetActive(true);
+                LoginUI.SetActive(false);
+                break;
+            case "login":
+                target = InventoryLoginSpawn;
+                InventoryUI.SetActive(false);
+                LoginUI.SetActive(true);
+                break;
+            default:
+                Debug.LogWarning($"[LoginSurveyTransportManager] Unknown destination: {destination}");
+                break;
+        }
+
+        if (target != null)
+        {
+            TeleportRequest request = new TeleportRequest()
+            {
+                destinationPosition = target.position,
+                destinationRotation = target.rotation
+            };
+            teleportProvider.QueueTeleportRequest(request);
+        }
+    }
+}

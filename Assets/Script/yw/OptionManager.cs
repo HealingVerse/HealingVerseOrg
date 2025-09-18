@@ -27,15 +27,19 @@ public class OptionManager : MonoBehaviour
 
     public void ToggleSettings()
     {
-        bool isActive = Option.activeSelf;
-        Option.SetActive(!isActive);
+        bool willShow = !Option.activeSelf;
+        Option.SetActive(willShow);
+
+        // 열 때만 초기화해서 Main 보이기 + 뒤로가기 버튼 숨김
+        if (willShow)
+        {
+            Open(ContentManager.Option.Main);
+        }
     }
 
     void OnEnable()
     {
-        loginButton.onClick.AddListener(() => Open(ContentManager.Option.Login));
         soundButton.onClick.AddListener(() => Open(ContentManager.Option.Sound));
-        inventoryButton.onClick.AddListener(() => Open(ContentManager.Option.Inventory));
         backButton.onClick.AddListener(() => Open(ContentManager.Option.Main));
     }
 
