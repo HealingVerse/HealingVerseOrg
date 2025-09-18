@@ -44,40 +44,57 @@ public class LevelIntroUI : MonoBehaviour
         if (titleText) titleText.text = $"Level {selectedLevel}";
         if (detailText) detailText.text = $"카드 수: {count}개({pairs}쌍)\n시간: {time}초\n힌트: {hints}개";
 
-        if (levelSelectCanvas) levelSelectCanvas.gameObject.SetActive(false);
-        if (levelIntroCanvas) levelIntroCanvas.gameObject.SetActive(true);
+        if (levelSelectCanvas)
+        {
+            levelSelectCanvas.enabled = false;
+            levelSelectCanvas.gameObject.SetActive(false);
+        }
+        if (levelIntroCanvas)
+        {
+            levelIntroCanvas.gameObject.SetActive(true);
+            levelIntroCanvas.enabled = true;
+        }
     }
 
     void OnBack()
     {
-        if (levelIntroCanvas) levelIntroCanvas.gameObject.SetActive(false);
-        if (levelSelectCanvas) levelSelectCanvas.gameObject.SetActive(true);
+        if (levelIntroCanvas)
+        {
+            levelIntroCanvas.enabled = false;
+            levelIntroCanvas.gameObject.SetActive(false);
+        }
+        if (levelSelectCanvas)
+        {
+            levelSelectCanvas.gameObject.SetActive(true);
+            levelSelectCanvas.enabled = true;
+        }
     }
-
     void OnStart()
     {
-        // 다음 단계에서 Play로 진입시키는 훅
         Debug.Log($"[LevelIntroUI] Start Level {selectedLevel}");
 
+        // 1) 선택 레벨의 값 계산 (표 그대로)
         int pairs = 4 + (selectedLevel - 1) * 2;
         int time = new int[] { 60, 85, 110, 140 }[Mathf.Clamp(selectedLevel - 1, 0, 3)];
         int hints = new int[] { 2, 2, 1, 1 }[Mathf.Clamp(selectedLevel - 1, 0, 3)];
 
+        // 2) GameFlow로 전달: (level, pairCount, time)
         if (GameFlowManager.Instance != null)
-            GameFlowManager.Instance.StartLevel(selectedLevel, time);
+            GameFlowManager.Instance.StartLevel(selectedLevel, pairs, time);
 
+        // 3) 인트로 닫기
         if (levelIntroCanvas) levelIntroCanvas.gameObject.SetActive(false);
 
+        // 4) HUD 초기화 (네가 쓰는 PlayUIController 기준)
         if (pui)
         {
             pui.SetScore(0);
             pui.SetStreak(0);
-            // 선택: 레벨별 힌트 수 초기 세팅
-            pui.SetHints(new int[] { 2, 2, 1, 1 }[Mathf.Clamp(selectedLevel - 1, 0, 3)]);
+            pui.SetHints(hints);
             pui.Show();
         }
-
     }
+
 
     public int GetSelectedLevel() => selectedLevel;
 }
