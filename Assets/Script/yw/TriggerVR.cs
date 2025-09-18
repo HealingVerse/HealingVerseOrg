@@ -6,7 +6,6 @@ public class TriggerVR : MonoBehaviour
 {
     public TeleportationProvider teleportProvider;
     public Transform spawnPoint;
-
     private bool isCooldown = false;   // 중복 방지 플래그
     private Collider triggerCollider;
 
@@ -22,6 +21,8 @@ public class TriggerVR : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             if (teleportProvider == null || spawnPoint == null) return;
+
+            MapManager.instance.ActiveMap(spawnPoint.name);
 
             isCooldown = true; // 쿨다운 시작
 
@@ -39,9 +40,6 @@ public class TriggerVR : MonoBehaviour
                 case "SpawnAI":
                     GoAIMap();
                     break;
-                /*case "SpawnWalk":
-                    GoWalkMap();
-                    break;*/
                 case "SpawnMeditation":
                     GoMeditationMap();
                     break;
@@ -57,6 +55,7 @@ public class TriggerVR : MonoBehaviour
 
             // Trigger 비활성화 후 3초 뒤 재활성화
             StartCoroutine(ReactivateTrigger(3f));
+            StartCoroutine(AfterTeleportFinalize(spawnPoint.name));
         }
     }
 
@@ -66,14 +65,7 @@ public class TriggerVR : MonoBehaviour
         AIManager.Instance.ShowAi();
         NPCManager.Instance.HideNpc();
     }
-    /*public void GoWalkMap()
-    {
-        BGMManager.Instance.ChangeBGM(2);
-        NPCManager.Instance.HideNpc();
-        WalkManager.Instance.StartWalk();
-        MainLobbyLightController.Instance.HideLight();
-        StartCoroutine(StartWalkAfterTeleport());
-    }*/
+    
     public void GoGameMap()
     {
         BGMManager.Instance.ChangeBGM(3);
@@ -87,11 +79,8 @@ public class TriggerVR : MonoBehaviour
     public void GoLobby()
     {
         BGMManager.Instance.ChangeBGM(0);
-        MainLobbyUIManager.Instance.ShowLobbyUI();
         NPCManager.Instance.ShowNpc();
         AIManager.Instance.HideAi();
-        WalkManager.Instance.EndWalk();
-        MainLobbyLightController.Instance.ShowLight();
         StartCoroutine(SummonNpcAfterTeleport());
     }
 
@@ -136,25 +125,22 @@ public class TriggerVR : MonoBehaviour
         }
         PlayerMoveLogic.Instance.CanMove();
     }
-    
-    private IEnumerator StartWalkAfterTeleport()
-    {
-        // 한 프레임 양보(텔레포트 시작)
-        yield return null;
 
-        // Locomotion이 끝날 때까지 대기
+    private IEnumerator AfterTeleportFinalize(string spawnName)
+    {
+        // 텔레포트 완료 대기
         var system = teleportProvider.system;
-        float timeout = 2.0f; // 안전 타임아웃
-        float t = 0f;
+        float timeout = 2f, t = 0f;
         while (system != null && system.busy && t < timeout)
         {
             t += Time.deltaTime;
             yield return null;
         }
 
-        // HMD 위치가 새 자리로 안정화되도록 한 프레임 더 대기(선택)
+        // 한 프레임 여유
         yield return null;
 
-        PlayerMoveLogic.Instance.StopMove();
+        // 목적지 제외 모두 끄기
+        MapManager.instance.DestroyMap(spawnName);
     }
 }

@@ -1,162 +1,172 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using System;
+using System.Threading.Tasks;
 
 public class NavigationPanel2 : MonoBehaviour
 {
-    // ===== ¿¬°á ÄÄÆ÷³ÍÆ® =====
-    public GameObject InventoryUI;                 // ¼³¹® ÆĞ³Î(ÀüÃ¼ UI) ·çÆ®. Á¾·á ½Ã ¼û±è Ã³¸®
-    public QuestionPanelController QuestionPanelController; // Áú¹® ÅØ½ºÆ®¸¦ ¹Ù²Ù´Â ÄÁÆ®·Ñ·¯(Q1~Q15)
-    public Button nextButton;                      // ´ÙÀ½ ¹®Ç× ¹öÆ°
-    public Button backButton;                      // ÀÌÀü ¹®Ç× ¹öÆ°
-    public Button endButton;                       // Á¾·á/Á¦Ãâ ¹öÆ°(¸ğµç ¹®Ç× ÀÀ´ä ½Ã¿¡¸¸ º¸ÀÌ°Ô)
-    public PlayerDataTest playerData;              // Á¡¼ö Àü´Ş ´ë»ó(EE/CY/PA ¼¼Æ®)
+    // ===== ì—°ê²° ì»´í¬ë„ŒíŠ¸ =====
+    public GameObject InventoryUI;                 // ì„¤ë¬¸ íŒ¨ë„(ì „ì²´ UI) ë£¨íŠ¸. ì¢…ë£Œ ì‹œ ìˆ¨ê¹€ ì²˜ë¦¬
+    public QuestionPanelController QuestionPanelController; // ì§ˆë¬¸ í…ìŠ¤íŠ¸ë¥¼ ë°”ê¾¸ëŠ” ì»¨íŠ¸ë¡¤ëŸ¬(Q1~Q15)
+    public Button nextButton;                      // ë‹¤ìŒ ë¬¸í•­ ë²„íŠ¼
+    public Button backButton;                      // ì´ì „ ë¬¸í•­ ë²„íŠ¼
+    public Button endButton;                       // ì¢…ë£Œ/ì œì¶œ ë²„íŠ¼(ëª¨ë“  ë¬¸í•­ ì‘ë‹µ ì‹œì—ë§Œ ë³´ì´ê²Œ)
+    public PlayerDataTest playerData;              // ì ìˆ˜ ì „ë‹¬ ëŒ€ìƒ(EE/CY/PA ì„¸íŠ¸)
 
     // ===== Slider UI =====
-    public Slider responseSlider;                  // 0~6 Á¤¼ö°ªÀ» ¼±ÅÃÇÏ´Â ½½¶óÀÌ´õ(ÇÚµé µå·¡±×)
-    public TextMeshProUGUI leftLabel;              // ÁÂÃø ¶óº§(±âº»: "¸Å¿ì ±×·¸Áö ¾Ê´Ù")
-    public TextMeshProUGUI midLabel;               // °¡¿îµ¥ ¶óº§("º¸Åë")
-    public TextMeshProUGUI rightLabel;             // ¿ìÃø ¶óº§(±âº»: "¸Å¿ì ±×·¸´Ù")
+    public Slider responseSlider;                  // 0~6 ì •ìˆ˜ê°’ì„ ì„ íƒí•˜ëŠ” ìŠ¬ë¼ì´ë”(í•¸ë“¤ ë“œë˜ê·¸)
+    public TextMeshProUGUI leftLabel;              // ì¢Œì¸¡ ë¼ë²¨(ê¸°ë³¸: "ë§¤ìš° ê·¸ë ‡ì§€ ì•Šë‹¤")
+    public TextMeshProUGUI midLabel;               // ê°€ìš´ë° ë¼ë²¨("ë³´í†µ")
+    public TextMeshProUGUI rightLabel;             // ìš°ì¸¡ ë¼ë²¨(ê¸°ë³¸: "ë§¤ìš° ê·¸ë ‡ë‹¤")
 
-    // ===== ³»ºÎ »óÅÂ =====
-    private const int NumQuestions = 15;           // ÃÑ ¹®Ç× ¼ö
-    private const int ReverseStartIndex = 9;       // 0-based ±âÁØ Q10(=index 9)ºÎÅÍ ¿ªÃ¤Á¡
+    // ===== ë‚´ë¶€ ìƒíƒœ =====
+    private const int NumQuestions = 15;           // ì´ ë¬¸í•­ ìˆ˜
+    private const int ReverseStartIndex = 9;       // 0-based ê¸°ì¤€ Q10(=index 9)ë¶€í„° ì—­ì±„ì 
 
-    private int[] selectedPointArray;              // °¢ ¹®Ç×ÀÇ "¿ø½Ã°ª" ÀúÀå(0~6). ¹ÌÀÀ´äÀº -1
-    private int seperateSection;                   // ÇöÀç ¹®Ç×(1~15). UI/»ç¶÷ ÀĞ±â¿ë ¹øÈ£
+    private int[] selectedPointArray;              // ê° ë¬¸í•­ì˜ "ì›ì‹œê°’" ì €ì¥(0~6). ë¯¸ì‘ë‹µì€ -1
+    private int seperateSection;                   // í˜„ì¬ ë¬¸í•­(1~15). UI/ì‚¬ëŒ ì½ê¸°ìš© ë²ˆí˜¸
 
-    // µµ¸ŞÀÎº° ÇÕ°è(EE: 1~5, CY: 6~9, PA: 10~15)
-    private int EEPoint, CYPoint, PAPoint;
+    // ë„ë©”ì¸ë³„ í•©ê³„(EE: 1~5, CY: 6~9, PA: 10~15)
+    private double EEPoint, CYPoint, PAPoint;
 
-    // ¶óº§ °íÁ¤ ¹®ÀÚ¿­(¶óº§Àº ¹®Ç× À¯Çü¿¡ µû¶ó ÁÂ/¿ì°¡ ¹Ù²ñ. ÀúÀå ·ÎÁ÷¿¡´Â ¿µÇâ ¾øÀ½)
-    private const string VeryDisagree = "¸Å¿ì ±×·¸Áö ¾Ê´Ù";
-    private const string Neutral = "º¸Åë";
-    private const string VeryAgree = "¸Å¿ì ±×·¸´Ù";
+    // ë¼ë²¨ ê³ ì • ë¬¸ìì—´(ë¼ë²¨ì€ ë¬¸í•­ ìœ í˜•ì— ë”°ë¼ ì¢Œ/ìš°ê°€ ë°”ë€œ. ì €ì¥ ë¡œì§ì—ëŠ” ì˜í–¥ ì—†ìŒ)
+    private const string VeryDisagree = "ë§¤ìš° ê·¸ë ‡ì§€ ì•Šë‹¤";
+    private const string Neutral = "ë³´í†µ";
+    private const string VeryAgree = "ë§¤ìš° ê·¸ë ‡ë‹¤";
 
     void Start()
     {
-        // Á¦Ãâ ¹öÆ°Àº ÃÊ±â¿¡´Â ¼û±è(¸ğµç ¹®Ç× ÀÀ´ä ¿Ï·á ½Ã¿¡¸¸ Ç¥½Ã)
+        // ì œì¶œ ë²„íŠ¼ì€ ì´ˆê¸°ì—ëŠ” ìˆ¨ê¹€(ëª¨ë“  ë¬¸í•­ ì‘ë‹µ ì™„ë£Œ ì‹œì—ë§Œ í‘œì‹œ)
         endButton.gameObject.SetActive(false);
 
-        // Á¡¼ö ¹× ÀÀ´ä ¹è¿­ ÃÊ±âÈ­
+        // ì ìˆ˜ ë° ì‘ë‹µ ë°°ì—´ ì´ˆê¸°í™”
         EEPoint = CYPoint = PAPoint = 0;
         selectedPointArray = new int[NumQuestions];
         for (int i = 0; i < NumQuestions; i++) selectedPointArray[i] = -1;
 
-        // Ã¹ ¹®Ç×ºÎÅÍ ½ÃÀÛ(1-based)
+        // ì²« ë¬¸í•­ë¶€í„° ì‹œì‘(1-based)
         seperateSection = 1;
 
-        // ½½¶óÀÌ´õ ±âº» ¼¼ÆÃ(¿¡µğÅÍ ¼³Á¤°ú ¹«°üÇÏ°Ô ¾ÈÀü Àç¼³Á¤)
+        // ìŠ¬ë¼ì´ë” ê¸°ë³¸ ì„¸íŒ…(ì—ë””í„° ì„¤ì •ê³¼ ë¬´ê´€í•˜ê²Œ ì•ˆì „ ì¬ì„¤ì •)
         responseSlider.minValue = 0;
         responseSlider.maxValue = 6;
-        responseSlider.wholeNumbers = false; // true·Î ÇÏ¸é 1´ÜÀ§·Î ¶Ò¶Ò ²÷°Ü¼­ ÀÌµ¿ÇÔ
+        responseSlider.wholeNumbers = false; // trueë¡œ í•˜ë©´ 1ë‹¨ìœ„ë¡œ ëšëš ëŠê²¨ì„œ ì´ë™í•¨
         responseSlider.onValueChanged.AddListener(OnSliderChanged);
 
-        // ÇöÀç ¹®Ç×ÀÇ ±âÁ¸ ÀÀ´ä º¹¿ø(Ã³À½¿£ ±âº»°ª 3À¸·Î Ç¥½Ã) + ¶óº§ ÅØ½ºÆ® ¼¼ÆÃ
+        // í˜„ì¬ ë¬¸í•­ì˜ ê¸°ì¡´ ì‘ë‹µ ë³µì›(ì²˜ìŒì—” ê¸°ë³¸ê°’ 3ìœ¼ë¡œ í‘œì‹œ) + ë¼ë²¨ í…ìŠ¤íŠ¸ ì„¸íŒ…
         RestoreSliderForCurrentQuestion();
         UpdateScaleLabels();
 
-        // ¹öÆ° ÀÌº¥Æ® ¹ÙÀÎµù
+        // ë²„íŠ¼ ì´ë²¤íŠ¸ ë°”ì¸ë”©
         nextButton.onClick.AddListener(OnNextButtonClicked);
         backButton.onClick.AddListener(OnBackButtonClicked);
         endButton.onClick.AddListener(OnEndButtonClicked);
 
-        // ¸Ç Ã³À½¿£ Back ºñÈ°¼º/Next È°¼º »óÅÂ°¡ µÇµµ·Ï
+        // ë§¨ ì²˜ìŒì—” Back ë¹„í™œì„±/Next í™œì„± ìƒíƒœê°€ ë˜ë„ë¡
         UpdateNavButtonInteractable();
     }
 
-    // ½½¶óÀÌ´õ °ªÀÌ ¹Ù²ğ ¶§¸¶´Ù ÇöÀç ¹®Ç×ÀÇ "¿ø½Ã°ª(0~6)"À» ÀúÀå
-    // ÁÖÀÇ: ÀúÀåÀº Ç×»ó µ¤¾î¾²±âÀÌ¹Ç·Î Áß°£ º¯°æÀÌ ´©ÀûµÇÁö ¾ÊÀ½
+    // ìŠ¬ë¼ì´ë” ê°’ì´ ë°”ë€” ë•Œë§ˆë‹¤ í˜„ì¬ ë¬¸í•­ì˜ "ì›ì‹œê°’(0~6)"ì„ ì €ì¥
+    // ì£¼ì˜: ì €ì¥ì€ í•­ìƒ ë®ì–´ì“°ê¸°ì´ë¯€ë¡œ ì¤‘ê°„ ë³€ê²½ì´ ëˆ„ì ë˜ì§€ ì•ŠìŒ
     private void OnSliderChanged(float value)
     {
         selectedPointArray[CurrentIndex()] = Mathf.RoundToInt(value);
-        endButton.gameObject.SetActive(AllQuestionsAnswered()); // ¸ğµç ¹®Ç×¿¡ ´äÇß´ÂÁö Ã¼Å©
+        endButton.gameObject.SetActive(AllQuestionsAnswered()); // ëª¨ë“  ë¬¸í•­ì— ë‹µí–ˆëŠ”ì§€ ì²´í¬
     }
 
-    // ´ÙÀ½ ¹®Ç×À¸·Î ÀÌµ¿
+    // ë‹¤ìŒ ë¬¸í•­ìœ¼ë¡œ ì´ë™
     public void OnNextButtonClicked()
     {
-        if (seperateSection >= NumQuestions) return; // ¸¶Áö¸· ¹®Ç×ÀÌ¸é ¹«½Ã
+        if (seperateSection >= NumQuestions) return; // ë§ˆì§€ë§‰ ë¬¸í•­ì´ë©´ ë¬´ì‹œ
 
-        // Áú¹® ÅØ½ºÆ® ´ÙÀ½À¸·Î ÀüÈ¯
+        // ì§ˆë¬¸ í…ìŠ¤íŠ¸ ë‹¤ìŒìœ¼ë¡œ ì „í™˜
         QuestionPanelController.setText(true);
         seperateSection++;
 
-        // »õ ¹®Ç×ÀÇ ±âÁ¸ ÀÀ´ä º¹¿ø(¾øÀ¸¸é 3À¸·Î Ç¥½Ã), ¶óº§ ÁÂ/¿ì °»½Å
+        // ìƒˆ ë¬¸í•­ì˜ ê¸°ì¡´ ì‘ë‹µ ë³µì›(ì—†ìœ¼ë©´ 3ìœ¼ë¡œ í‘œì‹œ), ë¼ë²¨ ì¢Œ/ìš° ê°±ì‹ 
         RestoreSliderForCurrentQuestion();
         UpdateScaleLabels();
 
-        // Á¦Ãâ ¹öÆ° Ç¥½Ã ¿©ºÎ °»½Å + ³»ºñ ¹öÆ° È°¼º/ºñÈ°¼º °»½Å
+        // ì œì¶œ ë²„íŠ¼ í‘œì‹œ ì—¬ë¶€ ê°±ì‹  + ë‚´ë¹„ ë²„íŠ¼ í™œì„±/ë¹„í™œì„± ê°±ì‹ 
         endButton.gameObject.SetActive(AllQuestionsAnswered());
         UpdateNavButtonInteractable();
     }
 
-    // ÀÌÀü ¹®Ç×À¸·Î ÀÌµ¿
+    // ì´ì „ ë¬¸í•­ìœ¼ë¡œ ì´ë™
     public void OnBackButtonClicked()
     {
-        if (seperateSection <= 1) return; // Ã¹ ¹®Ç×ÀÌ¸é ¹«½Ã
+        if (seperateSection <= 1) return; // ì²« ë¬¸í•­ì´ë©´ ë¬´ì‹œ
 
-        // Áú¹® ÅØ½ºÆ® ÀÌÀüÀ¸·Î ÀüÈ¯
+        // ì§ˆë¬¸ í…ìŠ¤íŠ¸ ì´ì „ìœ¼ë¡œ ì „í™˜
         QuestionPanelController.setText(false);
         seperateSection--;
 
-        // ÀÌÀü ¹®Ç×ÀÇ ±âÁ¸ ÀÀ´ä º¹¿ø, ¶óº§ ÁÂ/¿ì °»½Å
+        // ì´ì „ ë¬¸í•­ì˜ ê¸°ì¡´ ì‘ë‹µ ë³µì›, ë¼ë²¨ ì¢Œ/ìš° ê°±ì‹ 
         RestoreSliderForCurrentQuestion();
         UpdateScaleLabels();
 
-        // Á¦Ãâ ¹öÆ° Ç¥½Ã ¿©ºÎ °»½Å + ³»ºñ ¹öÆ° È°¼º/ºñÈ°¼º °»½Å
+        // ì œì¶œ ë²„íŠ¼ í‘œì‹œ ì—¬ë¶€ ê°±ì‹  + ë‚´ë¹„ ë²„íŠ¼ í™œì„±/ë¹„í™œì„± ê°±ì‹ 
         endButton.gameObject.SetActive(AllQuestionsAnswered());
         UpdateNavButtonInteractable();
     }
 
-    // Á¦Ãâ(Á¾·á) Ã³¸®: ÀÌ ½ÃÁ¡¿¡ "ÇÑ ¹ø¸¸" Á¡¼ö ÇÕ»ê ¼öÇà
+    // ì œì¶œ(ì¢…ë£Œ) ì²˜ë¦¬: ì´ ì‹œì ì— "í•œ ë²ˆë§Œ" ì ìˆ˜ í•©ì‚° ìˆ˜í–‰
     public void OnEndButtonClicked()
     {
-        // ¼³¹® ÆĞ³Î ¼û±è
+        _ = EndServey();
+    }
+    public async Task EndServey()
+    {
+        // ì„¤ë¬¸ íŒ¨ë„ ìˆ¨ê¹€
         InventoryUI.SetActive(false);
 
-        // ÇÕ°è Àç¼³Á¤(´©Àû ¹æÁö) ÈÄ ·çÇÁ ÇÕ»ê
+        // í•©ê³„ ì¬ì„¤ì •(ëˆ„ì  ë°©ì§€) í›„ ë£¨í”„ í•©ì‚°
         EEPoint = CYPoint = PAPoint = 0;
 
         for (int i = 0; i < NumQuestions; i++)
         {
-            // ¾ÈÀüÀåÄ¡: È¤½Ã³ª ºñÁ¤»ó °ªÀÌ µé¾î¿Íµµ 0~6À¸·Î Å¬·¥ÇÁ
+            // ì•ˆì „ì¥ì¹˜: í˜¹ì‹œë‚˜ ë¹„ì •ìƒ ê°’ì´ ë“¤ì–´ì™€ë„ 0~6ìœ¼ë¡œ í´ë¨í”„
             int raw = Mathf.Clamp(selectedPointArray[i], 0, 6);
 
-            // ¿ªÃ¤Á¡ ¹®Ç×(Q10~Q15)¸¸ 6-raw·Î º¯È¯. ÀúÀåÀº ¿ø½Ã°ª ±×´ë·Î À¯Áö.
+            // ì—­ì±„ì  ë¬¸í•­(Q10~Q15)ë§Œ 6-rawë¡œ ë³€í™˜. ì €ì¥ì€ ì›ì‹œê°’ ê·¸ëŒ€ë¡œ ìœ ì§€.
             int score = IsReverse(i) ? (6 - raw) : raw;
 
-            // µµ¸ŞÀÎº° ÇÕ»ê: i=0..4(EE), 5..8(CY), 9..14(PA)
+            // ë„ë©”ì¸ë³„ í•©ì‚°: i=0..4(EE), 5..8(CY), 9..14(PA)
             if (i <= 4) EEPoint += score;        // Q1~Q5
             else if (i <= 8) CYPoint += score;   // Q6~Q9
             else PAPoint += score;               // Q10~Q15
         }
 
-        // µğ¹ö±× ·Î±×
+        // ë””ë²„ê·¸ ë¡œê·¸
         Debug.Log($"EE Point : {EEPoint}");
         Debug.Log($"CY Point : {CYPoint}");
         Debug.Log($"PA Point : {PAPoint}");
 
-        // ¿ÜºÎ ½Ã½ºÅÛ¿¡ Á¡¼ö Àü´Ş + UI ÀüÈ¯/ÇÃ·¹ÀÌ¾î ÀÌµ¿ Çã¿ë
-        playerData.SetUserScore(EEPoint, CYPoint, PAPoint);
+        // ì™¸ë¶€ ì‹œìŠ¤í…œì— ì ìˆ˜ ì „ë‹¬ + UI ì „í™˜/í”Œë ˆì´ì–´ ì´ë™ í—ˆìš©
+        double scoreEE = Math.Round(EEPoint / 5, 2, MidpointRounding.AwayFromZero);
+        double scoreCY = Math.Round(CYPoint / 4, 2, MidpointRounding.AwayFromZero);
+        double scorePA = Math.Round(PAPoint / 6, 2, MidpointRounding.AwayFromZero);
+        playerData.SetUserScore(scoreEE, scoreCY, scorePA);
         //SettingsUIManager.Instance.AppearSettings();
         //PlayerMoveLogic.Instance.CanMove();
-        
+        // DBì— ì ìˆ˜ ì €ì¥
+        bool result = await UserDataLoader.Instance.SaveSurveyScore(scoreEE, scoreCY, scorePA);
     }
 
-    // ===== ÇïÆÛ =====
+    // ===== í—¬í¼ =====
 
-    // ÇöÀç ¹®Ç×ÀÇ 0-based ÀÎµ¦½º(¹è¿­ Á¢±Ù¿ë)
+    // í˜„ì¬ ë¬¸í•­ì˜ 0-based ì¸ë±ìŠ¤(ë°°ì—´ ì ‘ê·¼ìš©)
     private int CurrentIndex() => seperateSection - 1;
 
-    // ¿ªÃ¤Á¡ ¿©ºÎ: Q10~Q15(=index 9~14)¸¸ true
+    // ì—­ì±„ì  ì—¬ë¶€: Q10~Q15(=index 9~14)ë§Œ true
     private bool IsReverse(int zeroBasedIndex)
     {
         return zeroBasedIndex >= ReverseStartIndex;
     }
 
-    // ÇöÀç ¹®Ç×ÀÇ ÀúÀåµÈ °ªÀ» ½½¶óÀÌ´õ¿¡ º¹¿ø
-    // ÀúÀåµÈ °ªÀÌ ¾øÀ¸¸é UIÇ¥±â´Â 3(º¸Åë)À¸·Î¸¸ º¸¿©ÁÖ°í, ½ÇÁ¦ ÀúÀå ¹è¿­Àº -1 ±×´ë·Î À¯ÁöµÊ
+    // í˜„ì¬ ë¬¸í•­ì˜ ì €ì¥ëœ ê°’ì„ ìŠ¬ë¼ì´ë”ì— ë³µì›
+    // ì €ì¥ëœ ê°’ì´ ì—†ìœ¼ë©´ UIí‘œê¸°ëŠ” 3(ë³´í†µ)ìœ¼ë¡œë§Œ ë³´ì—¬ì£¼ê³ , ì‹¤ì œ ì €ì¥ ë°°ì—´ì€ -1 ê·¸ëŒ€ë¡œ ìœ ì§€ë¨
     private void RestoreSliderForCurrentQuestion()
     {
         int idx = CurrentIndex();
@@ -164,9 +174,9 @@ public class NavigationPanel2 : MonoBehaviour
 
         if (saved == -1)
         {
-            // ÃÖÃÊ ¹æ¹® ½Ã 'º¸Åë(3)'À» ½ÇÁ¦ ÀÀ´äÀ¸·Îµµ ±â·Ï
+            // ìµœì´ˆ ë°©ë¬¸ ì‹œ 'ë³´í†µ(3)'ì„ ì‹¤ì œ ì‘ë‹µìœ¼ë¡œë„ ê¸°ë¡
             selectedPointArray[idx] = 3;
-            responseSlider.SetValueWithoutNotify(3);   // ÀÌº¥Æ® ¾øÀÌ Ç¥½Ã¸¸
+            responseSlider.SetValueWithoutNotify(3);   // ì´ë²¤íŠ¸ ì—†ì´ í‘œì‹œë§Œ
         }
         else
         {
@@ -174,12 +184,12 @@ public class NavigationPanel2 : MonoBehaviour
         }
     }
 
-    // ¹®Ç× ÀÌµ¿ ½Ã ¶óº§ ÀÚµ¿ ±³Ã¼
-    // ÀÏ¹İ ¹®Ç×:   [ÁÂ: ¸Å¿ì ±×·¸Áö ¾Ê´Ù] [Áß: º¸Åë] [¿ì: ¸Å¿ì ±×·¸´Ù]
-    // ¿ªÃ¤Á¡ ¹®Ç×: [ÁÂ: ¸Å¿ì ±×·¸´Ù]     [Áß: º¸Åë] [¿ì: ¸Å¿ì ±×·¸Áö ¾Ê´Ù]
+    // ë¬¸í•­ ì´ë™ ì‹œ ë¼ë²¨ ìë™ êµì²´
+    // ì¼ë°˜ ë¬¸í•­:   [ì¢Œ: ë§¤ìš° ê·¸ë ‡ì§€ ì•Šë‹¤] [ì¤‘: ë³´í†µ] [ìš°: ë§¤ìš° ê·¸ë ‡ë‹¤]
+    // ì—­ì±„ì  ë¬¸í•­: [ì¢Œ: ë§¤ìš° ê·¸ë ‡ë‹¤]     [ì¤‘: ë³´í†µ] [ìš°: ë§¤ìš° ê·¸ë ‡ì§€ ì•Šë‹¤]
     private void UpdateScaleLabels()
     {
-        // ¶óº§ÀÌ ¿¬°áµÇÁö ¾Ê¾ÒÀ¸¸é ¾Æ¹« °Íµµ ÇÏÁö ¾ÊÀ½(¿É¼Ç)
+        // ë¼ë²¨ì´ ì—°ê²°ë˜ì§€ ì•Šì•˜ìœ¼ë©´ ì•„ë¬´ ê²ƒë„ í•˜ì§€ ì•ŠìŒ(ì˜µì…˜)
         if (leftLabel == null || midLabel == null || rightLabel == null) return;
 
         bool reverse = IsReverse(CurrentIndex());
@@ -197,7 +207,7 @@ public class NavigationPanel2 : MonoBehaviour
         }
     }
 
-    // ¸ğµç ¹®Ç×ÀÌ ÀÀ´äµÇ¾ú´ÂÁö °Ë»ç(= -1ÀÌ ³²¾ÆÀÖÁö ¾ÊÀº°¡)
+    // ëª¨ë“  ë¬¸í•­ì´ ì‘ë‹µë˜ì—ˆëŠ”ì§€ ê²€ì‚¬(= -1ì´ ë‚¨ì•„ìˆì§€ ì•Šì€ê°€)
     private bool AllQuestionsAnswered()
     {
         for (int i = 0; i < NumQuestions; i++)
@@ -205,7 +215,7 @@ public class NavigationPanel2 : MonoBehaviour
         return true;
     }
 
-    // ÀÌÀü/´ÙÀ½ ¹öÆ°ÀÇ È°¼º »óÅÂ¸¦ ÇöÀç À§Ä¡¿¡ ¸Â°Ô °»½Å
+    // ì´ì „/ë‹¤ìŒ ë²„íŠ¼ì˜ í™œì„± ìƒíƒœë¥¼ í˜„ì¬ ìœ„ì¹˜ì— ë§ê²Œ ê°±ì‹ 
     private void UpdateNavButtonInteractable()
     {
         backButton.interactable = seperateSection > 1;

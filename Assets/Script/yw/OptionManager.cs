@@ -29,8 +29,6 @@ public class OptionManager : MonoBehaviour
     {
         bool isActive = Option.activeSelf;
         Option.SetActive(!isActive);
-
-        //if (!isActive) UpdateScoreDescription(); // 설정창을 켤 때만 설명 업데이트
     }
 
     void OnEnable()
