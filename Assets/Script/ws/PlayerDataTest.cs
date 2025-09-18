@@ -1,7 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
 using System.Linq;
-using System;
 
 public class PlayerDataTest : MonoBehaviour
 {
@@ -13,6 +12,8 @@ public class PlayerDataTest : MonoBehaviour
     public double scoreCY = 0; // 냉소 점수
     public double scorePA = 0; // 직무 효능감 점수
     private string userID = "코드부기";
+    private int gameLevel;
+    private int gameScore;
     private int OverCutOffCount;
 
     public NoticeManager NoticeManager;
@@ -23,16 +24,29 @@ public class PlayerDataTest : MonoBehaviour
     public void SetUserId(string id)
     {
         userID = id;
-        MainLobbyUIManager.Instance.UpdateLobbyUI();
+        // MainLobbyUIManager.Instance.UpdateLobbyUI();
     }
 
-    public string GetUserId() { return userID; }
+    public string GetUserId() => userID;
+    public void SetGameLevel(int level)
+    {
+        gameLevel = level;
+        _ = UserDataLoader.Instance.SaveGameLevel(level);
+    }
+    public int GetGameLevel() => gameLevel;
+    public void SetGameScore(int score)
+    {
+        gameScore = score;
+        _ = UserDataLoader.Instance.SaveGameTotalScore(score);
+    }
+    public int GetGameScore() => gameScore;
 
     public void SetUserScore(double ee, double cy, double pa)
     {
-        scoreEE = Math.Round(ee / 5, 2, MidpointRounding.AwayFromZero);
-        scoreCY = Math.Round(cy / 4, 2, MidpointRounding.AwayFromZero);
-        scorePA = Math.Round(pa / 6, 2, MidpointRounding.AwayFromZero);
+        _ = ChartManager.Instance.DrawFirstPage();
+        scoreEE = ee;
+        scoreCY = cy;
+        scorePA = pa;
         CheckRecommendedContent();
         NoticeManager.SetScoreAndNotice(scoreEE, scoreCY, scorePA, OverCutOffCount);
     }
