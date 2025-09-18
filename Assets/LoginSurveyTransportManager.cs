@@ -22,7 +22,7 @@ public class LoginSurveyTransportManager : MonoBehaviour
     private void Start()
     {
         if (InventoryButton != null)
-            InventoryButton.onClick.AddListener(() => Transport("InventoryLogin"));
+            InventoryButton.onClick.AddListener(() => Transport("Inventory"));
         if (InventoryEndButton != null)
             InventoryEndButton.onClick.AddListener(() => Transport("Main"));
     }
@@ -32,19 +32,26 @@ public class LoginSurveyTransportManager : MonoBehaviour
         if (teleportProvider == null) return;
 
         Transform target = null;
+        string mapName = "";
 
         switch (destination.ToLower())   // 소문자로 변환해서 비교 (대소문자 무시)
         {
             case "main":
                 target = MainSpawn;
+                MapManager.instance.ActiveMap("MainSpawn");
+                mapName = "MainSpawn";
                 break;
             case "inventory":
                 target = InventoryLoginSpawn;
+                MapManager.instance.ActiveMap("InventoryLogin");
+                mapName = "InventoryLogin";
                 InventoryUI.SetActive(true);
                 LoginUI.SetActive(false);
                 break;
             case "login":
                 target = InventoryLoginSpawn;
+                MapManager.instance.ActiveMap("InventoryLogin");
+                mapName = "InventoryLogin";
                 InventoryUI.SetActive(false);
                 LoginUI.SetActive(true);
                 break;
@@ -62,5 +69,8 @@ public class LoginSurveyTransportManager : MonoBehaviour
             };
             teleportProvider.QueueTeleportRequest(request);
         }
+
+        MapManager.instance.DestroyMap(mapName);
+    
     }
 }

@@ -15392,7 +15392,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   InventoryButton: {fileID: 1922263384}
   InventoryEndButton: {fileID: 1822133918}
-  LoginButton: {fileID: 789164170}
   SigninButton: {fileID: 1034446786}
   LogoutButton: {fileID: 1373561352}
   transportManager: {fileID: 523763494}
@@ -15871,7 +15870,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 829936600}
     m_Modifications:
     - target: {fileID: 4546053730905514503, guid: c92522e738f4047c69a60e0df9c47a99, type: 3}
       propertyPath: m_Name
@@ -15879,27 +15878,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6206264201892450202, guid: c92522e738f4047c69a60e0df9c47a99, type: 3}
       propertyPath: m_LocalScale.x
-      value: 2
+      value: 0.013333333
       objectReference: {fileID: 0}
     - target: {fileID: 6206264201892450202, guid: c92522e738f4047c69a60e0df9c47a99, type: 3}
       propertyPath: m_LocalScale.y
-      value: 2
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 6206264201892450202, guid: c92522e738f4047c69a60e0df9c47a99, type: 3}
       propertyPath: m_LocalScale.z
-      value: 2
+      value: 0.013333333
       objectReference: {fileID: 0}
     - target: {fileID: 6206264201892450202, guid: c92522e738f4047c69a60e0df9c47a99, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 19.9
+      value: 0.13266666
       objectReference: {fileID: 0}
     - target: {fileID: 6206264201892450202, guid: c92522e738f4047c69a60e0df9c47a99, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 0.80000305
       objectReference: {fileID: 0}
     - target: {fileID: 6206264201892450202, guid: c92522e738f4047c69a60e0df9c47a99, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -22.3
+      value: -0.14866665
       objectReference: {fileID: 0}
     - target: {fileID: 6206264201892450202, guid: c92522e738f4047c69a60e0df9c47a99, type: 3}
       propertyPath: m_LocalRotation.w
@@ -15907,7 +15906,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6206264201892450202, guid: c92522e738f4047c69a60e0df9c47a99, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 6206264201892450202, guid: c92522e738f4047c69a60e0df9c47a99, type: 3}
       propertyPath: m_LocalRotation.y
@@ -15915,7 +15914,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6206264201892450202, guid: c92522e738f4047c69a60e0df9c47a99, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 6206264201892450202, guid: c92522e738f4047c69a60e0df9c47a99, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -20278,6 +20277,7 @@ Transform:
   - {fileID: 1360855675}
   - {fileID: 492645288}
   - {fileID: 912711713}
+  - {fileID: 1502266206}
   m_Father: {fileID: 1441507751}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &829936601
@@ -21206,6 +21206,7 @@ MonoBehaviour:
   - {fileID: 1971098881}
   - {fileID: 843417344}
   - {fileID: 1744106297}
+  - {fileID: 270873168}
 --- !u!1 &943468098
 GameObject:
   m_ObjectHideFlags: 0
@@ -26458,6 +26459,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1477427013}
   m_CullTransparentMesh: 1
+--- !u!4 &1502266206 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6206264201892450202, guid: c92522e738f4047c69a60e0df9c47a99, type: 3}
+  m_PrefabInstance: {fileID: 557620111}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &1504330468 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3721232172528375852, guid: fe8a02afd0f70479bab43726edc11f21, type: 3}
@@ -27046,7 +27052,7 @@ MonoBehaviour:
   m_fontSizeMax: 72
   m_fontStyle: 0
   m_HorizontalAlignment: 1
-  m_VerticalAlignment: 256
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_wordSpacing: 0
@@ -37709,4 +37715,3 @@ SceneRoots:
   - {fileID: 1245753803}
   - {fileID: 818663077}
   - {fileID: 133196860}
-  - {fileID: 557620111}

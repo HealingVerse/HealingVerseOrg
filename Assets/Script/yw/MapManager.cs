@@ -17,11 +17,12 @@ public class MapManager : MonoBehaviour
         else { Destroy(gameObject); return; }
 
         // 이름 매핑 초기화
-        // 순서: 0=로비, 1=AI, 2=Meditation, 3=Game (프로젝트 맞게 수정 가능)
+        // 순서: 0=로비, 1=AI, 2=Meditation, 3=Game 4=InventoryLogin(프로젝트 맞게 수정 가능)
         mapLookup["MainSpawn"] = 0;
         mapLookup["SpawnAI"] = 1;
         mapLookup["SpawnMeditation"] = 2;
         mapLookup["SpawnGame"] = 3;
+        mapLookup["InventoryLogin"] = 4;
     }
 
     void Start()
@@ -29,8 +30,8 @@ public class MapManager : MonoBehaviour
         // 첫 맵만 켜고 나머지는 끔
         if (maps != null && maps.Length > 0)
         {
-            maps[0].SetActive(true);
-            for (int i = 1; i < maps.Length; i++)
+            maps[4].SetActive(true);
+            for (int i = 0; i < maps.Length-1; i++)
                 maps[i].SetActive(false);
         }
     }
