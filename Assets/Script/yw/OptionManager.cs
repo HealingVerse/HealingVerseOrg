@@ -19,6 +19,11 @@ public class OptionManager : MonoBehaviour
         backButton.gameObject.SetActive(false);
     }
 
+    private void Start()
+    {
+        Option.SetActive(false);
+    }
+
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.Escape)) ToggleSettings();

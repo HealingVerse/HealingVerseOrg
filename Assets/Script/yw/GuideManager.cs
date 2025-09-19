@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 
 [System.Serializable]
@@ -30,6 +31,9 @@ public class GuideManager : MonoBehaviour
     [SerializeField] bool autoStartGuideOnSessionStart = false; // 기본: 세션 시작 시 가이드 자동 시작 안 함
     [SerializeField] bool stopGuideOnSessionStop = true;  // 세션 종료 시 가이드 정지
     [SerializeField] bool guideLoopDefault = true;  // 가이드 기본 루프
+
+    [Header("text")]
+    [SerializeField] private TextMeshProUGUI textObject;
 
     public MedState State { get; private set; } = MedState.Idle;
     public SessionProfile Active { get; private set; }
@@ -105,6 +109,15 @@ public class GuideManager : MonoBehaviour
         narration.SetLoop(guideLoopDefault);
         narration.PlayFromStart();
     }
+
+    public void setStext(string str)
+    {
+        if (textObject != null)
+        {
+            textObject.text = str;
+        }
+    }
+
     public void StopGuide() => narration?.StopPlay();
     public void ToggleGuide() => narration?.Toggle();
     public void PauseGuide() => narration?.GetComponent<AudioSource>()?.Pause();

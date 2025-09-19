@@ -3,35 +3,21 @@ using UnityEngine.UI;
 
 public class UserUIManager : MonoBehaviour
 {
+    [Header("Guide Button")]
+    [SerializeField] private Button GuideButton;
 
-    public Button GuideButton;
-    public Button MapButton;
+    [Header("Guide Object")]   
+    [SerializeField] private GameObject GuideObject;
 
-    [SerializeField] private GameObject[] Maps;
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    
-    void Start()
+    void Awake()
     {
-        for(int i = 0; i < Maps.Length; i++)
-        {
-            Maps[i].SetActive(false);
-        }
-
-        MapButton.onClick.AddListener(OnClickMapButton);
         GuideButton.onClick.AddListener(OnClickGuideButton);
+        GuideObject.SetActive(false);
     }
 
     public void OnClickGuideButton()
     {
-    
-    }
-    
-    public void OnClickMapButton()
-    {
-        for(int i = 0; i < Maps.Length; i++)
-        {
-            Maps[i].SetActive(!Maps[i].activeSelf);
-        }
+        bool isActive = GuideObject.activeSelf;
+        GuideObject.SetActive(!isActive);
     }
 }
