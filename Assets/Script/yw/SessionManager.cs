@@ -26,12 +26,12 @@ public class SessionManager : MonoBehaviour
     void Update()
     {
         if (!running) { return; }
-        if (GuideManager.I == null) return;
-        if (GuideManager.I.Active == null) return;
+        if (GuideManager.Instance == null) return;
+        if (GuideManager.Instance.Active == null) return;
 
-        if (GuideManager.I.Active.durationSec > 0f)
+        if (GuideManager.Instance.Active.durationSec > 0f)
         {
-            int sec = Mathf.CeilToInt(GuideManager.I.RemainingSec);
+            int sec = Mathf.CeilToInt(GuideManager.Instance.RemainingSec);
             if (sec != lastShown) { lastShown = sec; SessionText.text = Format(sec); }
         }
         else
@@ -56,22 +56,22 @@ public class SessionManager : MonoBehaviour
 
     void OnPlay()
     {
-        if (GuideManager.I == null) return;
+        if (GuideManager.Instance == null) return;
         if (!running) { StartSelected(); running = true; }
-        else { GuideManager.I.StopSession(); running = false; UpdateLabelSelected(); }
+        else { GuideManager.Instance.StopSession(); running = false; UpdateLabelSelected(); }
     }
 
     void StartSelected()
     {
-        if (selected == Kind.Min5) GuideManager.I.StartShort();
-        else if (selected == Kind.Min10) GuideManager.I.StartLong();
-        else GuideManager.I.StartFree();
+        if (selected == Kind.Min5) GuideManager.Instance.StartShort();
+        else if (selected == Kind.Min10) GuideManager.Instance.StartLong();
+        else GuideManager.Instance.StartFree();
         lastShown = -1;
     }
 
     void RestartSelected()
     {
-        GuideManager.I.StopSession();
+        GuideManager.Instance.StopSession();
         StartSelected();
     }
 

@@ -1,15 +1,15 @@
-using UnityEngine;
-using UnityEngine.XR.Interaction.Toolkit.Locomotion.Teleportation;
 using System.Collections;
+using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit.Locomotion;
+using UnityEngine.XR.Interaction.Toolkit.Locomotion.Teleportation;
 
 public class TriggerVR : MonoBehaviour
 {
+
+    [Header("TriggerVR Setting")]
     public TeleportationProvider teleportProvider;
     public Transform spawnPoint;
-
     private Collider triggerCollider;
-    private bool playerInside = false; // 트리거 내부에 있는지
-    private bool isBusy = false;       // 텔레포트/후처리 중복 방지
 
     private void Awake()
     {
@@ -20,21 +20,24 @@ public class TriggerVR : MonoBehaviour
 
     private void OnEnable()
     {
-        // 맵이 꺼졌다 켜져도 상태 꼬임 방지
-        playerInside = false;
-        isBusy = false;
-        if (triggerCollider) triggerCollider.enabled = true;
+        teleportProvider.locomotionEnded += OnLocomotionEnded;
+    }
+
+    private void OnDisable()
+    {
+        teleportProvider.locomotionEnded -= OnLocomotionEnded;
+    }
+
+    // ✅ 이벤트 시그니처에 맞게 작성
+    private void OnLocomotionEnded(LocomotionProvider provider)
+    {
+        SummonNpcAfterTeleport();
     }
 
     private void OnTriggerEnter(Collider other)
     {
         if (!other.CompareTag("Player")) return;
-        if (playerInside) return;              // 이미 내부면 무시 (재발동 방지)
-        if (isBusy) return;                    // 처리 중이면 무시
         if (teleportProvider == null || spawnPoint == null) return;
-
-        playerInside = true;                   // 이제 내부 상태
-        isBusy = true;                         // 중복 방지
 
         // 목적지 맵 먼저 ON
         MapManager.instance.ActiveMap(spawnPoint.name);
@@ -49,28 +52,11 @@ public class TriggerVR : MonoBehaviour
         Debug.Log("[TriggerVR] 텔레포트 실행 → " + spawnPoint.position);
 
         // 텔레포트 완료 후 맵 정리 & 후처리
-        StartCoroutine(AfterTeleportFinalize(spawnPoint.name));
+        AfterTeleportFinalize(spawnPoint.name);
     }
 
-    private void OnTriggerExit(Collider other)
+    private void AfterTeleportFinalize(string spawnName)
     {
-        if (!other.CompareTag("Player")) return;
-        // 완전히 나가야 다음 번에 다시 발동 가능
-        playerInside = false;
-    }
-
-    private IEnumerator AfterTeleportFinalize(string spawnName)
-    {
-        // 텔레포트 완료 대기
-        var system = teleportProvider.system;
-        float timeout = 2f, t = 0f;
-        while (system != null && system.busy && t < timeout)
-        {
-            t += Time.deltaTime;
-            yield return null;
-        }
-        yield return null; // 한 프레임 안정화
-
         // 목적지 제외 모두 OFF
         MapManager.instance.DestroyMap(spawnName);
 
@@ -90,9 +76,6 @@ public class TriggerVR : MonoBehaviour
                 GoLobby();
                 break;
         }
-
-        // 처리 완료 → 다음 진입(=Exit 후)부터 재발동 가능
-        isBusy = false;
     }
 
     public void GoAIMap()
@@ -112,6 +95,8 @@ public class TriggerVR : MonoBehaviour
     {
         BGMManager.Instance.ChangeBGM(3);
         NPCManager.Instance.HideNpc();
+        GuideManager.Instance.EnableGuide();
+        GuideManager.Instance.setStext("반가워요. 저는 명상 가이드입니다.");
         MeditationUIManager.Instance.MeditationUIEnabled();
     }
 
@@ -120,23 +105,12 @@ public class TriggerVR : MonoBehaviour
         BGMManager.Instance.ChangeBGM(0);
         NPCManager.Instance.ShowNpc();
         AIManager.Instance.HideAi();
+        GuideManager.Instance.DisableGuide();
         MeditationUIManager.Instance.MeditationUIDisabled();
-        StartCoroutine(SummonNpcAfterTeleport());
     }
 
-    private IEnumerator SummonNpcAfterTeleport()
+    private void SummonNpcAfterTeleport()
     {
-        yield return null; // 텔레포트 시작 프레임 양보
-
-        var system = teleportProvider.system;
-        float timeout = 2.0f, t = 0f;
-        while (system != null && system.busy && t < timeout)
-        {
-            t += Time.deltaTime;
-            yield return null;
-        }
-        yield return null; // 안정화
-
         if (NpcAppear.Instance != null && NpcAppear.Instance.TryFindSummonSpot(out Vector3 pos))
         {
             NpcAppear.Instance.npc.transform.position = pos;
@@ -148,6 +122,5 @@ public class TriggerVR : MonoBehaviour
         {
             Debug.LogWarning("NPC 소환 위치를 찾지 못했습니다.");
         }
-        PlayerMoveLogic.Instance.CanMove();
     }
 }

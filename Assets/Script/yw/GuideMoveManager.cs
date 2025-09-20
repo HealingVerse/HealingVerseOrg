@@ -14,7 +14,6 @@ public class GuideMoveManager : MonoBehaviour
     [SerializeField] private Transform[] playerSpawns;
 
     [Header("Move/Rotate Options")]
-    [SerializeField] private bool smoothMove = true;
     [SerializeField] private float moveDuration = 0.25f;
     [SerializeField] private float heightOffset = 2.0f;
     [SerializeField] private bool yawOnly = true;
@@ -22,13 +21,10 @@ public class GuideMoveManager : MonoBehaviour
     [Header("Child Rotation Fix")]
     [SerializeField] private Transform effectRoot;
     [SerializeField] private Transform guideUIRoot;
-    [SerializeField] private float firstMoveYaw = 90f;
 
     private Quaternion _effectInitLocal, _uiInitLocal;
-    private bool _firstAdjustApplied = false;
 
     private readonly Dictionary<MeditationWorld, int> lookup = new();
-    private Coroutine moveCo;
 
     void Awake()
     {
@@ -58,9 +54,9 @@ public class GuideMoveManager : MonoBehaviour
         Vector3 dstPos = gSpawn.position + Vector3.up * heightOffset;
         Quaternion dstRot = ComputeLookRotation(dstPos, pSpawn ? pSpawn.position : (gSpawn.position + gSpawn.forward));
 
-        if (moveCo != null) StopCoroutine(moveCo);
-        moveCo = smoothMove ? StartCoroutine(MoveRoutine(dstPos, dstRot, world))
-                            : StartCoroutine(SetImmediate(dstPos, dstRot, world));
+        // Base 보정 회전 제거됨
+
+        StartCoroutine(SetImmediate(dstPos, dstRot, world));
     }
 
     Quaternion ComputeLookRotation(Vector3 selfPos, Vector3 targetPos)
@@ -71,54 +67,23 @@ public class GuideMoveManager : MonoBehaviour
         return Quaternion.LookRotation(dir.normalized, Vector3.up);
     }
 
-    IEnumerator MoveRoutine(Vector3 dstPos, Quaternion dstRot, MeditationWorld world)
-    {
-        Vector3 sPos = guideRoot.position;
-        Quaternion sRot = guideRoot.rotation;
-
-        float t = 0f;
-        while (t < moveDuration)
-        {
-            t += Time.deltaTime;
-            float k = Mathf.Clamp01(t / moveDuration);
-            guideRoot.position = Vector3.Lerp(sPos, dstPos, k);
-            guideRoot.rotation = Quaternion.Slerp(sRot, dstRot, k);
-            yield return null;
-        }
-        guideRoot.SetPositionAndRotation(dstPos, dstRot);
-
-        ApplyFirstMoveChildFix(world);
-
-        moveCo = null;
-    }
-
     IEnumerator SetImmediate(Vector3 dstPos, Quaternion dstRot, MeditationWorld world)
     {
         guideRoot.SetPositionAndRotation(dstPos, dstRot);
         ApplyFirstMoveChildFix(world);
         yield return null;
-        moveCo = null;
     }
 
+    // Base에서는 자식 로컬 회전을 초기값으로 "원복"만 하고,
+    // 그 외(Map: Night/Forest/Space)에서는 아무 것도 하지 않음.
     void ApplyFirstMoveChildFix(MeditationWorld world)
     {
         if (world == MeditationWorld.Base)
         {
             if (effectRoot) effectRoot.localRotation = _effectInitLocal;
             if (guideUIRoot) guideUIRoot.localRotation = _uiInitLocal;
-            _firstAdjustApplied = false;
-            return;
         }
-
-        if (!_firstAdjustApplied)
-        {
-            if (effectRoot)
-                effectRoot.localRotation = Quaternion.Euler(0f, firstMoveYaw, 0f) * _effectInitLocal;
-            if (guideUIRoot)
-                guideUIRoot.localRotation = Quaternion.Euler(0f, firstMoveYaw, 0f) * _uiInitLocal;
-
-            _firstAdjustApplied = true;
-        }
+        // else: no-op (추가 회전 적용하지 않음)
     }
 
 #if UNITY_EDITOR

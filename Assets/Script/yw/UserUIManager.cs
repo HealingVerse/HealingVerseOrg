@@ -12,7 +12,6 @@ public class UserUIManager : MonoBehaviour
     void Awake()
     {
         GuideButton.onClick.AddListener(OnClickGuideButton);
-        GuideObject.SetActive(false);
     }
 
     public void OnClickGuideButton()

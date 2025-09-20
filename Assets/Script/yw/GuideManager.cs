@@ -14,9 +14,11 @@ public class SessionProfile
 
 public enum MedState { Idle, Preparing, Running }
 
+
 public class GuideManager : MonoBehaviour
 {
-    public static GuideManager I;
+    public static GuideManager Instance;
+    [SerializeField] private GameObject GuideObject;
 
     [Header("Profiles")]
     [SerializeField] SessionProfile shortProfile = new SessionProfile { inhale = 4, hold = 2, exhale = 4, narrationOn = true, breathOn = true, durationSec = 300 };
@@ -41,8 +43,13 @@ public class GuideManager : MonoBehaviour
 
     void Awake()
     {
-        if (I == null) { I = this; DontDestroyOnLoad(gameObject); }
+        if (Instance == null) { Instance = this; DontDestroyOnLoad(gameObject); }
         else { Destroy(gameObject); return; }
+    }
+
+    private void Start()
+    {
+        GuideObject.SetActive(false);
     }
 
     void Update()
@@ -116,6 +123,16 @@ public class GuideManager : MonoBehaviour
         {
             textObject.text = str;
         }
+    }
+
+    public void EnableGuide()
+    {
+        GuideObject.SetActive(true);
+    }
+
+    public void DisableGuide()
+    {
+        GuideObject.SetActive(false);
     }
 
     public void StopGuide() => narration?.StopPlay();

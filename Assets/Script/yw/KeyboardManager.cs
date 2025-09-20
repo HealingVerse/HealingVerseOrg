@@ -66,6 +66,9 @@ public class KeyboardManager : MonoBehaviour
         _current.ActivateInputField();
         MoveCaretToEnd();
 
+        // ?? 열 때 항상 QWERTY로 초기화
+        ResetToEnglishLayout();
+
         if (!vrKeyboard.activeSelf) vrKeyboard.SetActive(true);
     }
 
@@ -192,5 +195,12 @@ public class KeyboardManager : MonoBehaviour
         _current.caretPosition = pos; // 시각적 캐럿 동기
         _current.selectionStringAnchorPosition = pos; // 선택 해제
         _current.selectionStringFocusPosition = pos; // 선택 해제
+    }
+
+    // ===== 추가: 항상 QWERTY로 초기화 =====
+    private void ResetToEnglishLayout()
+    {
+        _numberMode = false;  // 숫자 모드 해제
+        ApplyTopRowLabels();  // QWERTY 라벨/리스너로 재세팅
     }
 }
