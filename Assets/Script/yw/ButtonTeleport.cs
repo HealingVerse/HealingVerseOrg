@@ -9,6 +9,7 @@ public class ButtonTeleport : MonoBehaviour
 {
     [Header("XR")]
     public TeleportationProvider teleportProvider;
+    public PlayerMoveLogic PlayerMoveLogic;
 
     [Header("Destination")]
     public Transform spawnPoint;
@@ -16,9 +17,6 @@ public class ButtonTeleport : MonoBehaviour
 
     [Header("UI")]
     public Button teleportButton;
-
-    [Header("Guide")]
-    public GuideMoveManager guideMoveManager;
 
     private bool isBusy = false;
 
@@ -70,8 +68,20 @@ public class ButtonTeleport : MonoBehaviour
         // 4) 목적지 제외 모두 끄기
         MeditationMapManager.Instance.FinalizeSwitch(targetWorld);
 
-        // 5) 가이드를 목적지 스폰으로 이동 (플레이어 스폰을 fallback으로도 전달)
-        guideMoveManager?.MoveGuideTo(targetWorld, spawnPoint);
+        if (spawnPoint.name == "SpawnMeditation")
+        {
+            PlayerMoveLogic.CanMove();
+        }
+
+        else
+        {
+            PlayerMoveLogic.StopMove();
+        }
+
+            // 5) 가이드를 목적지 스폰으로 이동 (플레이어 스폰을 fallback으로도 전달)
+            GuideMoveManager.Instance.MoveGuideTo(targetWorld, spawnPoint);
+        GuideManager.Instance.setText("");
+        
 
         isBusy = false;
         if (teleportButton) teleportButton.interactable = true;

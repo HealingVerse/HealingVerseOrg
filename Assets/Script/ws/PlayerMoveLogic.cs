@@ -3,23 +3,22 @@ using UnityEngine.XR.Interaction.Toolkit.Locomotion.Movement;
 
 public class PlayerMoveLogic : MonoBehaviour
 {
-    public static PlayerMoveLogic Instance;
-    public ContinuousMoveProvider moveProvider;
-    public GameObject inventoryUI;
 
-    void Start()
+    private static PlayerMoveLogic Instance;
+    public ContinuousMoveProvider moveProvider;
+
+    void Awake()
     {
         if (Instance == null)
         {
             Instance = this;
+            DontDestroyOnLoad(gameObject);
         }
         else
         {
             Destroy(gameObject);
         }
-        if (inventoryUI.activeSelf)
-            StopMove();
-    }
+    }   
 
     public void CanMove()
     {

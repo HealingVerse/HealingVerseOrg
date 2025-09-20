@@ -7,13 +7,12 @@ public class SessionProfile
     public float inhale = 4f;
     public float hold = 2f;
     public float exhale = 4f;
-    public bool narrationOn = true;   // 가이드 사용 여부(세션과 독립)
+    public bool narrationOn = true;
     public bool breathOn = true;
-    public float durationSec = -1f;   // -1 = 무제한
+    public float durationSec = -1f;
 }
 
 public enum MedState { Idle, Preparing, Running }
-
 
 public class GuideManager : MonoBehaviour
 {
@@ -26,16 +25,20 @@ public class GuideManager : MonoBehaviour
     [SerializeField] SessionProfile freeProfile = new SessionProfile { inhale = 4, hold = 2, exhale = 4, narrationOn = true, breathOn = true, durationSec = -1 };
 
     [Header("Modules")]
-    [SerializeField] NarrationManager narration;   // 오디오+자막 루프
-    [SerializeField] BreathManager breathManager; // 필요 시 사용
+    [SerializeField] NarrationManager narration;
+    [SerializeField] BreathManager breathManager;
 
     [Header("Guide Behavior")]
-    [SerializeField] bool autoStartGuideOnSessionStart = false; // 기본: 세션 시작 시 가이드 자동 시작 안 함
-    [SerializeField] bool stopGuideOnSessionStop = true;  // 세션 종료 시 가이드 정지
-    [SerializeField] bool guideLoopDefault = true;  // 가이드 기본 루프
+    [SerializeField] bool autoStartGuideOnSessionStart = false;
+    [SerializeField] bool stopGuideOnSessionStop = true;
+    [SerializeField] bool guideLoopDefault = true;
 
     [Header("text")]
     [SerializeField] private TextMeshProUGUI textObject;
+
+    [Header("Effect")]
+    [SerializeField] private GameObject MainEffect;
+    [SerializeField] private GameObject BreathEffect;
 
     public MedState State { get; private set; } = MedState.Idle;
     public SessionProfile Active { get; private set; }
@@ -63,12 +66,10 @@ public class GuideManager : MonoBehaviour
         }
     }
 
-    // ── 단축 시작 ──
     public void StartShort() => StartSession(shortProfile);
     public void StartLong() => StartSession(longProfile);
     public void StartFree() => StartSession(freeProfile);
 
-    // ── 세션 제어 ──
     public void StartSession(SessionProfile p)
     {
         if (State == MedState.Running) StopSession();
@@ -77,22 +78,12 @@ public class GuideManager : MonoBehaviour
         RemainingSec = p.durationSec > 0 ? p.durationSec : 0f;
         State = MedState.Preparing;
 
-        // 가이드는 자동 시작을 강제하지 않음
         if (narration != null)
         {
             narration.SetLoop(guideLoopDefault);
             if (autoStartGuideOnSessionStart && p.narrationOn) narration.PlayFromStart();
-            else narration.StopPlay(); // 기본은 꺼진 상태
+            else narration.StopPlay();
         }
-
-        // 호흡 루틴(필요시)
-        /*
-        if (breathManager != null)
-        {
-            if (p.breathOn) breathManager.StartRoutine(p.inhale, p.hold, p.exhale);
-            else            breathManager.StopRoutine();
-        }
-        */
 
         State = MedState.Running;
     }
@@ -102,14 +93,12 @@ public class GuideManager : MonoBehaviour
         if (State == MedState.Idle) return;
 
         if (stopGuideOnSessionStop) narration?.StopPlay();
-        //breathManager?.StopRoutine();
 
         Active = null;
         State = MedState.Idle;
         RemainingSec = 0f;
     }
 
-    // ── 가이드 수동 제어(버튼 연결용) ──
     public void StartGuide()
     {
         if (!narration) return;
@@ -117,7 +106,7 @@ public class GuideManager : MonoBehaviour
         narration.PlayFromStart();
     }
 
-    public void setStext(string str)
+    public void setText(string str)
     {
         if (textObject != null)
         {
@@ -139,4 +128,29 @@ public class GuideManager : MonoBehaviour
     public void ToggleGuide() => narration?.Toggle();
     public void PauseGuide() => narration?.GetComponent<AudioSource>()?.Pause();
     public void ResumeGuide() => narration?.GetComponent<AudioSource>()?.UnPause();
+
+    public void ToggleBreathExclusive()
+    {
+        if (!breathManager) return;
+        if (!breathManager.IsBreathing)
+            narration?.StopPlay();
+        breathManager.OnBreathButtonClick();
+    }
+
+    public void StartNarrationExclusiveFromStart()
+    {
+        if (!narration) return;
+        if (breathManager && breathManager.IsBreathing)
+            breathManager.OnBreathButtonClick();
+        narration.SetLoop(guideLoopDefault);
+        narration.PlayFromStart();
+    }
+
+    public void ToggleNarrationExclusive()
+    {
+        if (!narration) return;
+        if (breathManager && breathManager.IsBreathing)
+            breathManager.OnBreathButtonClick();
+        narration.Toggle();
+    }
 }

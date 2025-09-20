@@ -96,7 +96,7 @@ public class TriggerVR : MonoBehaviour
         BGMManager.Instance.ChangeBGM(3);
         NPCManager.Instance.HideNpc();
         GuideManager.Instance.EnableGuide();
-        GuideManager.Instance.setStext("반가워요. 저는 명상 가이드입니다.");
+        GuideManager.Instance.setText("반가워요.");
         MeditationUIManager.Instance.MeditationUIEnabled();
     }
 
