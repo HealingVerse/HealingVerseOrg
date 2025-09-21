@@ -1,13 +1,17 @@
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
+
 
 public class CardController : MonoBehaviour
 {
     public GameObject front;
     public GameObject back;
-    public int pairId;  // °°Àº ¼ýÀÚ¸é ÇÑ ½ÖÀ¸·Î Ãë±Þ
+    public int pairId;  // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ú¸ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½
     public bool IsFaceUp { get; private set; } = false;
     public bool IsMatched { get; private set; } = false;
+
+    XRBaseInteractable interactable;
 
     public void SetFrontSprite(Sprite s)
     {
@@ -23,18 +27,29 @@ public class CardController : MonoBehaviour
     }
     void Awake()
     {
-        // ½ÃÀÛ »óÅÂ: µÞ¸é º¸ÀÌ±â
+        // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½: ï¿½Þ¸ï¿½ ï¿½ï¿½ï¿½Ì±ï¿½
         ShowBack();
+
+        // XR ï¿½ï¿½È£ï¿½Û¿ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+        interactable = GetComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRBaseInteractable>();
+
+        // XR ï¿½ï¿½Æ®ï¿½Ñ·ï¿½ï¿½ï¿½ Select ï¿½Ô·ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
+        interactable.selectEntered.AddListener(OnSelectEntered);
     }
 
-    public void RevealInstant()   // ÇÁ¸®ºä¿ë: Áï½Ã ¾Õ¸é
+    void OnSelectEntered(SelectEnterEventArgs args)
+    {
+        PlayerFlipUp();
+    }
+
+    public void RevealInstant()   // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½: ï¿½ï¿½ï¿½ ï¿½Õ¸ï¿½
     {
         if (IsMatched) return;
         IsFaceUp = true;
         ShowFront();
     }
 
-    public void HideInstant()     // ÇÁ¸®ºä¿ë: Áï½Ã µÞ¸é
+    public void HideInstant()     // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½: ï¿½ï¿½ï¿½ ï¿½Þ¸ï¿½
     {
         if (IsMatched) return;
         IsFaceUp = false;
@@ -45,19 +60,19 @@ public class CardController : MonoBehaviour
     {
         if (IsMatched) return;
         if (MatchManager.Instance && MatchManager.Instance.InputLocked) return;
-        if (IsFaceUp) return;                 // ÀÌ¹Ì ¾Õ¸éÀÌ¸é ¹«½Ã (Åä±Û ±ÝÁö)
+        if (IsFaceUp) return;                 // ï¿½Ì¹ï¿½ ï¿½Õ¸ï¿½ï¿½Ì¸ï¿½ ï¿½ï¿½ï¿½ï¿½ (ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½)
 
-        // ¾Õ¸éÀ¸·Î
+        // ï¿½Õ¸ï¿½ï¿½ï¿½ï¿½ï¿½
         IsFaceUp = true;
         ShowFront();
 
-        // ¼±ÅÃ ÅëÁö ¡æ µÎ Àå µÇ¸é ¸ÅÄª ÆÇÁ¤
+        // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ ï¿½Ç¸ï¿½ ï¿½ï¿½Äª ï¿½ï¿½ï¿½ï¿½
         if (MatchManager.Instance) MatchManager.Instance.Select(this);
     }
 
     public void ForceFlipDown()
     {
-        if (IsMatched) return; // ¸ÅÄ¡µÈ Ä«µå´Â ±×´ë·Î À¯Áö
+        if (IsMatched) return; // ï¿½ï¿½Ä¡ï¿½ï¿½ Ä«ï¿½ï¿½ï¿½ ï¿½×´ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
         IsFaceUp = false;
         ShowBack();
     }
@@ -81,8 +96,8 @@ public class CardController : MonoBehaviour
     }
     void OnMouseDown()
     {
-        // PC Å×½ºÆ®¿ë: ¸¶¿ì½º Å¬¸¯À¸·Îµµ Flip
-        PlayerFlipUp(); // MatchManagerÀÇ InputLocked/IsMatched Ã¼Å©´Â Flip()¿¡¼­ ÀÌ¹Ì Ã³¸®
+        // PC ï¿½×½ï¿½Æ®ï¿½ï¿½: ï¿½ï¿½ï¿½ì½º Å¬ï¿½ï¿½ï¿½ï¿½ï¿½Îµï¿½ Flip
+        PlayerFlipUp(); // MatchManagerï¿½ï¿½ InputLocked/IsMatched Ã¼Å©ï¿½ï¿½ Flip()ï¿½ï¿½ï¿½ï¿½ ï¿½Ì¹ï¿½ Ã³ï¿½ï¿½
     }
 
 }
