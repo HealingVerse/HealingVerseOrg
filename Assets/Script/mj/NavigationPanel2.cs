@@ -35,6 +35,8 @@ public class NavigationPanel2 : MonoBehaviour
     private const string Neutral = "보통";
     private const string VeryAgree = "매우 그렇다";
 
+    private bool _started = false;   // Start가 끝났는지 플래그
+
     void Start()
     {
         // 제출 버튼은 초기에는 숨김(모든 문항 응답 완료 시에만 표시)
@@ -65,6 +67,36 @@ public class NavigationPanel2 : MonoBehaviour
 
         // 맨 처음엔 Back 비활성/Next 활성 상태가 되도록
         UpdateNavButtonInteractable();
+
+        _started = true;             // <- Start 완료 표시
+    }
+    // 패널이 다시 켜질 때마다 초기화
+    void OnEnable()
+    {
+        if (_started) ResetSurvey(); // Start 이전 호출 방지
+    }
+
+    // 설문 전체 초기화
+    private void ResetSurvey()
+    {
+        // 점수/응답 초기화
+        EEPoint = CYPoint = PAPoint = 0;
+
+        if (selectedPointArray == null || selectedPointArray.Length != NumQuestions)
+            selectedPointArray = new int[NumQuestions];
+
+        for (int i = 0; i < NumQuestions; i++) selectedPointArray[i] = -1;
+
+        // 첫 문항으로
+        seperateSection = 1;
+        if (QuestionPanelController != null)
+            QuestionPanelController.ResetToFirst();
+
+        // 슬라이더/라벨/버튼 상태 초기화
+        RestoreSliderForCurrentQuestion(); // 현재 네 코드에서는 -1이면 배열에도 3 저장됨
+        UpdateScaleLabels();
+        UpdateNavButtonInteractable();
+        endButton.gameObject.SetActive(AllQuestionsAnswered());
     }
 
     // 슬라이더 값이 바뀔 때마다 현재 문항의 "원시값(0~6)"을 저장
@@ -111,10 +143,10 @@ public class NavigationPanel2 : MonoBehaviour
         UpdateNavButtonInteractable();
     }
 
-    // 제출(종료) 처리: 이 시점에 "한 번만" 점수 합산 수행
-    public void OnEndButtonClicked()
+    public async void OnEndButtonClicked()
     {
-        _ = EndServey();
+        await EndServey();   // 계산/저장 완료까지 기다림
+        ResetSurvey();       // 다음 사용을 위해 내부 상태 미리 초기화
     }
     public async Task EndServey()
     {

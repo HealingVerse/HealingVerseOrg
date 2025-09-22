@@ -9,7 +9,7 @@ public class ClearPanelUI : MonoBehaviour
         if (gm)
         {
             gameObject.SetActive(false);
-            gm.StartLevel(gm.currentLevel, gm.pairCount, gm.remainingTime);
+            gm.StartLevel(gm.currentLevel);
         }
     }
 
@@ -19,7 +19,7 @@ public class ClearPanelUI : MonoBehaviour
         if (gm)
         {
             gameObject.SetActive(false);
-            gm.StartLevel(gm.currentLevel + 1, gm.pairCount + 2, gm.remainingTime + 20f);
+            gm.StartLevel(gm.currentLevel + 1);
         }
     }
 

@@ -4,6 +4,8 @@ public class GameFlowManager : MonoBehaviour
 {
     public static GameFlowManager Instance; // 싱글톤 흉내, 어디서든 접근 편하게
 
+    public bool sessionLogged = false; // 이번 세션에서 CompleteContent 기록했는지
+
     public int currentLevel;
     public int pairCount;
     public float remainingTime;
@@ -14,15 +16,23 @@ public class GameFlowManager : MonoBehaviour
     public Canvas clearPanel;
     public Canvas failPanel;
 
+    [Header("External Data")]
+    public PlayerDataTest playerDataTest;
+
     Coroutine previewCo;         // 프리뷰 코루틴 핸들
-    float currentTimeLimit;       // 이번 레벨의 원래 제한시간 저장(재시작용)
+    float currentTimeLimit;   // 이번 레벨 제한시간 기록(재시작용/표시용)
 
     void Awake()
     {
         if (Instance == null) Instance = this;
     }
 
-    public void StartLevel(int level, int pairCount, float timeLimit)
+    public void ResetSessionLog()
+    {
+        sessionLogged = false;
+    }
+
+    public void StartLevel(int level)
     {
 
         // 이전 코루틴/상태 정리
@@ -30,8 +40,9 @@ public class GameFlowManager : MonoBehaviour
 
 
         currentLevel = level;
-        this.pairCount = pairCount;   // 저장
-        remainingTime = timeLimit;
+        pairCount = Config.GetPairs(level);
+        currentTimeLimit = Config.GetTime(level);  // 기록해두고
+        remainingTime = currentTimeLimit;       // 실제 타이머도 세팅
         isPlaying = true;
 
         if (board) board.BuildGridPairs(pairCount);
@@ -52,7 +63,7 @@ public class GameFlowManager : MonoBehaviour
             hud.Show();
         }
 
-        Debug.Log($"[GameFlow] Level {level} 시작, 쌍 {pairCount}, 시간 {timeLimit}초");
+        Debug.Log($"[GameFlow] Level {level} 시작, 쌍 {pairCount}, 시간 {remainingTime}초");
     }
 
     private System.Collections.IEnumerator PreviewThenStart()
@@ -103,6 +114,27 @@ public class GameFlowManager : MonoBehaviour
         isPlaying = false;
         MatchManager.Instance?.SetInputLock(true);
         Debug.Log("[GameFlow] LEVEL CLEAR!");
+
+        // 1) 이번 판 점수 읽기
+        int earned = hud ? hud.GetCurrentScore() : 0;
+
+        // 2) 기존 누적 점수 읽고 더해서 저장
+        if (playerDataTest)
+        {
+            int prev = playerDataTest.GetGameScore();   // 기존 누적
+            int total = prev + earned;                  // 누적 합
+            playerDataTest.SetGameScore(total);         // 저장(내부에서 SaveGameTotalScore 호출)
+            Debug.Log($"[GameFlow] Save TotalScore: prev={prev}, earned={earned}, total={total}");
+            // 다음 레벨 언락 (최소 2 이상, 최대 4 예시)
+            int wantUnlock = Mathf.Clamp(currentLevel + 1, 1, 4);
+
+            // 이미 저장된 언락 레벨보다 낮게 내려가지 않도록
+            int prevUnlocked = Mathf.Max(1, playerDataTest.GetGameLevel());
+            int toSave = Mathf.Max(prevUnlocked, wantUnlock);
+
+            playerDataTest.SetGameLevel(toSave);
+            Debug.Log($"[GameFlow] Unlock save: prev={prevUnlocked}, want={wantUnlock}, saved={toSave}");
+        }
 
         if (hud) hud.Hide();
 
@@ -159,10 +191,9 @@ public class GameFlowManager : MonoBehaviour
         cv.enabled = on;
     }
 
-    // 실패 패널에서 쓰는 재시작용(원레벨 시간으로)
     public void RestartCurrentLevel()
     {
-        StartLevel(currentLevel, pairCount, currentTimeLimit);
+        StartLevel(currentLevel);   // 설정은 Config에서 다시 읽음
     }
 
 

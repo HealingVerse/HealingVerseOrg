@@ -54,4 +54,10 @@ public class QuestionPanelController : MonoBehaviour
             questionText.text = questions[currentQuestionIndex];
         }
     }
+
+    public void ResetToFirst()
+    {
+        currentQuestionIndex = 0;
+        questionText.text = questions[currentQuestionIndex];
+    }
 }
