@@ -3,6 +3,7 @@ using Firebase;
 using Firebase.Firestore;
 using System.Threading.Tasks;
 using System.Collections.Generic;
+using System;
 
 public class AuthService : MonoBehaviour
 {
@@ -36,9 +37,9 @@ public class AuthService : MonoBehaviour
             await userDoc.SetAsync(userData);
             return null; // 성공
         }
-        catch (FirebaseException e)
+        catch (Exception e)
         {
-            return e.Message;
+            return AuthErrorMapper.FromException(e, "register");
         }
     }
 
@@ -51,9 +52,9 @@ public class AuthService : MonoBehaviour
             Debug.Log($"로그인 성공: {result.User.UserId}");
             return null;
         }
-        catch (FirebaseException e)
+        catch (Exception e)
         {
-            return e.Message;
+            return AuthErrorMapper.FromException(e, "login");
         }
     }
 
