@@ -7,6 +7,7 @@ public class TriggerVR : MonoBehaviour
 {
 
     [Header("TriggerVR Setting")]
+    public PlayerDataTest playerdata;
     public TeleportationProvider teleportProvider;
     public Transform spawnPoint;
     private Collider triggerCollider;
@@ -83,18 +84,21 @@ public class TriggerVR : MonoBehaviour
         BGMManager.Instance.ChangeBGM(1);
         AIManager.Instance.ShowAi();
         NPCManager.Instance.HideNpc();
+        playerdata.CompleteContent("AI 상담");
     }
 
     public void GoGameMap()
     {
         BGMManager.Instance.ChangeBGM(3);
         NPCManager.Instance.HideNpc();
+        playerdata.CompleteContent("성취감 게임");
     }
 
     public void GoMeditationMap()
     {
         BGMManager.Instance.ChangeBGM(3);
         NPCManager.Instance.HideNpc();
+        playerdata.CompleteContent("명상");
         GuideManager.Instance.EnableGuide();
         GuideManager.Instance.setText("반가워요.");
         MeditationUIManager.Instance.MeditationUIEnabled();
