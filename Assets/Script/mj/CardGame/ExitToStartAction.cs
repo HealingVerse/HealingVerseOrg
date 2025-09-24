@@ -22,6 +22,8 @@ public class ExitToStartAction : MonoBehaviour
 
     public void ExitToStart()
     {
+        if (GameFlowManager.Instance) GameFlowManager.Instance.ResetSessionLog();
+
         // 0) 타이머/코루틴/보드/패널 완전 중단 (GameFlow 쪽에 위임)
         flow?.AbortToStart();
 
