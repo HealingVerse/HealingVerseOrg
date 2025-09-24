@@ -52,6 +52,7 @@ public class LoginSurveyTransportManager : MonoBehaviour
                 NPCManager.Instance.HideNpc();
                 InventoryUI.SetActive(true);
                 LoginUI.SetActive(false);
+                BGMManager.Instance.ChangeBGM(0);
                 break;
             case "login":
                 target = InventoryLoginSpawn;
@@ -60,6 +61,7 @@ public class LoginSurveyTransportManager : MonoBehaviour
                 NPCManager.Instance.HideNpc();
                 InventoryUI.SetActive(false);
                 LoginUI.SetActive(true);
+                BGMManager.Instance.ChangeBGM(0);
                 break;
             default:
                 Debug.LogWarning($"[LoginSurveyTransportManager] Unknown destination: {destination}");

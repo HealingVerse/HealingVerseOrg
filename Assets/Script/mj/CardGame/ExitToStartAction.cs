@@ -5,11 +5,11 @@ using UnityEngine.XR.Interaction.Toolkit.Locomotion.Turning;
 
 public class ExitToStartAction : MonoBehaviour
 {
-    [Header("Locomotion (Á÷Á¢ ÇÒ´ç)")]
+    [Header("Locomotion (ì§ì ‘ í• ë‹¹)")]
     public ContinuousMoveProvider continuousMoveProvider;
     public SnapTurnProvider snapTurnProvider;
 
-    [Header("UI Canvases (Á÷Á¢ ÇÒ´ç)")]
+    [Header("UI Canvases (ì§ì ‘ í• ë‹¹)")]
     public Canvas startCanvas;
     public Canvas levelSelectCanvas;
     public Canvas levelIntroCanvas;
@@ -24,21 +24,21 @@ public class ExitToStartAction : MonoBehaviour
     {
         if (GameFlowManager.Instance) GameFlowManager.Instance.ResetSessionLog();
 
-        // 0) Å¸ÀÌ¸Ó/ÄÚ·çÆ¾/º¸µå/ÆĞ³Î ¿ÏÀü Áß´Ü (GameFlow ÂÊ¿¡ À§ÀÓ)
+        // 0) íƒ€ì´ë¨¸/ì½”ë£¨í‹´/ë³´ë“œ/íŒ¨ë„ ì™„ì „ ì¤‘ë‹¨ (GameFlow ìª½ì— ìœ„ì„)
         flow?.AbortToStart();
 
-        // 1) ÀÌµ¿/È¸Àü º¹±¸
+        // 1) ì´ë™/íšŒì „ ë³µêµ¬
         if (continuousMoveProvider) continuousMoveProvider.enabled = true;
         if (snapTurnProvider) snapTurnProvider.enabled = true;
 
-        // 2) UI Åä±Û (START¸¸ º¸ÀÌ°Ô)
+        // 2) UI í† ê¸€ (STARTë§Œ ë³´ì´ê²Œ)
         SetActiveSafe(levelSelectCanvas, false);
         SetActiveSafe(levelIntroCanvas, false);
         SetActiveSafe(playHUDCanvas, false);
         SetActiveSafe(clearPanelCanvas, false);
         SetActiveSafe(startCanvas, true);
 
-        // 3) START ¹öÆ° »óÅÂ ÃÊ±âÈ­
+        // 3) START ë²„íŠ¼ ìƒíƒœ ì´ˆê¸°í™”
         if (startButtonAction) startButtonAction.ResetState();
 
         Debug.Log("[ExitToStartAction] Returned to START.");

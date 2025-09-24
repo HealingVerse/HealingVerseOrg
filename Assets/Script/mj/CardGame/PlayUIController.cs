@@ -4,7 +4,7 @@ using TMPro;
 public class PlayUIController : MonoBehaviour
 {
     [Header("Refs")]
-    public GameFlowManager flow;      // GameManagerÀÇ GameFlowManager ÇÒ´ç
+    public GameFlowManager flow;      // GameManagerì˜ GameFlowManager í• ë‹¹
     public TMP_Text timerText;
     public TMP_Text scoreText;
     public TMP_Text streakText;
@@ -15,22 +15,22 @@ public class PlayUIController : MonoBehaviour
         if (!flow || !flow.isPlaying) return;
 
         int sec = Mathf.CeilToInt(flow.remainingTime);
-        if (timerText) timerText.text = $"½Ã°£: {sec}ÃÊ";
+        if (timerText) timerText.text = $"ì‹œê°„: {sec}ì´ˆ";
     }
 
     public void SetScore(int v)
     {
-        if (scoreText) scoreText.text = $"Á¡¼ö: {v}";
+        if (scoreText) scoreText.text = $"ì ìˆ˜: {v}";
     }
 
     public void SetStreak(int v)
     {
-        if (streakText) streakText.text = $"¿¬¼Ó ¼º°ø: {v}";
+        if (streakText) streakText.text = $"ì—°ì† ì„±ê³µ: {v}";
     }
 
     public void SetHints(int v)
     {
-        if (hintText) hintText.text = $"ÈùÆ®: {v}°³";
+        if (hintText) hintText.text = $"íŒíŠ¸: {v}ê°œ";
     }
 
     public void Show()
@@ -49,22 +49,22 @@ public class PlayUIController : MonoBehaviour
     public void AddScore(int add)
     {
         if (!scoreText) return;
-        // "Á¡¼ö: 123" Çü½Ä¿¡¼­ ¼ıÀÚ¸¸ ÆÄ½Ì
+        // "ì ìˆ˜: 123" í˜•ì‹ì—ì„œ ìˆ«ìë§Œ íŒŒì‹±
         int now = 0;
         var raw = scoreText.text;
         if (!string.IsNullOrEmpty(raw))
         {
-            var s = raw.Replace("Á¡¼ö:", "").Trim();
+            var s = raw.Replace("ì ìˆ˜:", "").Trim();
             int.TryParse(s, out now);
         }
         now += add;
-        scoreText.text = $"Á¡¼ö: {now}";
+        scoreText.text = $"ì ìˆ˜: {now}";
     }
 
     public int GetCurrentScore()
     {
         if (!scoreText) return 0;
-        var s = scoreText.text.Replace("Á¡¼ö:", "").Trim();
+        var s = scoreText.text.Replace("ì ìˆ˜:", "").Trim();
         int.TryParse(s, out int val);
         return val;
     }

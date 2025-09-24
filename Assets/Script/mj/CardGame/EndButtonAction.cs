@@ -7,15 +7,15 @@ using UnityEngine.XR.Interaction.Toolkit.Locomotion.Turning;
 [RequireComponent(typeof(Button))]
 public class EndButtonAction : MonoBehaviour
 {
-    [Header("´Ù½Ã ÄÓ ÀÌµ¿ ÄÄÆ÷³ÍÆ®(Á÷Á¢ ÇÒ´ç ÇÊ¼ö)")]
-    public ContinuousMoveProvider continuousMoveProvider; // ¶Ç´Â ActionBasedContinuousMoveProvider
-    public SnapTurnProvider snapTurnProvider;       // ¶Ç´Â ActionBasedSnapTurnProvider
+    [Header("ë‹¤ì‹œ ì¼¤ ì´ë™ ì»´í¬ë„ŒíŠ¸(ì§ì ‘ í• ë‹¹ í•„ìˆ˜)")]
+    public ContinuousMoveProvider continuousMoveProvider; // ë˜ëŠ” ActionBasedContinuousMoveProvider
+    public SnapTurnProvider snapTurnProvider;       // ë˜ëŠ” ActionBasedSnapTurnProvider
 
-    [Header("UI Äµ¹ö½º")]
-    public Canvas levelSelectCanvas; // ·¹º§¼±ÅÃ Äµ¹ö½º
-    public Canvas startCanvas;       // START ¹öÆ°ÀÌ ÀÖ´Â Äµ¹ö½º
+    [Header("UI ìº”ë²„ìŠ¤")]
+    public Canvas levelSelectCanvas; // ë ˆë²¨ì„ íƒ ìº”ë²„ìŠ¤
+    public Canvas startCanvas;       // START ë²„íŠ¼ì´ ìˆëŠ” ìº”ë²„ìŠ¤
 
-    [Header("START ¹öÆ° ½ºÅ©¸³Æ®")]
+    [Header("START ë²„íŠ¼ ìŠ¤í¬ë¦½íŠ¸")]
     public StartButtonAction startButtonAction;
 
     Button btn;

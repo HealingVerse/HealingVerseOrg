@@ -5,8 +5,8 @@ using TMPro;
 public class LevelIntroUI : MonoBehaviour
 {
     [Header("Refs")]
-    public Canvas levelSelectCanvas;   // ·¹º§ ¼±ÅÃ Äµ¹ö½º
-    public Canvas levelIntroCanvas;    // ÀÚ±â ÀÚ½Å(LevelIntroCanvas)
+    public Canvas levelSelectCanvas;   // ë ˆë²¨ ì„ íƒ ìº”ë²„ìŠ¤
+    public Canvas levelIntroCanvas;    // ìê¸° ìì‹ (LevelIntroCanvas)
     public TMP_Text titleText;
     public TMP_Text detailText;
     public Button startButton;
@@ -22,19 +22,19 @@ public class LevelIntroUI : MonoBehaviour
         if (backButton) backButton.onClick.AddListener(OnBack);
     }
 
-    // LevelSelectUI.onLevelSelected(int)¿¡¼­ ÀÌ ¸Ş¼­µå¸¦ È£ÃâÇÏ°Ô ¿¬°á
+    // LevelSelectUI.onLevelSelected(int)ì—ì„œ ì´ ë©”ì„œë“œë¥¼ í˜¸ì¶œí•˜ê²Œ ì—°ê²°
     public void ShowForLevel(int level)
     {
         selectedLevel = Mathf.Max(1, level);
 
-        //config¿¡¼­ db¾øÀÌ °¡Á®¿È(ÇÁ·ÎÅäÅ¸ÀÔÀÌ¹Ç·Î ÀÓ½Ã)
+        //configì—ì„œ dbì—†ì´ ê°€ì ¸ì˜´(í”„ë¡œí† íƒ€ì…ì´ë¯€ë¡œ ì„ì‹œ)
    
         int pairs = Config.GetPairs(selectedLevel);
         int time = Config.GetTime(selectedLevel);
         int hints = new int[] { 2, 2, 1, 1 }[Mathf.Clamp(selectedLevel - 1, 0, 3)];
         int count = pairs * 2;
         if (titleText) titleText.text = $"Level {selectedLevel}";
-        if (detailText) detailText.text = $"Ä«µå ¼ö: {count}°³({pairs}½Ö)\n½Ã°£: {time}ÃÊ\nÈùÆ®: {hints}°³";
+        if (detailText) detailText.text = $"ì¹´ë“œ ìˆ˜: {count}ê°œ({pairs}ìŒ)\nì‹œê°„: {time}ì´ˆ\níŒíŠ¸: {hints}ê°œ";
 
         if (levelSelectCanvas)
         {
@@ -68,7 +68,7 @@ public class LevelIntroUI : MonoBehaviour
         var gm = GameFlowManager.Instance;
         if (gm != null && !gm.sessionLogged && gm.playerDataTest != null)
         {
-            gm.playerDataTest.CompleteContent("¼ºÃë°¨ °ÔÀÓ"); // ¼¼¼Ç ½ÃÀÛ ½Ã 1È¸
+            gm.playerDataTest.CompleteContent("ì„±ì·¨ê° ê²Œì„"); // ì„¸ì…˜ ì‹œì‘ ì‹œ 1íšŒ
             gm.sessionLogged = true;
         }
 

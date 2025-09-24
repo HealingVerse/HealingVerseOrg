@@ -6,7 +6,7 @@ public class MeditationUIManager : MonoBehaviour
 {
     public static MeditationUIManager Instance;
     [SerializeField] private GameObject MeditationUI;
-    //[SerializeField] InputActionProperty vrSettingButton;
+    public InputActionProperty rightHandPrimaryButton;
 
     private bool isEnabled;
 
@@ -26,7 +26,7 @@ public class MeditationUIManager : MonoBehaviour
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.F1) && isEnabled) ToggleSettings();
-        //else if (vrSettingButton.action.WasPressedThisFrame()) ToggleSettings();
+        else if (rightHandPrimaryButton.action.WasPressedThisFrame()) ToggleSettings();
     }
 
     public void ToggleSettings()

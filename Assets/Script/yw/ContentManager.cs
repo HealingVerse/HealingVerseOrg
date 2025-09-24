@@ -15,6 +15,6 @@ public class ContentManager : MonoBehaviour
         optionSound?.SetActive(opt == Option.Sound);
     }
 
-    // ¹öÆ° ÀÎ½ºÆåÅÍ¿¡¼­ int·Î ³Ñ±â°í ½ÍÀ» ¶§ »ç¿ë
+    // ï¿½ï¿½Æ° ï¿½Î½ï¿½ï¿½ï¿½ï¿½Í¿ï¿½ï¿½ï¿½ intï¿½ï¿½ ï¿½Ñ±ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½
     public void ShowByIndex(int i) => Show((Option)i);
 }

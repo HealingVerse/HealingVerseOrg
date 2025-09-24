@@ -6,12 +6,12 @@ public class MatchManager : MonoBehaviour
     public static MatchManager Instance;
     public void SetInputLock(bool v) { InputLocked = v; }
 
-    [Header("¼³Á¤")]
-    public float mismatchFlipDelay = 0.5f; // Æ²·ÈÀ» ¶§ ´Ù½Ã µÚÁı´Â Áö¿¬
-    public int scorePerMatch = 100;        // ÇÑ ½Ö´ç Á¡¼ö
-    public int streakBonus = 30;            // ¿¬¼Ó º¸³Ê½º Á¡¼ö
+    [Header("ì„¤ì •")]
+    public float mismatchFlipDelay = 0.5f; // í‹€ë ¸ì„ ë•Œ ë‹¤ì‹œ ë’¤ì§‘ëŠ” ì§€ì—°
+    public int scorePerMatch = 100;        // í•œ ìŒë‹¹ ì ìˆ˜
+    public int streakBonus = 30;            // ì—°ì† ë³´ë„ˆìŠ¤ ì ìˆ˜
 
-    [Header("»óÅÂ")]
+    [Header("ìƒíƒœ")]
     public bool InputLocked { get; private set; } = false;
     CardController first;
     CardController second;
@@ -21,12 +21,12 @@ public class MatchManager : MonoBehaviour
 
     void Awake() { Instance = this; }
 
-    // Ä«µå°¡ '¾Õ¸é'ÀÌ µÈ ¼ø°£ È£ÃâµÊ
+    // ì¹´ë“œê°€ 'ì•ë©´'ì´ ëœ ìˆœê°„ í˜¸ì¶œë¨
     public void Select(CardController card)
     {
         if (InputLocked || card.IsMatched) return;
 
-        // °°Àº Ä«µå¸¦ µÎ ¹ø ¿¬¼Ó ¼±ÅÃ ¹æÁö
+        // ê°™ì€ ì¹´ë“œë¥¼ ë‘ ë²ˆ ì—°ì† ì„ íƒ ë°©ì§€
         if (first == card) return;
 
         if (first == null)
@@ -53,19 +53,19 @@ public class MatchManager : MonoBehaviour
             matchedPairs++;
             currentStreak++;
 
-            // ¿¬¼Ó º¸³Ê½º´Â µÎ ¹øÂ° ¸ÅÄ¡ºÎÅÍ
+            // ì—°ì† ë³´ë„ˆìŠ¤ëŠ” ë‘ ë²ˆì§¸ ë§¤ì¹˜ë¶€í„°
             int add = scorePerMatch;
             if (currentStreak >= 2)
                 add += (currentStreak - 1) * streakBonus;
 
-            // Á¡¼ö ¹İ¿µ
+            // ì ìˆ˜ ë°˜ì˜
             if (GameFlowManager.Instance && GameFlowManager.Instance.hud)
             {
                 GameFlowManager.Instance.hud.AddScore(add);
                 GameFlowManager.Instance.hud.SetStreak(currentStreak);
             }
 
-            // ¸ğµç ½Ö ¿Ï·á ¡æ Å¬¸®¾î Ã³¸®
+            // ëª¨ë“  ìŒ ì™„ë£Œ â†’ í´ë¦¬ì–´ ì²˜ë¦¬
             if (matchedPairs >= GameFlowManager.Instance.pairCount)
             {
                 GameFlowManager.Instance.LevelClear();
@@ -74,10 +74,10 @@ public class MatchManager : MonoBehaviour
         }
         else
         {
-            // ¸ÅÄ¡ ½ÇÆĞ ¡æ ½ºÆ®¸¯ ÃÊ±âÈ­
+            // ë§¤ì¹˜ ì‹¤íŒ¨ â†’ ìŠ¤íŠ¸ë¦­ ì´ˆê¸°í™”
             currentStreak = 0;
 
-            // ÇÃ·¹ÀÌ¾î°¡ ³»¸®Áö ¸øÇÏ¹Ç·Î ¸Å´ÏÀú°¡ ³»·ÁÁÜ
+            // í”Œë ˆì´ì–´ê°€ ë‚´ë¦¬ì§€ ëª»í•˜ë¯€ë¡œ ë§¤ë‹ˆì €ê°€ ë‚´ë ¤ì¤Œ
             yield return new WaitForSeconds(mismatchFlipDelay);
             first.ForceFlipDown();
             second.ForceFlipDown();

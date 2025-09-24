@@ -13,21 +13,21 @@ public class TeleportManager : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        Debug.Log($"[TeleportManager] OnTriggerEnter °¨Áö: {other.name}, Tag={other.tag}");
+        Debug.Log($"[TeleportManager] OnTriggerEnter ê°ì§€: {other.name}, Tag={other.tag}");
 
         if (other.CompareTag("Player"))
         {
-            Debug.Log("[TeleportManager] Player °¨ÁöµÊ. ÅÚ·¹Æ÷Æ® ½Ãµµ ½ÃÀÛ");
+            Debug.Log("[TeleportManager] Player ê°ì§€ë¨. í…”ë ˆí¬íŠ¸ ì‹œë„ ì‹œì‘");
 
             if (teleportationProvider == null)
             {
-                Debug.LogError("[TeleportManager] teleportationProvider°¡ ÇÒ´çµÇÁö ¾Ê¾Ò½À´Ï´Ù!");
+                Debug.LogError("[TeleportManager] teleportationProviderê°€ í• ë‹¹ë˜ì§€ ì•Šì•˜ìŠµë‹ˆë‹¤!");
                 return;
             }
 
             if (Spawn == null)
             {
-                Debug.LogError("[TeleportManager] Spawn À§Ä¡°¡ ÇÒ´çµÇÁö ¾Ê¾Ò½À´Ï´Ù!");
+                Debug.LogError("[TeleportManager] Spawn ìœ„ì¹˜ê°€ í• ë‹¹ë˜ì§€ ì•Šì•˜ìŠµë‹ˆë‹¤!");
                 return;
             }
 
@@ -37,11 +37,11 @@ public class TeleportManager : MonoBehaviour
                 destinationRotation = Spawn.rotation
             };
 
-            Debug.Log($"[TeleportManager] TeleportRequest »ı¼º: Pos={Spawn.position}, Rot={Spawn.rotation.eulerAngles}");
+            Debug.Log($"[TeleportManager] TeleportRequest ìƒì„±: Pos={Spawn.position}, Rot={Spawn.rotation.eulerAngles}");
 
             bool success = teleportationProvider.QueueTeleportRequest(teleportRequest);
 
-            Debug.Log($"[TeleportManager] ÅÚ·¹Æ÷Æ® ¿äÃ» °á°ú: {success}");
+            Debug.Log($"[TeleportManager] í…”ë ˆí¬íŠ¸ ìš”ì²­ ê²°ê³¼: {success}");
         }
     }
 }

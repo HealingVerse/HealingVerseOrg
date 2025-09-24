@@ -4,25 +4,28 @@ using UnityEngine.UI;
 
 public class OptionManager : MonoBehaviour
 {
+    public static OptionManager Instance;
     [SerializeField] private GameObject Option;
     [SerializeField] private Button soundButton;
     [SerializeField] private Button backButton;
     [SerializeField] private ContentManager content;
     [SerializeField] private InputActionProperty vrSettingButton;
 
-    // Option/Content/OptionMain ¾Æ·¡ÀÇ ½ÇÁ¦ ¿ÀºêÁ§Æ®·Î µå·¡±×
+    // Option/Content/OptionMain ï¿½Æ·ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½å·¡ï¿½ï¿½
     [SerializeField] private GameObject loginUI;     // OptionMain/Login
     [SerializeField] private GameObject inventoryUI; // OptionMain/Inventory
 
     void Awake()
     {
         backButton.gameObject.SetActive(false);
+        if (Instance == null) Instance = this;
+        else Destroy(this);
     }
 
     void Start()
     {
         Option.SetActive(false);
-        RefreshAuthUIs(); // ½ÃÀÛ ½Ã ÇÑ ¹ø »óÅÂ µ¿±âÈ­
+        RefreshAuthUIs(); // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½È­
     }
 
     void Update()
@@ -38,9 +41,14 @@ public class OptionManager : MonoBehaviour
 
         if (willShow)
         {
-            Open(ContentManager.Option.Main); // ¿­¸± ¶§ ¸ÞÀÎ ÅÇ
-            RefreshAuthUIs();                 // ¿­¸®´Â ¼ø°£ ·Î±×ÀÎ »óÅÂ ¹Ý¿µ
+            Open(ContentManager.Option.Main); // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½
+            RefreshAuthUIs();                 // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Î±ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ý¿ï¿½
         }
+    }
+
+    public void HideOption()
+    {
+        Option.SetActive(false);
     }
 
     void OnEnable()
@@ -61,14 +69,14 @@ public class OptionManager : MonoBehaviour
         backButton.gameObject.SetActive(opt != ContentManager.Option.Main);
 
         if (opt == ContentManager.Option.Main)
-            RefreshAuthUIs(); // ¸ÞÀÎ ÅÇÀÏ ¶§¸¸ µ¿±âÈ­
+            RefreshAuthUIs(); // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½È­
     }
 
-    // ¡Ú ÇÙ½É: ·Î±×ÀÎ ¿©ºÎ¸¸À¸·Î µÎ UI¸¦ Åä±Û
+    // ï¿½ï¿½ ï¿½Ù½ï¿½: ï¿½Î±ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Î¸ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ UIï¿½ï¿½ ï¿½ï¿½ï¿½
     private void RefreshAuthUIs()
     {
         bool loggedIn = (AuthService.Instance != null) && AuthService.Instance.IsLoggedIn();
-        loginUI.SetActive(loggedIn);
+        // loginUI.SetActive(loggedIn);
         inventoryUI.SetActive(loggedIn);
     }
 }

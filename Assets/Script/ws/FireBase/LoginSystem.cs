@@ -41,6 +41,7 @@ public class LoginSystem : MonoBehaviour
         else
         { // 실패
             Debug.LogError("회원가입 실패 " + result);
+            StartCoroutine(LoginNoticeManager.Instance.Pop(result));
         }
     }
 
@@ -92,6 +93,7 @@ public class LoginSystem : MonoBehaviour
         }
         else
         { // 실패
+            StartCoroutine(LoginNoticeManager.Instance.Pop(result));
             Debug.LogError("로그인 실패 " + result);
         }
     }
@@ -107,7 +109,6 @@ public class LoginSystem : MonoBehaviour
         AuthService.Instance.LogOut();
         playerData.InitData();
         LoginSurveyTransportManager.Instance.Transport("Login");
-        logInUI.SetActive(true);
-        logOutUI.SetActive(false);
+        OptionManager.Instance.HideOption();
     }
 }

@@ -5,20 +5,20 @@ using UnityEngine.UI;
 
 public class LevelSelectUI : MonoBehaviour
 {
-    [Header("Level Buttons (¼ø¼­´ë·Î 1¡æn)")]
+    [Header("Level Buttons (ìˆœì„œëŒ€ë¡œ 1â†’n)")]
     public Button[] levelButtons;
-    public GameObject[] lockOverlays;      // ¼±ÅÃ
-    public TMP_Text totalScoreText;        // "´©Àû Á¡¼ö: XXXX"
+    public GameObject[] lockOverlays;      // ì„ íƒ
+    public TMP_Text totalScoreText;        // "ëˆ„ì  ì ìˆ˜: XXXX"
 
-    [Header("µ¥ÀÌÅÍ")]
-    public PlayerDataTest playerData;      // µå·¡±×
+    [Header("ë°ì´í„°")]
+    public PlayerDataTest playerData;      // ë“œë˜ê·¸
 
-    [Header("¼±ÅÃµÈ ·¹º§ Äİ¹é")]
+    [Header("ì„ íƒëœ ë ˆë²¨ ì½œë°±")]
     public UnityEvent<int> onLevelSelected;
 
     void Awake()
     {
-        // ¹öÆ° ¸®½º³Ê´Â ÇÑ ¹ø¸¸ µî·Ï (ÀÎµ¦½º Ä¸Ã³ ÁÖÀÇ)
+        // ë²„íŠ¼ ë¦¬ìŠ¤ë„ˆëŠ” í•œ ë²ˆë§Œ ë“±ë¡ (ì¸ë±ìŠ¤ ìº¡ì²˜ ì£¼ì˜)
         for (int i = 0; i < levelButtons.Length; i++)
         {
             int level = i + 1;
@@ -37,7 +37,7 @@ public class LevelSelectUI : MonoBehaviour
     public void Show()
     {
         gameObject.SetActive(true);
-        OnEnable(); // °­Á¦ °»½Å
+        OnEnable(); // ê°•ì œ ê°±ì‹ 
     }
 
     public void Hide()
@@ -49,12 +49,12 @@ public class LevelSelectUI : MonoBehaviour
     {
         int totalScore = 0;
         if (playerData) totalScore = Mathf.Max(0, playerData.GetGameScore());
-        if (totalScoreText) totalScoreText.text = $"´©Àû Á¡¼ö: {totalScore}";
+        if (totalScoreText) totalScoreText.text = $"ëˆ„ì  ì ìˆ˜: {totalScore}";
     }
 
     void ApplyUnlockState()
     {
-        // ÀúÀå ¼Ò½º: PlayerDataTest ¿ì¼±, ¾øÀ¸¸é PlayerPrefs Æú¹é
+        // ì €ì¥ ì†ŒìŠ¤: PlayerDataTest ìš°ì„ , ì—†ìœ¼ë©´ PlayerPrefs í´ë°±
         int highest =
             playerData ? Mathf.Max(1, playerData.GetGameLevel())
                        : PlayerPrefs.GetInt("highestUnlockedLevel", 1);
@@ -70,7 +70,7 @@ public class LevelSelectUI : MonoBehaviour
             if (lockOverlays != null && i < lockOverlays.Length && lockOverlays[i])
                 lockOverlays[i].SetActive(!unlocked);
 
-            // (¼±ÅÃ) ¶óº§¿¡ Locked suffix
+            // (ì„ íƒ) ë¼ë²¨ì— Locked suffix
             var label = btn ? btn.GetComponentInChildren<TMP_Text>() : null;
             if (label) label.text = unlocked ? $"Level {level}" : $"Level {level} (Locked)";
         }
@@ -79,7 +79,7 @@ public class LevelSelectUI : MonoBehaviour
     void Select(int level)
     {
         Debug.Log($"[LevelSelectUI] Level {level} selected.");
-        onLevelSelected?.Invoke(level); // ÀÎ½ºÆåÅÍ/ÄÚµå ¾îµğ¼­µç ±¸µ¶ °¡´É
-        // ÇÊ¿ä ½Ã Hide(); È£Ãâ
+        onLevelSelected?.Invoke(level); // ì¸ìŠ¤í™í„°/ì½”ë“œ ì–´ë””ì„œë“  êµ¬ë… ê°€ëŠ¥
+        // í•„ìš” ì‹œ Hide(); í˜¸ì¶œ
     }
 }

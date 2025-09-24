@@ -3,14 +3,14 @@ using UnityEngine.InputSystem;
 
 public class VRClickCast : MonoBehaviour
 {
-    [SerializeField] Transform rayOrigin;           // ºñ¿öµÎ¸é ÀÚµ¿À¸·Î this.transform »ç¿ë
+    [SerializeField] Transform rayOrigin;           // ï¿½ï¿½ï¿½ï¿½Î¸ï¿½ ï¿½Úµï¿½ï¿½ï¿½ï¿½ï¿½ this.transform ï¿½ï¿½ï¿½
     [SerializeField] float maxDistance = 5f;
-    [SerializeField] LayerMask hitMask;            // Card ·¹ÀÌ¾î ÁöÁ¤
+    [SerializeField] LayerMask hitMask;            // Card ï¿½ï¿½ï¿½Ì¾ï¿½ ï¿½ï¿½ï¿½ï¿½
     public InputActionProperty triggerAction;       // RightHand/Trigger
 
     void Awake()
     {
-        if (!rayOrigin) rayOrigin = transform;     // ÇÁ¸®ÆÕ/¾À ¸ðµÎ ¾ÈÀü
+        if (!rayOrigin) rayOrigin = transform;     // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½/ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
         if (hitMask.value == 0) hitMask = Physics.DefaultRaycastLayers;
     }
 

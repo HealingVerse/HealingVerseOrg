@@ -1,4 +1,4 @@
-// »ó´Ü using µ¿ÀÏ
+// ï¿½ï¿½ï¿½ using ï¿½ï¿½ï¿½ï¿½
 
 using System.Collections;
 using UnityEngine;
@@ -17,6 +17,8 @@ public class ButtonTeleport : MonoBehaviour
 
     [Header("UI")]
     public Button teleportButton;
+    [Header("Data")]
+    public PlayerDataTest player;
 
     private bool isBusy = false;
 
@@ -38,18 +40,19 @@ public class ButtonTeleport : MonoBehaviour
         isBusy = true;
         if (teleportButton) teleportButton.interactable = false;
 
-        // 1) ¸ñÀûÁö ¸Ê ¹Ì¸® ÄÑµÎ±â
+        // 1) ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ì¸ï¿½ ï¿½ÑµÎ±ï¿½
         MeditationMapManager.Instance.PreActivate(targetWorld);
 
-        // 2) ÅÚ·¹Æ÷Æ® ¿äÃ»
+        // 2) ï¿½Ú·ï¿½ï¿½ï¿½Æ® ï¿½ï¿½Ã»
         TeleportRequest request = new TeleportRequest
         {
             destinationPosition = spawnPoint.position,
             destinationRotation = spawnPoint.rotation
         };
         teleportProvider.QueueTeleportRequest(request);
+        player.CompleteContent("ëª…ìƒ");
 
-        // 3) ¿Ï·á ÈÄ Á¤¸®
+        // 3) ï¿½Ï·ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
         StartCoroutine(AfterTeleportFinalize());
     }
 
@@ -63,9 +66,9 @@ public class ButtonTeleport : MonoBehaviour
             t += Time.deltaTime;
             yield return null;
         }
-        yield return null; // ÇÑ ÇÁ·¹ÀÓ ¿©À¯
+        yield return null; // ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
 
-        // 4) ¸ñÀûÁö Á¦¿Ü ¸ğµÎ ²ô±â
+        // 4) ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
         MeditationMapManager.Instance.FinalizeSwitch(targetWorld);
 
         if (spawnPoint.name == "SpawnMeditation")
@@ -78,9 +81,9 @@ public class ButtonTeleport : MonoBehaviour
             PlayerMoveLogic.StopMove();
         }
 
-            // 5) °¡ÀÌµå¸¦ ¸ñÀûÁö ½ºÆùÀ¸·Î ÀÌµ¿ (ÇÃ·¹ÀÌ¾î ½ºÆùÀ» fallbackÀ¸·Îµµ Àü´Ş)
+            // 5) ï¿½ï¿½ï¿½Ìµå¸¦ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ìµï¿½ (ï¿½Ã·ï¿½ï¿½Ì¾ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ fallbackï¿½ï¿½ï¿½Îµï¿½ ï¿½ï¿½ï¿½ï¿½)
             GuideMoveManager.Instance.MoveGuideTo(targetWorld, spawnPoint);
-        GuideManager.Instance.setText("");
+        GuideManager.Instance.setText("ëª…ìƒ");
         
 
         isBusy = false;

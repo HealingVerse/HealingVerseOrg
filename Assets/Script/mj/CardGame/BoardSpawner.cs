@@ -3,20 +3,20 @@ using System.Collections.Generic;
 
 public class BoardSpawner : MonoBehaviour
 {
-    [Header("ÇÊ¼ö ÇÁ¸®ÆÕ ¹× ºÎ¸ğ")]
-    public GameObject cardPrefab;    // Card ÇÁ¸®ÆÕ
-    public Transform boardRoot;      // ºñ¿ì¸é ÀÚ±â Transform »ç¿ë
+    [Header("í•„ìˆ˜ í”„ë¦¬íŒ¹ ë° ë¶€ëª¨")]
+    public GameObject cardPrefab;    // Card í”„ë¦¬íŒ¹
+    public Transform boardRoot;      // ë¹„ìš°ë©´ ìê¸° Transform ì‚¬ìš©
 
-    [Header("¾Õ¸é ½ºÇÁ¶óÀÌÆ® µ¦ / °ø¿ë µŞ¸é")]
-    public Sprite[] deck;            // ·¹º§1Àº ÃÖ¼Ò 4°³, 2´Â 6°³ ÀÌ»ó
-    public Sprite commonBack;        // ¸ğµç Ä«µå°¡ °ø¿ëÀ¸·Î ¾²´Â µŞ¸é ½ºÇÁ¶óÀÌÆ®
+    [Header("ì•ë©´ ìŠ¤í”„ë¼ì´íŠ¸ ë± / ê³µìš© ë’·ë©´")]
+    public Sprite[] deck;            // ë ˆë²¨1ì€ ìµœì†Œ 4ê°œ, 2ëŠ” 6ê°œ ì´ìƒ
+    public Sprite commonBack;        // ëª¨ë“  ì¹´ë“œê°€ ê³µìš©ìœ¼ë¡œ ì“°ëŠ” ë’·ë©´ ìŠ¤í”„ë¼ì´íŠ¸
 
     [Header("Grid Layout")]
-    public int columns = 4;          // °¡·Î Ä­ ¼ö
-    public float spacingX = 0.5f;    // °¡·Î °£°İ
+    public int columns = 4;          // ê°€ë¡œ ì¹¸ ìˆ˜
+    public float spacingX = 0.5f;    // ê°€ë¡œ ê°„ê²©
     public float spacingY = 0.5f;    
 
-    [Header("ÇöÀç »ı¼ºµÈ Ä«µå ¸ñ·Ï")]
+    [Header("í˜„ì¬ ìƒì„±ëœ ì¹´ë“œ ëª©ë¡")]
     public List<CardController> cards = new List<CardController>();
 
     public void BuildGridPairs(int pairCount)

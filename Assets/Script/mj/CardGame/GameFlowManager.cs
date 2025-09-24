@@ -2,9 +2,9 @@ using UnityEngine;
 
 public class GameFlowManager : MonoBehaviour
 {
-    public static GameFlowManager Instance; // ½Ì±ÛÅæ Èä³», ¾îµğ¼­µç Á¢±Ù ÆíÇÏ°Ô
+    public static GameFlowManager Instance; // ì‹±ê¸€í†¤ í‰ë‚´, ì–´ë””ì„œë“  ì ‘ê·¼ í¸í•˜ê²Œ
 
-    public bool sessionLogged = false; // ÀÌ¹ø ¼¼¼Ç¿¡¼­ CompleteContent ±â·ÏÇß´ÂÁö
+    public bool sessionLogged = false; // ì´ë²ˆ ì„¸ì…˜ì—ì„œ CompleteContent ê¸°ë¡í–ˆëŠ”ì§€
 
     public int currentLevel;
     public int pairCount;
@@ -12,15 +12,15 @@ public class GameFlowManager : MonoBehaviour
     public bool isPlaying = false;
     public BoardSpawner board;
     public PlayUIController hud;
-    public float previewDuration = 2.0f; // ¿øÇÏ´Â ½Ã°£
+    public float previewDuration = 2.0f; // ì›í•˜ëŠ” ì‹œê°„
     public Canvas clearPanel;
     public Canvas failPanel;
 
     [Header("External Data")]
     public PlayerDataTest playerDataTest;
 
-    Coroutine previewCo;         // ÇÁ¸®ºä ÄÚ·çÆ¾ ÇÚµé
-    float currentTimeLimit;   // ÀÌ¹ø ·¹º§ Á¦ÇÑ½Ã°£ ±â·Ï(Àç½ÃÀÛ¿ë/Ç¥½Ã¿ë)
+    Coroutine previewCo;         // í”„ë¦¬ë·° ì½”ë£¨í‹´ í•¸ë“¤
+    float currentTimeLimit;   // ì´ë²ˆ ë ˆë²¨ ì œí•œì‹œê°„ ê¸°ë¡(ì¬ì‹œì‘ìš©/í‘œì‹œìš©)
 
     void Awake()
     {
@@ -35,50 +35,50 @@ public class GameFlowManager : MonoBehaviour
     public void StartLevel(int level)
     {
 
-        // ÀÌÀü ÄÚ·çÆ¾/»óÅÂ Á¤¸®
-        AbortSessionVisualOnly(); // ¾Æ·¡ ¸Ş¼­µå È£Ãâ·Î ÀÜ¿© UI/ÄÚ·çÆ¾ Á¤¸®
+        // ì´ì „ ì½”ë£¨í‹´/ìƒíƒœ ì •ë¦¬
+        AbortSessionVisualOnly(); // ì•„ë˜ ë©”ì„œë“œ í˜¸ì¶œë¡œ ì”ì—¬ UI/ì½”ë£¨í‹´ ì •ë¦¬
 
 
         currentLevel = level;
         pairCount = Config.GetPairs(level);
-        currentTimeLimit = Config.GetTime(level);  // ±â·ÏÇØµÎ°í
-        remainingTime = currentTimeLimit;       // ½ÇÁ¦ Å¸ÀÌ¸Óµµ ¼¼ÆÃ
+        currentTimeLimit = Config.GetTime(level);  // ê¸°ë¡í•´ë‘ê³ 
+        remainingTime = currentTimeLimit;       // ì‹¤ì œ íƒ€ì´ë¨¸ë„ ì„¸íŒ…
         isPlaying = true;
 
         if (board) board.BuildGridPairs(pairCount);
 
-        // ¸ÅÄª ¸Å´ÏÀú ÃÊ±âÈ­
+        // ë§¤ì¹­ ë§¤ë‹ˆì € ì´ˆê¸°í™”
         MatchManager.Instance?.ResetForNewLevel();
-        MatchManager.Instance?.SetInputLock(true); // ¾Æ·¡¿¡ ¸Ş¼­µå Ãß°¡ ¾È³»
+        MatchManager.Instance?.SetInputLock(true); // ì•„ë˜ì— ë©”ì„œë“œ ì¶”ê°€ ì•ˆë‚´
 
-        isPlaying = false; // ÇÁ¸®ºä µ¿¾È Å¸ÀÌ¸Ó ¸ØÃã
+        isPlaying = false; // í”„ë¦¬ë·° ë™ì•ˆ íƒ€ì´ë¨¸ ë©ˆì¶¤
         StartCoroutine(PreviewThenStart());
-        Debug.Log($"[GameFlow] Level {level} ÁØºñ(ÇÁ¸®ºä {previewDuration}s) ¡¦");
+        Debug.Log($"[GameFlow] Level {level} ì¤€ë¹„(í”„ë¦¬ë·° {previewDuration}s) â€¦");
 
         if (hud)
         {
             hud.SetScore(0);
             hud.SetStreak(0);
-            // ·¹º§º° ÈùÆ® ÃÊ±âÈ­ ÇÊ¿äÇÏ¸é ¿©±â¼­ hud.SetHints(x);
+            // ë ˆë²¨ë³„ íŒíŠ¸ ì´ˆê¸°í™” í•„ìš”í•˜ë©´ ì—¬ê¸°ì„œ hud.SetHints(x);
             hud.Show();
         }
 
-        Debug.Log($"[GameFlow] Level {level} ½ÃÀÛ, ½Ö {pairCount}, ½Ã°£ {remainingTime}ÃÊ");
+        Debug.Log($"[GameFlow] Level {level} ì‹œì‘, ìŒ {pairCount}, ì‹œê°„ {remainingTime}ì´ˆ");
     }
 
     private System.Collections.IEnumerator PreviewThenStart()
     {
-        // 1) ÀüºÎ ¾Õ¸é
+        // 1) ì „ë¶€ ì•ë©´
         if (board != null)
             foreach (var c in board.cards) c.RevealInstant();
 
         yield return new WaitForSeconds(previewDuration);
 
-        // 2) ÀüºÎ µŞ¸é
+        // 2) ì „ë¶€ ë’·ë©´
         if (board != null)
             foreach (var c in board.cards) c.HideInstant();
 
-        // 3) °ÔÀÓ ½ÃÀÛ
+        // 3) ê²Œì„ ì‹œì‘
         MatchManager.Instance?.SetInputLock(false);
         isPlaying = true;
         Debug.Log("[GameFlow] START!");
@@ -99,11 +99,11 @@ public class GameFlowManager : MonoBehaviour
         isPlaying = false;
         MatchManager.Instance?.SetInputLock(true);
 
-        // HUD/º¸µå Á¤¸®
+        // HUD/ë³´ë“œ ì •ë¦¬
         if (hud) hud.Hide();
         if (board) board.Clear();
 
-        // ½ÇÆĞ ÆĞ³Î Ç¥½Ã
+        // ì‹¤íŒ¨ íŒ¨ë„ í‘œì‹œ
         if (failPanel) { failPanel.gameObject.SetActive(true); failPanel.enabled = true; }
 
         Debug.Log("[GameFlow] TIME OVER");
@@ -115,20 +115,20 @@ public class GameFlowManager : MonoBehaviour
         MatchManager.Instance?.SetInputLock(true);
         Debug.Log("[GameFlow] LEVEL CLEAR!");
 
-        // 1) ÀÌ¹ø ÆÇ Á¡¼ö ÀĞ±â
+        // 1) ì´ë²ˆ íŒ ì ìˆ˜ ì½ê¸°
         int earned = hud ? hud.GetCurrentScore() : 0;
 
-        // 2) ±âÁ¸ ´©Àû Á¡¼ö ÀĞ°í ´õÇØ¼­ ÀúÀå
+        // 2) ê¸°ì¡´ ëˆ„ì  ì ìˆ˜ ì½ê³  ë”í•´ì„œ ì €ì¥
         if (playerDataTest)
         {
-            int prev = playerDataTest.GetGameScore();   // ±âÁ¸ ´©Àû
-            int total = prev + earned;                  // ´©Àû ÇÕ
-            playerDataTest.SetGameScore(total);         // ÀúÀå(³»ºÎ¿¡¼­ SaveGameTotalScore È£Ãâ)
+            int prev = playerDataTest.GetGameScore();   // ê¸°ì¡´ ëˆ„ì 
+            int total = prev + earned;                  // ëˆ„ì  í•©
+            playerDataTest.SetGameScore(total);         // ì €ì¥(ë‚´ë¶€ì—ì„œ SaveGameTotalScore í˜¸ì¶œ)
             Debug.Log($"[GameFlow] Save TotalScore: prev={prev}, earned={earned}, total={total}");
-            // ´ÙÀ½ ·¹º§ ¾ğ¶ô (ÃÖ¼Ò 2 ÀÌ»ó, ÃÖ´ë 4 ¿¹½Ã)
+            // ë‹¤ìŒ ë ˆë²¨ ì–¸ë½ (ìµœì†Œ 2 ì´ìƒ, ìµœëŒ€ 4 ì˜ˆì‹œ)
             int wantUnlock = Mathf.Clamp(currentLevel + 1, 1, 4);
 
-            // ÀÌ¹Ì ÀúÀåµÈ ¾ğ¶ô ·¹º§º¸´Ù ³·°Ô ³»·Á°¡Áö ¾Êµµ·Ï
+            // ì´ë¯¸ ì €ì¥ëœ ì–¸ë½ ë ˆë²¨ë³´ë‹¤ ë‚®ê²Œ ë‚´ë ¤ê°€ì§€ ì•Šë„ë¡
             int prevUnlocked = Mathf.Max(1, playerDataTest.GetGameLevel());
             int toSave = Mathf.Max(prevUnlocked, wantUnlock);
 
@@ -146,12 +146,12 @@ public class GameFlowManager : MonoBehaviour
             clearPanel.enabled = true;
         }
 
-        // Á¡¼ö, ³²Àº ½Ã°£ µî Ç¥½Ã
+        // ì ìˆ˜, ë‚¨ì€ ì‹œê°„ ë“± í‘œì‹œ
         var texts = clearPanel.GetComponentsInChildren<TMPro.TMP_Text>();
         foreach (var t in texts)
         {
-            if (t.name == "Text_Time") t.text = $"³²Àº ½Ã°£: {Mathf.CeilToInt(remainingTime)}ÃÊ";
-            if (t.name == "Text_Score") t.text = $"Á¡¼ö: {hud?.GetCurrentScore()}";
+            if (t.name == "Text_Time") t.text = $"ë‚¨ì€ ì‹œê°„: {Mathf.CeilToInt(remainingTime)}ì´ˆ";
+            if (t.name == "Text_Score") t.text = $"ì ìˆ˜: {hud?.GetCurrentScore()}";
         }
         
             
@@ -159,13 +159,13 @@ public class GameFlowManager : MonoBehaviour
 
     public void AbortToStart()
     {
-        // ÄÚ·çÆ¾/Å¸ÀÌ¸Ó ¿ÏÀü Á¾·á
+        // ì½”ë£¨í‹´/íƒ€ì´ë¨¸ ì™„ì „ ì¢…ë£Œ
         if (previewCo != null) { StopCoroutine(previewCo); previewCo = null; }
-        StopAllCoroutines(); // ¾ÈÀü¸Á
+        StopAllCoroutines(); // ì•ˆì „ë§
         isPlaying = false;
         remainingTime = 0f;
 
-        // »óÈ£ÀÛ¿ë/º¸µå/ÆĞ³Î Á¤¸®
+        // ìƒí˜¸ì‘ìš©/ë³´ë“œ/íŒ¨ë„ ì •ë¦¬
         MatchManager.Instance?.SetInputLock(true);
         hud?.Hide();
         board?.Clear();
@@ -181,7 +181,7 @@ public class GameFlowManager : MonoBehaviour
         MatchManager.Instance?.SetInputLock(true);
         ShowCanvas(clearPanel, false);
         ShowCanvas(failPanel, false);
-        // º¸µå/HUD´Â »õ ·¹º§¿¡¼­ ´Ù½Ã ¼¼ÆÃµÇ¹Ç·Î ¿©±â¼± »ı·« °¡´É(¿øÇÏ¸é board.Clear(), hud.Hide() È£Ãâ)
+        // ë³´ë“œ/HUDëŠ” ìƒˆ ë ˆë²¨ì—ì„œ ë‹¤ì‹œ ì„¸íŒ…ë˜ë¯€ë¡œ ì—¬ê¸°ì„  ìƒëµ ê°€ëŠ¥(ì›í•˜ë©´ board.Clear(), hud.Hide() í˜¸ì¶œ)
     }
 
     void ShowCanvas(Canvas cv, bool on)
@@ -193,7 +193,7 @@ public class GameFlowManager : MonoBehaviour
 
     public void RestartCurrentLevel()
     {
-        StartLevel(currentLevel);   // ¼³Á¤Àº Config¿¡¼­ ´Ù½Ã ÀĞÀ½
+        StartLevel(currentLevel);   // ì„¤ì •ì€ Configì—ì„œ ë‹¤ì‹œ ì½ìŒ
     }
 
 

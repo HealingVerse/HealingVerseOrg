@@ -4,23 +4,23 @@ using UnityEngine.Events;
 
 public class StartButtonAction : MonoBehaviour
 {
-    [Header("·¹º§ ¼±ÅÃ ÆĞ³Î")]
+    [Header("ë ˆë²¨ ì„ íƒ íŒ¨ë„")]
     public Canvas levelSelectCanvas;
 
-    [Header("Àá±Û ÀÌµ¿ ÄÄÆ÷³ÍÆ®(¼±ÅÃ)")]
-    public MonoBehaviour continuousMoveProvider; // ContinuousMoveProviderBase ÆÄ»ı
-    public MonoBehaviour snapTurnProvider;       // SnapTurnProviderBase ÆÄ»ı(¼±ÅÃ)
+    [Header("ì ê¸€ ì´ë™ ì»´í¬ë„ŒíŠ¸(ì„ íƒ)")]
+    public MonoBehaviour continuousMoveProvider; // ContinuousMoveProviderBase íŒŒìƒ
+    public MonoBehaviour snapTurnProvider;       // SnapTurnProviderBase íŒŒìƒ(ì„ íƒ)
 
-    [Header("ÇÃ·¹ÀÌ¾î ÀÌµ¿(¼±ÅÃ)")]
+    [Header("í”Œë ˆì´ì–´ ì´ë™(ì„ íƒ)")]
     public Transform playerRig;       // XR Origin Transform
-    public Transform startAnchor;     // Start ´©¸£¸é ¼­ ÀÖÀ» ±âÁØ À§Ä¡(º¸µå/ÆĞ³Î ¾Õ)
-    public bool keepRigY = true;      // true¸é XR OriginÀÇ ÇöÀç Y(Å°/¹Ù´Ú ³ôÀÌ) À¯Áö
-    public bool matchYRotation = true;// true¸é ¾ŞÄ¿ÀÇ YÈ¸ÀüÀ¸·Î ¹Ù¶óº¸°Ô
+    public Transform startAnchor;     // Start ëˆ„ë¥´ë©´ ì„œ ìˆì„ ê¸°ì¤€ ìœ„ì¹˜(ë³´ë“œ/íŒ¨ë„ ì•)
+    public bool keepRigY = true;      // trueë©´ XR Originì˜ í˜„ì¬ Y(í‚¤/ë°”ë‹¥ ë†’ì´) ìœ ì§€
+    public bool matchYRotation = true;// trueë©´ ì•µì»¤ì˜ YíšŒì „ìœ¼ë¡œ ë°”ë¼ë³´ê²Œ
 
-    [Header("½ÃÀÛ ¹öÆ°ÀÌ Æ÷ÇÔµÈ Äµ¹ö½º(¼±ÅÃ: ¼û±è)")]
+    [Header("ì‹œì‘ ë²„íŠ¼ì´ í¬í•¨ëœ ìº”ë²„ìŠ¤(ì„ íƒ: ìˆ¨ê¹€)")]
     public Canvas rootCanvasToHide;
 
-    [Header("½ÃÀÛ ÈÄ Äİ¹é(·¹º§ ¼±ÅÃ ¿­±â µî)")]
+    [Header("ì‹œì‘ í›„ ì½œë°±(ë ˆë²¨ ì„ íƒ ì—´ê¸° ë“±)")]
     public UnityEvent onStarted;
 
     bool started;
@@ -42,7 +42,7 @@ public class StartButtonAction : MonoBehaviour
         if (started) return;
         started = true;
 
-        // 0) ÇÃ·¹ÀÌ¾î À§Ä¡/¹æÇâ ÀÌµ¿ (AIInteraction°ú µ¿ÀÏÇÑ ·ÎÁ÷)
+        // 0) í”Œë ˆì´ì–´ ìœ„ì¹˜/ë°©í–¥ ì´ë™ (AIInteractionê³¼ ë™ì¼í•œ ë¡œì§)
         if (playerRig && startAnchor)
         {
             Vector3 targetPos = playerRig.position;
@@ -50,7 +50,7 @@ public class StartButtonAction : MonoBehaviour
             targetPos.z = startAnchor.position.z;
             if (!keepRigY) targetPos.y = startAnchor.position.y;
 
-            // CharacterController°¡ ÀÖÀ¸¸é Àá±ñ ºñÈ°¼º ÈÄ ÀÌµ¿(±ÇÀå)
+            // CharacterControllerê°€ ìˆìœ¼ë©´ ì ê¹ ë¹„í™œì„± í›„ ì´ë™(ê¶Œì¥)
             var cc = playerRig.GetComponent<CharacterController>();
             if (cc && cc.enabled) { cc.enabled = false; playerRig.position = targetPos; cc.enabled = true; }
             else { playerRig.position = targetPos; }
@@ -63,22 +63,22 @@ public class StartButtonAction : MonoBehaviour
             }
         }
 
-        // 1) ÀÌµ¿/È¸Àü ºñÈ°¼ºÈ­
+        // 1) ì´ë™/íšŒì „ ë¹„í™œì„±í™”
         if (continuousMoveProvider) continuousMoveProvider.enabled = false;
         if (snapTurnProvider) snapTurnProvider.enabled = false;
 
-        // 2) ¹öÆ° Áßº¹ ÀÔ·Â ¹æÁö ¹× Start Äµ¹ö½º ¼û±è(¼±ÅÃ)
+        // 2) ë²„íŠ¼ ì¤‘ë³µ ì…ë ¥ ë°©ì§€ ë° Start ìº”ë²„ìŠ¤ ìˆ¨ê¹€(ì„ íƒ)
         btn.interactable = false;
         if (rootCanvasToHide) rootCanvasToHide.enabled = false;
 
-        // 3) ·¹º§ ¼±ÅÃ ÆĞ³Î Ç¥½Ã
+        // 3) ë ˆë²¨ ì„ íƒ íŒ¨ë„ í‘œì‹œ
         if (levelSelectCanvas)
         {
             levelSelectCanvas.gameObject.SetActive(true);
             levelSelectCanvas.enabled = true;
         }
 
-        // 4) ÈÄ¼Ó Äİ¹é
+        // 4) í›„ì† ì½œë°±
         onStarted?.Invoke();
 
         Debug.Log("[StartButtonAction] Moved to startAnchor, locked locomotion, and opened level select.");
