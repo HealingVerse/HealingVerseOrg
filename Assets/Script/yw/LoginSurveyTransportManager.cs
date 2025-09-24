@@ -40,11 +40,13 @@ public class LoginSurveyTransportManager : MonoBehaviour
                 target = MainSpawn;
                 MapManager.instance.ActiveMap("MainSpawn");
                 mapName = "MainSpawn";
+                NPCManager.Instance.ShowNpc();
                 break;
             case "inventory":
                 target = InventoryLoginSpawn;
                 MapManager.instance.ActiveMap("InventoryLogin");
                 mapName = "InventoryLogin";
+                NPCManager.Instance.HideNpc();
                 InventoryUI.SetActive(true);
                 LoginUI.SetActive(false);
                 break;
@@ -52,6 +54,7 @@ public class LoginSurveyTransportManager : MonoBehaviour
                 target = InventoryLoginSpawn;
                 MapManager.instance.ActiveMap("InventoryLogin");
                 mapName = "InventoryLogin";
+                NPCManager.Instance.HideNpc();
                 InventoryUI.SetActive(false);
                 LoginUI.SetActive(true);
                 break;
