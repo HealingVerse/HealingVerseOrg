@@ -20,6 +20,13 @@ public class FirebaseBootstrap : MonoBehaviour
             DB = FirebaseFirestore.DefaultInstance;
             IsReady = true;
             Debug.Log("[Firebase] Ready");
+            if (Auth.CurrentUser != null)
+            {
+                Debug.Log("로그인 되어 있음");
+                Auth.SignOut();
+                Debug.Log("로그아웃을 진행합니다");
+            }
+            else Debug.Log("로그인 안되어 있음");
         }
         else
         {

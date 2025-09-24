@@ -83,4 +83,17 @@ public class PlayerDataTest : MonoBehaviour
     {
         return allContents.Except(completedContents).ToList();
     }
+
+    public void InitData()
+    {
+        completedContents = new List<string>();
+        recommendedContents = new List<string>();
+        scoreEE = 0;
+        scoreCY = 0;
+        scorePA = 0;
+        userID = "코드부기";
+        gameLevel = 0;
+        gameScore = 0;
+        OverCutOffCount = 0;
+    }
 }

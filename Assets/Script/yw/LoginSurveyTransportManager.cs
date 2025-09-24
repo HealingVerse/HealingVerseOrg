@@ -4,6 +4,7 @@ using UnityEngine.XR.Interaction.Toolkit.Locomotion.Teleportation;
 
 public class LoginSurveyTransportManager : MonoBehaviour
 {
+    public static LoginSurveyTransportManager Instance;
     [Header("XR")]
     public TeleportationProvider teleportProvider;
 
@@ -21,6 +22,8 @@ public class LoginSurveyTransportManager : MonoBehaviour
 
     private void Start()
     {
+        if (Instance == null) Instance = this;
+        else Destroy(gameObject);
         if (InventoryButton != null)
             InventoryButton.onClick.AddListener(() => Transport("Inventory"));
         if (InventoryEndButton != null)
@@ -34,7 +37,7 @@ public class LoginSurveyTransportManager : MonoBehaviour
         Transform target = null;
         string mapName = "";
 
-        switch (destination.ToLower())   // ¼Ò¹®ÀÚ·Î º¯È¯ÇØ¼­ ºñ±³ (´ë¼Ò¹®ÀÚ ¹«½Ã)
+        switch (destination.ToLower())   // ï¿½Ò¹ï¿½ï¿½Ú·ï¿½ ï¿½ï¿½È¯ï¿½Ø¼ï¿½ ï¿½ï¿½ (ï¿½ï¿½Ò¹ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½)
         {
             case "main":
                 target = MainSpawn;

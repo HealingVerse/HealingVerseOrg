@@ -87,6 +87,7 @@ public class LoginSystem : MonoBehaviour
                     UserDataLoader.Instance.GetcurrentSurveyScoreCY(),
                     UserDataLoader.Instance.GetcurrentSurveyScorePA());
                 }
+                LoginSurveyTransportManager.Instance.Transport("Main");
             }
         }
         else
@@ -104,6 +105,8 @@ public class LoginSystem : MonoBehaviour
         await UserDataLoader.Instance.SaveGameLevel(playerData.GetGameLevel());
         await UserDataLoader.Instance.SaveGameTotalScore(playerData.GetGameScore());
         AuthService.Instance.LogOut();
+        playerData.InitData();
+        LoginSurveyTransportManager.Instance.Transport("Login");
         logInUI.SetActive(true);
         logOutUI.SetActive(false);
     }
