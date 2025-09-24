@@ -36420,6 +36420,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 666434389000716937, guid: 90179820296d041439f504acfad2282e, type: 3}
+      propertyPath: rightHandPrimaryButton.m_Reference
+      value: 
+      objectReference: {fileID: 25623279784516444, guid: c348712bda248c246b8c49b3db54643f, type: 3}
+    - target: {fileID: 666434389000716937, guid: 90179820296d041439f504acfad2282e, type: 3}
       propertyPath: rightHandPrimaryButton.m_UseReference
       value: 1
       objectReference: {fileID: 0}
@@ -36465,7 +36469,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2159169768421233764, guid: 90179820296d041439f504acfad2282e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.3
+      value: 0.035
       objectReference: {fileID: 0}
     - target: {fileID: 2159169768421233764, guid: 90179820296d041439f504acfad2282e, type: 3}
       propertyPath: m_LocalPosition.z
