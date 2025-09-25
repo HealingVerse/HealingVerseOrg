@@ -1574,6 +1574,8 @@ MonoBehaviour:
   PlayButton: {fileID: 1615801484}
   NextButton: {fileID: 1759590498}
   SessionText: {fileID: 431333594}
+  StartImage: {fileID: 21300000, guid: e0cd4bae4d3ba9448ae4405c2c6a2ebf, type: 3}
+  StopImage: {fileID: 21300000, guid: 7d0e2c51f326f034bb2ac5081607bc85, type: 3}
 --- !u!114 &133196864
 MonoBehaviour:
   m_ObjectHideFlags: 0

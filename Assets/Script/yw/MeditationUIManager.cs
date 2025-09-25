@@ -41,7 +41,12 @@ public class MeditationUIManager : MonoBehaviour
 
     private void OnclickMainButton()
     {
-        ToggleSettings();    
+        ToggleSettings();
+    }
+
+    public void Hide()
+    {
+        MeditationUI.SetActive(false);
     }
 
     public void MeditationUIEnabled()

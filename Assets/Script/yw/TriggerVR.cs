@@ -107,7 +107,7 @@ public class TriggerVR : MonoBehaviour
         AIManager.Instance.HideAi();
         GuideManager.Instance.DisableGuide();
         MeditationUIManager.Instance.MeditationUIDisabled();
-        MeditationUIManager.Instance.ToggleSettings();
+        MeditationUIManager.Instance.Hide();
     }
 
     private IEnumerator SummonNpcAfterTeleport()

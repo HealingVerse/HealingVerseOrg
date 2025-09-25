@@ -10,10 +10,13 @@ public class SessionManager : MonoBehaviour
     [SerializeField] Button PlayButton;
     [SerializeField] Button NextButton;
     [SerializeField] TextMeshProUGUI SessionText;
+    [SerializeField] Sprite StartImage;
+    [SerializeField] Sprite StopImage;
 
     Kind selected = Kind.Min5;
     bool running;
     int lastShown = -1;
+    Image image;
 
     void Start()
     {
@@ -21,6 +24,9 @@ public class SessionManager : MonoBehaviour
         if (PlayButton) PlayButton.onClick.AddListener(OnPlay);
         if (NextButton) NextButton.onClick.AddListener(OnNext);
         UpdateLabelSelected();
+
+        image = PlayButton.GetComponent<Image>();
+        image.sprite = StartImage;
     }
 
     void Update()
@@ -57,8 +63,8 @@ public class SessionManager : MonoBehaviour
     void OnPlay()
     {
         if (GuideManager.Instance == null) return;
-        if (!running) { StartSelected(); running = true; }
-        else { GuideManager.Instance.StopSession(); running = false; UpdateLabelSelected(); }
+        if (!running) { StartSelected(); running = true; image.sprite = StopImage; }
+        else { GuideManager.Instance.StopSession(); running = false; UpdateLabelSelected(); image.sprite = StartImage; }
     }
 
     void StartSelected()
