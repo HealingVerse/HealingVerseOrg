@@ -17,7 +17,7 @@ public class NpcDialogueManagerFollowPlayer : MonoBehaviour
     private bool hasShownRecommendations = false;
     private bool isEndingSoon = false;
     public int playCount = 1;
-    private string animationName = "YourAnimationName";
+    private string animationName = "";
     private bool isAnimating = false;
 
     void Start()
