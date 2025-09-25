@@ -10,11 +10,11 @@ public class BreathManager : MonoBehaviour
     [SerializeField] private GameObject BreathObject;
     [SerializeField] private GameObject MainObject;
 
-    private bool isBreathing = false;   // ¼û½¬±â È°¼º ¿©ºÎ
-    private float elapsed = 0f;         // ½Ã°£ ´©Àû
-    private float cycleTime = 10f;      // ÇÑ ¹ø µéÀÌ¸¶½Ã°í ³»½¬´Â µ¥ °É¸®´Â ½Ã°£
+    private bool isBreathing = false;   // ìˆ¨ì‰¬ê¸° í™œì„± ì—¬ë¶€
+    private float elapsed = 0f;         // ì‹œê°„ ëˆ„ì 
+    private float cycleTime = 10f;      // í•œ ë²ˆ ë“¤ì´ë§ˆì‹œê³  ë‚´ì‰¬ëŠ” ë° ê±¸ë¦¬ëŠ” ì‹œê°„
 
-    // Ãß°¡: ¿ÜºÎ¿¡¼­ ÀĞ±â¸¸ °¡´É
+    // ì¶”ê°€: ì™¸ë¶€ì—ì„œ ì½ê¸°ë§Œ ê°€ëŠ¥
     public bool IsBreathing => isBreathing;
 
     private void Awake()
@@ -33,10 +33,10 @@ public class BreathManager : MonoBehaviour
 
         elapsed += Time.deltaTime;
 
-        // 0 ~ 1 ~ 0 ¼øÈ¯ÇÏ´Â ÆÄÇü (Mathf.SinÀ» 0~1·Î º¯È¯)
+        // 0 ~ 1 ~ 0 ìˆœí™˜í•˜ëŠ” íŒŒí˜• (Mathf.Sinì„ 0~1ë¡œ ë³€í™˜)
         float t = (Mathf.Sin((elapsed / cycleTime) * Mathf.PI * 2f) + 1f) / 2f;
 
-        // ÃÖ¼Ò 0.3¹è ~ ÃÖ´ë 1.2¹è
+        // ìµœì†Œ 0.3ë°° ~ ìµœëŒ€ 1.2ë°°
         float scale = Mathf.Lerp(0.3f, 1.2f, t);
 
         BreathObject.transform.localScale = new Vector3(scale, scale, scale);
@@ -50,12 +50,12 @@ public class BreathManager : MonoBehaviour
         {
             BreathObject.SetActive(true);
             if (MainObject) MainObject.SetActive(false);
-            GuideManager.Instance.setText("ÀÌÆåÆ®¿¡ ¸ÂÃç È£ÈíÇØº¸¼¼¿ä.");
-            elapsed = 0f; // ½Ã°£ ¸®¼Â
+            GuideManager.Instance.setText("ì´í™íŠ¸ì— ë§ì¶° í˜¸í¡í•´ë³´ì„¸ìš”.");
+            elapsed = 0f; // ì‹œê°„ ë¦¬ì…‹
         }
         else
         {
-            BreathObject.transform.localScale = Vector3.one; // ÃÊ±â Å©±â
+            BreathObject.transform.localScale = Vector3.one; // ì´ˆê¸° í¬ê¸°
             BreathObject.SetActive(false);
             if (MainObject) MainObject.SetActive(true);
             GuideManager.Instance.setText("");
@@ -65,7 +65,7 @@ public class BreathManager : MonoBehaviour
     public void SwitchEffect()
     {
         isBreathing = false;
-        BreathObject.transform.localScale = Vector3.one; // ÃÊ±â Å©±â
+        BreathObject.transform.localScale = Vector3.one; // ì´ˆê¸° í¬ê¸°
         BreathObject.SetActive(false);
         if (MainObject) MainObject.SetActive(true);
         GuideManager.Instance.setText("");
