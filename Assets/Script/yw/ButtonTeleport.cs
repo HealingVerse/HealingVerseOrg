@@ -9,7 +9,6 @@ public class ButtonTeleport : MonoBehaviour
 {
     [Header("XR")]
     public TeleportationProvider teleportProvider;
-    public PlayerMoveLogic PlayerMoveLogic;
 
     [Header("Destination")]
     public Transform spawnPoint;
@@ -53,39 +52,14 @@ public class ButtonTeleport : MonoBehaviour
         player.CompleteContent("명상");
 
         // 3) �Ϸ� �� ����
-        StartCoroutine(AfterTeleportFinalize());
+        AfterTeleportFinalize();
     }
 
-    private IEnumerator AfterTeleportFinalize()
+    private void AfterTeleportFinalize()
     {
-        var system = teleportProvider.system;
-        float t = 0f, timeout = 2f;
-
-        while (system != null && system.busy && t < timeout)
-        {
-            t += Time.deltaTime;
-            yield return null;
-        }
-        yield return null; // �� ������ ����
-
-        // 4) ������ ���� ��� ����
         MeditationMapManager.Instance.FinalizeSwitch(targetWorld);
-
-        if (spawnPoint.name == "SpawnMeditation")
-        {
-            PlayerMoveLogic.CanMove();
-        }
-
-        else
-        {
-            PlayerMoveLogic.StopMove();
-        }
-
-            // 5) ���̵带 ������ �������� �̵� (�÷��̾� ������ fallback���ε� ����)
-            GuideMoveManager.Instance.MoveGuideTo(targetWorld, spawnPoint);
+        GuideMoveManager.Instance.MoveGuideTo(targetWorld, spawnPoint);
         GuideManager.Instance.setText("명상");
-        
-
         isBusy = false;
         if (teleportButton) teleportButton.interactable = true;
     }

@@ -50,6 +50,7 @@ public class LoginSurveyTransportManager : MonoBehaviour
                 MapManager.instance.ActiveMap("InventoryLogin");
                 mapName = "InventoryLogin";
                 NPCManager.Instance.HideNpc();
+                MeditationMapManager.Instance.ApplySkybox(0);
                 InventoryUI.SetActive(true);
                 LoginUI.SetActive(false);
                 BGMManager.Instance.ChangeBGM(0);
@@ -59,6 +60,7 @@ public class LoginSurveyTransportManager : MonoBehaviour
                 MapManager.instance.ActiveMap("InventoryLogin");
                 mapName = "InventoryLogin";
                 NPCManager.Instance.HideNpc();
+                MeditationMapManager.Instance.ApplySkybox(0);
                 InventoryUI.SetActive(false);
                 LoginUI.SetActive(true);
                 BGMManager.Instance.ChangeBGM(0);

@@ -29,9 +29,9 @@ public class TriggerVR : MonoBehaviour
     }
 
     // 이벤트 시그니처에 맞게 작성
-    private void OnLocomotionEnded(LocomotionProvider provider)
+    void OnLocomotionEnded(LocomotionProvider provider)
     {
-        SummonNpcAfterTeleport();
+        StartCoroutine(SummonNpcAfterTeleport());
     }
 
     private void OnTriggerEnter(Collider other)
@@ -107,10 +107,12 @@ public class TriggerVR : MonoBehaviour
         AIManager.Instance.HideAi();
         GuideManager.Instance.DisableGuide();
         MeditationUIManager.Instance.MeditationUIDisabled();
+        MeditationUIManager.Instance.ToggleSettings();
     }
 
-    private void SummonNpcAfterTeleport()
+    private IEnumerator SummonNpcAfterTeleport()
     {
+        yield return new WaitForSeconds(0.1f);
         if (NpcAppear.Instance != null && NpcAppear.Instance.TryFindSummonSpot(out Vector3 pos))
         {
             NpcAppear.Instance.npc.transform.position = pos;

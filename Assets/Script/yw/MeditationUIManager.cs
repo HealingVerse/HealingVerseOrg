@@ -1,12 +1,14 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 using static ContentManager;
 
 public class MeditationUIManager : MonoBehaviour
 {
     public static MeditationUIManager Instance;
-    [SerializeField] private GameObject MeditationUI;
+    public GameObject MeditationUI;
     public InputActionProperty rightHandPrimaryButton;
+    public Button mainButton;
 
     private bool isEnabled;
 
@@ -14,6 +16,8 @@ public class MeditationUIManager : MonoBehaviour
     {
         if (Instance == null) Instance = this;
         else { Destroy(gameObject); return; }
+
+        mainButton.onClick.AddListener(OnclickMainButton);
     }
 
     void Start()
@@ -33,6 +37,11 @@ public class MeditationUIManager : MonoBehaviour
     {
         bool isActive = MeditationUI.activeSelf;
         MeditationUI.SetActive(!isActive);
+    }
+
+    private void OnclickMainButton()
+    {
+        ToggleSettings();    
     }
 
     public void MeditationUIEnabled()

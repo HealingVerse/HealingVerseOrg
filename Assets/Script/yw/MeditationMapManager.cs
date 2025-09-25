@@ -70,7 +70,7 @@ public class MeditationMapManager : MonoBehaviour
     }
 
     // --- Skybox 적용 로직 ---
-    private void ApplySkybox(MeditationWorld world)
+    public void ApplySkybox(MeditationWorld world)
     {
         if (!lookup.TryGetValue(world, out int idx)) return;
 

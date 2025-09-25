@@ -8,11 +8,13 @@ public class OptionManager : MonoBehaviour
     [SerializeField] private GameObject Option;
     [SerializeField] private Button soundButton;
     [SerializeField] private Button backButton;
+    [SerializeField] private Button InventoryButton;
+    [SerializeField] private Button LogOutButton;
     [SerializeField] private ContentManager content;
     [SerializeField] private InputActionProperty vrSettingButton;
 
     // Option/Content/OptionMain �Ʒ��� ���� ������Ʈ�� �巡��
-    [SerializeField] private GameObject loginUI;     // OptionMain/Login
+    [SerializeField] private GameObject logOutUI;     // OptionMain/Login
     [SerializeField] private GameObject inventoryUI; // OptionMain/Inventory
 
     void Awake()
@@ -25,7 +27,6 @@ public class OptionManager : MonoBehaviour
     void Start()
     {
         Option.SetActive(false);
-        RefreshAuthUIs(); // ���� �� �� �� ���� ����ȭ
     }
 
     void Update()
@@ -42,7 +43,6 @@ public class OptionManager : MonoBehaviour
         if (willShow)
         {
             Open(ContentManager.Option.Main); // ���� �� ���� ��
-            RefreshAuthUIs();                 // ������ ���� �α��� ���� �ݿ�
         }
     }
 
@@ -55,12 +55,16 @@ public class OptionManager : MonoBehaviour
     {
         soundButton.onClick.AddListener(() => Open(ContentManager.Option.Sound));
         backButton.onClick.AddListener(() => Open(ContentManager.Option.Main));
+        //InventoryButton.onClick.AddListener(() => ToggleSettings());
+        //LogOutButton.onClick.AddListener(() => ToggleSettings());
     }
 
     void OnDisable()
     {
         soundButton.onClick.RemoveAllListeners();
         backButton.onClick.RemoveAllListeners();
+        //InventoryButton.onClick.RemoveAllListeners();
+        //LogOutButton.onClick.RemoveAllListeners();
     }
 
     private void Open(ContentManager.Option opt)
@@ -76,7 +80,7 @@ public class OptionManager : MonoBehaviour
     private void RefreshAuthUIs()
     {
         bool loggedIn = (AuthService.Instance != null) && AuthService.Instance.IsLoggedIn();
-        // loginUI.SetActive(loggedIn);
+        logOutUI.SetActive(loggedIn);
         inventoryUI.SetActive(loggedIn);
     }
 }
