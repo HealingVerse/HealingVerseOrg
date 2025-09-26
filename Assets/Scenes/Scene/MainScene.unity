@@ -1518,7 +1518,6 @@ GameObject:
   - component: {fileID: 133196866}
   - component: {fileID: 133196867}
   - component: {fileID: 133196868}
-  - component: {fileID: 133196869}
   m_Layer: 0
   m_Name: MeditationGuide
   m_TagString: Untagged
@@ -1858,19 +1857,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1721093c21512dd43981929ec9e17cce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &133196869
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 133196859}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9359698d56d6f431cb86af0a8e47b5eb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  moveProvider: {fileID: 178331010073021844}
 --- !u!1 &150860194
 GameObject:
   m_ObjectHideFlags: 0
@@ -19508,6 +19494,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 688870774}
     m_Modifications:
+    - target: {fileID: 1063893930138721450, guid: 9601f7f54fc694a2e99f6d9aca035bad, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1063893930138721450, guid: 9601f7f54fc694a2e99f6d9aca035bad, type: 3}
+      propertyPath: moveProvider
+      value: 
+      objectReference: {fileID: 178331010073021844}
     - target: {fileID: 3058282336585818081, guid: 9601f7f54fc694a2e99f6d9aca035bad, type: 3}
       propertyPath: backBtn
       value: 
@@ -22050,6 +22044,26 @@ PrefabInstance:
     - target: {fileID: 4766924745790755054, guid: 9f5ba9f466eea4388991b23f7f2016bf, type: 3}
       propertyPath: StatusManager
       value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4766924745790755054, guid: 9f5ba9f466eea4388991b23f7f2016bf, type: 3}
+      propertyPath: allContents.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4766924745790755054, guid: 9f5ba9f466eea4388991b23f7f2016bf, type: 3}
+      propertyPath: 'allContents.Array.data[0]'
+      value: "\uBA85\uC0C1"
+      objectReference: {fileID: 0}
+    - target: {fileID: 4766924745790755054, guid: 9f5ba9f466eea4388991b23f7f2016bf, type: 3}
+      propertyPath: 'allContents.Array.data[1]'
+      value: "AI \uC0C1\uB2F4"
+      objectReference: {fileID: 0}
+    - target: {fileID: 4766924745790755054, guid: 9f5ba9f466eea4388991b23f7f2016bf, type: 3}
+      propertyPath: 'allContents.Array.data[2]'
+      value: "\uC131\uCDE8\uAC10 \uAC8C\uC784"
+      objectReference: {fileID: 0}
+    - target: {fileID: 4766924745790755054, guid: 9f5ba9f466eea4388991b23f7f2016bf, type: 3}
+      propertyPath: 'allContents.Array.data[3]'
+      value: "\uC790\uC5F0 \uC0B0\uCC45"
       objectReference: {fileID: 0}
     - target: {fileID: 7403570978786891312, guid: 9f5ba9f466eea4388991b23f7f2016bf, type: 3}
       propertyPath: m_Name
@@ -36576,6 +36590,10 @@ PrefabInstance:
     - target: {fileID: 3709095602811641078, guid: 90179820296d041439f504acfad2282e, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5312835231233732887, guid: 90179820296d041439f504acfad2282e, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6710045105974625453, guid: 90179820296d041439f504acfad2282e, type: 3}
       propertyPath: m_LocalRotation.w

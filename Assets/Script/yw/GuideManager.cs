@@ -46,8 +46,12 @@ public class GuideManager : MonoBehaviour
 
     void Awake()
     {
-        if (Instance == null) { Instance = this; DontDestroyOnLoad(gameObject); }
-        else { Destroy(gameObject); return; }
+        if (Instance == null) Instance = this;
+        else
+        {
+            Debug.Log("싱글톤 문제");
+            Destroy(gameObject);
+        }
     }
 
     private void Start()
