@@ -939,7 +939,7 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
@@ -2559,11 +2559,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6348769237635496617, guid: e118428f88d404495a5620e680c755e1, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.0025000002
+      value: 0.003
       objectReference: {fileID: 0}
     - target: {fileID: 6348769237635496617, guid: e118428f88d404495a5620e680c755e1, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.0029999998
+      value: 0.0035
       objectReference: {fileID: 0}
     - target: {fileID: 6348769237635496617, guid: e118428f88d404495a5620e680c755e1, type: 3}
       propertyPath: m_LocalScale.z
@@ -2583,19 +2583,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6348769237635496617, guid: e118428f88d404495a5620e680c755e1, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.94551784
+      value: 0.9990737
       objectReference: {fileID: 0}
     - target: {fileID: 6348769237635496617, guid: e118428f88d404495a5620e680c755e1, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.3255678
+      value: 0.043026544
       objectReference: {fileID: 0}
     - target: {fileID: 6348769237635496617, guid: e118428f88d404495a5620e680c755e1, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.0012542345
+      value: -0.000031163985
       objectReference: {fileID: 0}
     - target: {fileID: 6348769237635496617, guid: e118428f88d404495a5620e680c755e1, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.00043186697
+      value: 0.0007236258
       objectReference: {fileID: 0}
     - target: {fileID: 6348769237635496617, guid: e118428f88d404495a5620e680c755e1, type: 3}
       propertyPath: m_AnchoredPosition.x
@@ -2603,19 +2603,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6348769237635496617, guid: e118428f88d404495a5620e680c755e1, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -1.061
+      value: -1.34
       objectReference: {fileID: 0}
     - target: {fileID: 6348769237635496617, guid: e118428f88d404495a5620e680c755e1, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: 38
+      value: 4.932
       objectReference: {fileID: 0}
     - target: {fileID: 6348769237635496617, guid: e118428f88d404495a5620e680c755e1, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: -0.152
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6348769237635496617, guid: e118428f88d404495a5620e680c755e1, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
+      value: 0.083
       objectReference: {fileID: 0}
     - target: {fileID: 8390818512872786706, guid: e118428f88d404495a5620e680c755e1, type: 3}
       propertyPath: m_Name
@@ -16431,7 +16431,7 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
@@ -18896,7 +18896,7 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
@@ -24045,11 +24045,15 @@ PrefabInstance:
       objectReference: {fileID: 1231840428174972128}
     - target: {fileID: 9134230240779906609, guid: 018c3bf51d7a243de81aaae8e75a93bd, type: 3}
       propertyPath: eyeLevelOffset
-      value: 0.3
+      value: 0.28
       objectReference: {fileID: 0}
     - target: {fileID: 9134230240779906609, guid: 018c3bf51d7a243de81aaae8e75a93bd, type: 3}
       propertyPath: summonDistance
-      value: 3
+      value: 3.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 9134230240779906609, guid: 018c3bf51d7a243de81aaae8e75a93bd, type: 3}
+      propertyPath: maxInteractDistance
+      value: 4.5
       objectReference: {fileID: 0}
     - target: {fileID: 9134230240779906609, guid: 018c3bf51d7a243de81aaae8e75a93bd, type: 3}
       propertyPath: interactAction.m_Reference
@@ -25004,7 +25008,7 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
@@ -27807,7 +27811,7 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
