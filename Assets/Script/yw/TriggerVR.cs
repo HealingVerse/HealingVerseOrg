@@ -42,6 +42,8 @@ public class TriggerVR : MonoBehaviour
         // 목적지 맵 먼저 ON
         MapManager.instance.ActiveMap(spawnPoint.name);
 
+
+
         // 텔레포트 요청
         var request = new TeleportRequest
         {
@@ -112,7 +114,7 @@ public class TriggerVR : MonoBehaviour
 
     private IEnumerator SummonNpcAfterTeleport()
     {
-        yield return new WaitForSeconds(0.1f);
+        yield return new WaitForSeconds(1.0f);
         if (NpcAppear.Instance != null && NpcAppear.Instance.TryFindSummonSpot(out Vector3 pos))
         {
             NpcAppear.Instance.npc.transform.position = pos;
