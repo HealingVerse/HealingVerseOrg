@@ -3068,6 +3068,14 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -191
       objectReference: {fileID: 0}
+    - target: {fileID: 984844337642891373, guid: 1a8aa327fa17d8344aeb652c5f129bcf, type: 3}
+      propertyPath: snapTurnProvider
+      value: 
+      objectReference: {fileID: 3730759791743434989}
+    - target: {fileID: 984844337642891373, guid: 1a8aa327fa17d8344aeb652c5f129bcf, type: 3}
+      propertyPath: continuousMoveProvider
+      value: 
+      objectReference: {fileID: 178331010073021844}
     - target: {fileID: 1223060919699809793, guid: 1a8aa327fa17d8344aeb652c5f129bcf, type: 3}
       propertyPath: m_fontColor.b
       value: 1
@@ -3203,6 +3211,14 @@ PrefabInstance:
     - target: {fileID: 3911086557497173343, guid: 1a8aa327fa17d8344aeb652c5f129bcf, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4294967295
+      objectReference: {fileID: 0}
+    - target: {fileID: 4052167445515065503, guid: 1a8aa327fa17d8344aeb652c5f129bcf, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.13
+      objectReference: {fileID: 0}
+    - target: {fileID: 4052167445515065503, guid: 1a8aa327fa17d8344aeb652c5f129bcf, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.16
       objectReference: {fileID: 0}
     - target: {fileID: 4702203022626908179, guid: 1a8aa327fa17d8344aeb652c5f129bcf, type: 3}
       propertyPath: m_fontSize
@@ -19419,7 +19435,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6569005475242535955, guid: 1b1b5f783c20ac84095040d9ee37817e, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -23182,7 +23198,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8929053130828221780, guid: 071b914f13180774fb050346296a2e68, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 8282167014291453086, guid: 071b914f13180774fb050346296a2e68, type: 3}
