@@ -30,7 +30,7 @@ public class MeditationUIManager : MonoBehaviour
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.F1) && isEnabled) ToggleSettings();
-        else if (rightHandPrimaryButton.action.WasPressedThisFrame()) ToggleSettings();
+        else if (rightHandPrimaryButton.action.WasPressedThisFrame() && isEnabled) ToggleSettings();
     }
 
     public void ToggleSettings()
