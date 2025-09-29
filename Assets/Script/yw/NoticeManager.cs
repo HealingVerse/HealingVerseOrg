@@ -45,7 +45,7 @@ public class NoticeManager : MonoBehaviour
     [SerializeField] private Sprite ClickedInformationImage;
     Image buttonImage;
 
-    void Start()
+    void Awake()
     {
         InformationButton.onClick.AddListener(OnClickInformationButton);
 

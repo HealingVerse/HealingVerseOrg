@@ -8,7 +8,7 @@ public class MapManager : MonoBehaviour
     [Header("Maps")]
     [SerializeField] private GameObject[] maps;
 
-    // SpawnPoint ÀÌ¸§ ¡æ Map index ¸ÅÇÎ
+    // SpawnPoint ï¿½Ì¸ï¿½ ï¿½ï¿½ Map index ï¿½ï¿½ï¿½ï¿½
     private Dictionary<string, int> mapLookup = new Dictionary<string, int>();
 
     void Awake()
@@ -16,8 +16,8 @@ public class MapManager : MonoBehaviour
         if (instance == null) instance = this;
         else { Destroy(gameObject); return; }
 
-        // ÀÌ¸§ ¸ÅÇÎ ÃÊ±âÈ­
-        // ¼ø¼­: 0=·Îºñ, 1=AI, 2=Meditation, 3=Game 4=InventoryLogin(ÇÁ·ÎÁ§Æ® ¸Â°Ô ¼öÁ¤ °¡´É)
+        // ï¿½Ì¸ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ê±ï¿½È­
+        // ï¿½ï¿½ï¿½ï¿½: 0=ï¿½Îºï¿½, 1=AI, 2=Meditation, 3=Game 4=InventoryLogin(ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ® ï¿½Â°ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½)
         mapLookup["MainSpawn"] = 0;
         mapLookup["SpawnAI"] = 1;
         mapLookup["SpawnMeditation"] = 2;
@@ -27,7 +27,7 @@ public class MapManager : MonoBehaviour
 
     void Start()
     {
-        // Ã¹ ¸Ê¸¸ ÄÑ°í ³ª¸ÓÁö´Â ²û
+        // Ã¹ ï¿½Ê¸ï¿½ ï¿½Ñ°ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½
         if (maps != null && maps.Length > 0)
         {
             maps[4].SetActive(true);
@@ -37,7 +37,7 @@ public class MapManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ¸ñÀûÁö ¸Ê¸¸ È°¼ºÈ­(ÅÚ·¹Æ÷Æ® Á÷Àü)
+    /// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê¸ï¿½ È°ï¿½ï¿½È­(ï¿½Ú·ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½)
     /// </summary>
     public void ActiveMap(string spawnPointName)
     {
@@ -53,7 +53,7 @@ public class MapManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ¸ñÀûÁö Á¦¿Ü ³ª¸ÓÁö ºñÈ°¼ºÈ­(ÅÚ·¹Æ÷Æ® ¿Ï·á ÈÄ)
+    /// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½È°ï¿½ï¿½È­(ï¿½Ú·ï¿½ï¿½ï¿½Æ® ï¿½Ï·ï¿½ ï¿½ï¿½)
     /// </summary>
     public void DestroyMap(string spawnPointName)
     {
