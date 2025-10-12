@@ -4,14 +4,13 @@ using UnityEngine.UI;
 using TMPro;
 using System.Collections;
 
-public class NarrationManager : MonoBehaviour
+public class NarrationManager : MonoBehaviour, GuideManagerInterface
 {
     [Header("References")]
-    [SerializeField] private BreathManager breathManager;
     [SerializeField] private AudioSource audioSource;        // mp3가 붙은 AudioSource
     [SerializeField] private Button narrationButton;         // (선택) 토글 버튼
     [SerializeField] private TextMeshProUGUI guideText;      // 자막
-    [SerializeField] private CanvasGroup guidePanel;         // 페이드(선택)
+  
 
     [Header("UI Options")]
     [SerializeField] private bool useFade = true;
@@ -63,7 +62,6 @@ public class NarrationManager : MonoBehaviour
     {
         if (!audioSource) audioSource = GetComponent<AudioSource>();
         if (narrationButton) narrationButton.onClick.AddListener(Toggle);
-        if (guidePanel) guidePanel.alpha = 0f;
         if (guideText) guideText.text = "";
         if (audioSource) audioSource.loop = loop;   // AudioSource와 동기화
 
@@ -98,7 +96,7 @@ public class NarrationManager : MonoBehaviour
 
         // 루프 OFF이면 끝에서 정지
         if (!loop && !audioSource.isPlaying && audioSource.time >= audioSource.clip.length - 0.01f)
-            StopPlay();
+            Stop();
     }
 
     int ValidCount()
@@ -135,56 +133,38 @@ public class NarrationManager : MonoBehaviour
 
     void ApplyLine(string s)
     {
-        if (!useFade || guidePanel == null)
-        {
             if (guideText) guideText.text = s;
-            return;
-        }
-        if (fadeCo != null) StopCoroutine(fadeCo);
-        fadeCo = StartCoroutine(FadeSwap(s));
     }
 
-    IEnumerator FadeSwap(string s)
-    {
-        float t = 0f, start = guidePanel.alpha;
-        while (t < fadeSec) { t += Time.deltaTime; guidePanel.alpha = Mathf.Lerp(start, 0f, t / fadeSec); yield return null; }
-        guidePanel.alpha = 0f;
-
-        if (guideText) guideText.text = s;
-        if (string.IsNullOrEmpty(s)) yield break;
-
-        t = 0f; start = guidePanel.alpha;
-        while (t < fadeSec) { t += Time.deltaTime; guidePanel.alpha = Mathf.Lerp(start, 1f, t / fadeSec); yield return null; }
-        guidePanel.alpha = 1f;
-    }
-
-    public void Toggle() { if (playing) StopPlay(); else PlayFromStart(); }
+    public void Toggle() { if (playing) Stop(); else Play(); }
     public void SetLoop(bool on) { loop = on; if (audioSource) audioSource.loop = loop; }
 
-    public void PlayFromStart()
+    public void Play()
     {
         if (audioSource == null || audioSource.clip == null)
         {
             Debug.LogWarning("[Narration] AudioSource 또는 클립이 없음");
             return;
         }
+
+        GuideManager.Instance.NarrationCondition();
+        GuideManager.Instance.StartNarrationExclusive();
         playing = true;
         idx = -1;
         lastTime = 0f;
         if (guideText) guideText.text = "";
-        if (guidePanel) guidePanel.alpha = 0f;
 
         audioSource.loop = loop;
         audioSource.time = 0f;
         audioSource.Play();
     }
 
-    public void StopPlay()
+    public void Stop()
     {
+        GuideManager.Instance.NarrationCondition();
         playing = false;
         if (audioSource) audioSource.Stop();
         if (clearTextOnStop && guideText) guideText.text = "";
-        if (guidePanel) guidePanel.alpha = 0f;
         idx = -1;
         lastTime = 0f;
     }
@@ -193,7 +173,6 @@ public class NarrationManager : MonoBehaviour
     {
         idx = -1;
         if (guideText) guideText.text = "";
-        if (guidePanel) guidePanel.alpha = 0f;
     }
 
     void OnValidate()

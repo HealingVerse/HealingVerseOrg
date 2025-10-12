@@ -1587,36 +1587,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 99f6b308fc241ff4880c823d4a856393, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  GuideObject: {fileID: 133196859}
-  shortProfile:
-    inhale: 4
-    hold: 2
-    exhale: 4
-    narrationOn: 1
-    breathOn: 1
-    durationSec: 300
-  longProfile:
-    inhale: 5
-    hold: 2
-    exhale: 5
-    narrationOn: 1
-    breathOn: 1
-    durationSec: 600
-  freeProfile:
-    inhale: 4
-    hold: 2
-    exhale: 4
-    narrationOn: 1
-    breathOn: 1
-    durationSec: -1
-  narration: {fileID: 133196867}
-  breathManager: {fileID: 133196861}
-  autoStartGuideOnSessionStart: 0
-  stopGuideOnSessionStop: 1
-  guideLoopDefault: 1
   textObject: {fileID: 548710559}
-  MainEffect: {fileID: 0}
-  BreathEffect: {fileID: 0}
 --- !u!114 &133196865
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1754,11 +1725,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11cda6a2beb23cd4aa87554ba176eb40, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  breathManager: {fileID: 0}
   audioSource: {fileID: 133196866}
   narrationButton: {fileID: 1573486440}
   guideText: {fileID: 548710559}
-  guidePanel: {fileID: 0}
   useFade: 1
   fadeSec: 0.25
   clearTextOnStop: 1
