@@ -38,6 +38,13 @@ public class GuideManager : MonoBehaviour
         gameObject.SetActive(false);
     }
 
+    public void EndSession()
+    {
+        narration?.Stop();
+        breathManager?.Stop();
+        setText("세션이 종료되었습니다.");
+    }
+
     public void StartNarrationExclusive()
     {
         if (isBreath) breathManager?.Stop();

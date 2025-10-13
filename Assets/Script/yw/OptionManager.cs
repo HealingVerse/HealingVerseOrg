@@ -10,6 +10,7 @@ public class OptionManager : MonoBehaviour
     [SerializeField] private Button backButton;
     [SerializeField] private Button InventoryButton;
     [SerializeField] private Button LogOutButton;
+    [SerializeField] private Button ControllButton;
     [SerializeField] private ContentManager content;
     [SerializeField] private InputActionProperty vrSettingButton;
 
@@ -55,16 +56,14 @@ public class OptionManager : MonoBehaviour
     {
         soundButton.onClick.AddListener(() => Open(ContentManager.Option.Sound));
         backButton.onClick.AddListener(() => Open(ContentManager.Option.Main));
-        //InventoryButton.onClick.AddListener(() => ToggleSettings());
-        //LogOutButton.onClick.AddListener(() => ToggleSettings());
+        ControllButton.onClick.AddListener(() => Open(ContentManager.Option.Controller));
     }
 
     void OnDisable()
     {
         soundButton.onClick.RemoveAllListeners();
         backButton.onClick.RemoveAllListeners();
-        //InventoryButton.onClick.RemoveAllListeners();
-        //LogOutButton.onClick.RemoveAllListeners();
+        ControllButton.onClick.RemoveAllListeners();
     }
 
     private void Open(ContentManager.Option opt)
@@ -73,10 +72,9 @@ public class OptionManager : MonoBehaviour
         backButton.gameObject.SetActive(opt != ContentManager.Option.Main);
 
         if (opt == ContentManager.Option.Main)
-            RefreshAuthUIs(); // ���� ���� ���� ����ȭ
+            RefreshAuthUIs();
     }
 
-    // �� �ٽ�: �α��� ���θ����� �� UI�� ���
     private void RefreshAuthUIs()
     {
         bool loggedIn = (AuthService.Instance != null) && AuthService.Instance.IsLoggedIn();

@@ -47,6 +47,7 @@ public class BreathManager : MonoBehaviour, GuideManagerInterface
 
     public void Toggle()
     {
+        Debug.Log("Breath Clicked");
         if (isBreathing) Stop();
         else Play();
     }
@@ -70,10 +71,5 @@ public class BreathManager : MonoBehaviour, GuideManagerInterface
         BreathObject.SetActive(false);
         MainObject.SetActive(true);
         GuideManager.Instance.setText("");
-    }
-
-    private void OnDisable()
-    {
-        if (BreathButton) BreathButton.onClick.RemoveListener(Toggle);
     }
 }

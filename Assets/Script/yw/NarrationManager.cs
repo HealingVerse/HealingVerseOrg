@@ -136,7 +136,7 @@ public class NarrationManager : MonoBehaviour, GuideManagerInterface
             if (guideText) guideText.text = s;
     }
 
-    public void Toggle() { if (playing) Stop(); else Play(); }
+    public void Toggle() { Debug.Log("narration clicked");  if (playing) Stop(); else Play(); }
     public void SetLoop(bool on) { loop = on; if (audioSource) audioSource.loop = loop; }
 
     public void Play()

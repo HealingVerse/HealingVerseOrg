@@ -5,6 +5,8 @@ using UnityEngine.UI;
 
 public class SessionManager : MonoBehaviour
 {
+
+    public static SessionManager Instance;
     public enum Kind { Min5 = 0, Min10 = 1, Free = 2 }
 
     [SerializeField] Button BackButton;
@@ -21,6 +23,8 @@ public class SessionManager : MonoBehaviour
 
     void Awake()
     {
+        if (Instance == null) Instance = this;
+        else { Destroy(gameObject); return; }
         if (BackButton) BackButton.onClick.AddListener(Back);
         if (PlayButton) PlayButton.onClick.AddListener(Play);
         if (NextButton) NextButton.onClick.AddListener(Next);
@@ -69,6 +73,18 @@ public class SessionManager : MonoBehaviour
         selected = (Kind)(((int)selected + 3 - 1) % 3);
         sessionTime = setTime(selected);
         UpdateLabelSelected();   
+        if(selected == Kind.Min5)
+        {
+            GuideManager.Instance.setText("5분 세션이 선택되었습니다.");
+        }
+        else if (selected == Kind.Min10)
+        {
+            GuideManager.Instance.setText("10분 세션이 선택되었습니다.");
+        }
+        else
+        {
+            GuideManager.Instance.setText("자유 세션이 선택되었습니다.");
+        }
     }
 
     // 세션 시간 조정 컨트롤러 이후 버튼
@@ -77,6 +93,18 @@ public class SessionManager : MonoBehaviour
         selected = (Kind)(((int)selected + 1) % 3);
         sessionTime = setTime(selected);
         UpdateLabelSelected();
+        if (selected == Kind.Min5)
+        {
+            GuideManager.Instance.setText("5분 세션이 선택되었습니다.");
+        }
+        else if (selected == Kind.Min10)
+        {
+            GuideManager.Instance.setText("10분 세션이 선택되었습니다.");
+        }
+        else
+        {
+            GuideManager.Instance.setText("자유 세션이 선택되었습니다.");
+        }
     }
 
     // 세션 시작 로직
@@ -86,6 +114,7 @@ public class SessionManager : MonoBehaviour
 
         if (isRunning)
         {
+            GuideManager.Instance.setText("세션이 중지되었습니다.");
             NextButton.interactable = true;
             BackButton.interactable = true;
             isRunning = false;
@@ -94,6 +123,7 @@ public class SessionManager : MonoBehaviour
         }
         else
         {
+            GuideManager.Instance.setText("세션을 시작했습니다.");
             NextButton.interactable = false;
             BackButton.interactable = false;
             isRunning = true;
@@ -107,7 +137,7 @@ public class SessionManager : MonoBehaviour
     }
 
     // 세션 마무리 로직
-    void End()
+    public void End()
     {
         isRunning = false;
         image.sprite = StartImage;
@@ -118,7 +148,7 @@ public class SessionManager : MonoBehaviour
         UpdateLabelSelected();
 
         //세션 종료 시 GuideManager 알려서 후처리
-
+        GuideManager.Instance.EndSession();
     }
 
     void UpdateLabelSelected()

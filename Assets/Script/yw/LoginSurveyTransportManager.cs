@@ -54,6 +54,7 @@ public class LoginSurveyTransportManager : MonoBehaviour
                 InventoryUI.SetActive(true);
                 LoginUI.SetActive(false);
                 BGMManager.Instance.ChangeBGM(0);
+                OptionManager.Instance.HideOption();
                 break;
             case "login":
                 target = InventoryLoginSpawn;

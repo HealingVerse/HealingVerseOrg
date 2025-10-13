@@ -59,8 +59,11 @@ public class ButtonTeleport : MonoBehaviour
     {
         MeditationMapManager.Instance.FinalizeSwitch(targetWorld);
         GuideMoveManager.Instance.MoveGuideTo(targetWorld, spawnPoint);
-        GuideManager.Instance.setText("명상");
         isBusy = false;
         if (teleportButton) teleportButton.interactable = true;
+        if(targetWorld == MeditationWorld.Base)
+        {
+            SessionManager.Instance.End();
+        }
     }
 }
