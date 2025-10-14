@@ -67,7 +67,7 @@ public class SessionManager : MonoBehaviour
         }
     }
 
-    // ¼¼¼Ç ½Ã°£ Á¶Á¤ ÄÁÆ®·Ñ·¯ ÀÌÀü ¹öÆ°
+    // ì„¸ì…˜ ì‹œê°„ ì¡°ì • ì»¨íŠ¸ë¡¤ëŸ¬ ì´ì „ ë²„íŠ¼
     void Back()
     {
         selected = (Kind)(((int)selected + 3 - 1) % 3);
@@ -75,19 +75,19 @@ public class SessionManager : MonoBehaviour
         UpdateLabelSelected();   
         if(selected == Kind.Min5)
         {
-            GuideManager.Instance.setText("5ºĞ ¼¼¼ÇÀÌ ¼±ÅÃµÇ¾ú½À´Ï´Ù.");
+            GuideManager.Instance.setText("5ë¶„ ì„¸ì…˜ì´ ì„ íƒë˜ì—ˆìŠµë‹ˆë‹¤.");
         }
         else if (selected == Kind.Min10)
         {
-            GuideManager.Instance.setText("10ºĞ ¼¼¼ÇÀÌ ¼±ÅÃµÇ¾ú½À´Ï´Ù.");
+            GuideManager.Instance.setText("10ë¶„ ì„¸ì…˜ì´ ì„ íƒë˜ì—ˆìŠµë‹ˆë‹¤.");
         }
         else
         {
-            GuideManager.Instance.setText("ÀÚÀ¯ ¼¼¼ÇÀÌ ¼±ÅÃµÇ¾ú½À´Ï´Ù.");
+            GuideManager.Instance.setText("ììœ  ì„¸ì…˜ì´ ì„ íƒë˜ì—ˆìŠµë‹ˆë‹¤.");
         }
     }
 
-    // ¼¼¼Ç ½Ã°£ Á¶Á¤ ÄÁÆ®·Ñ·¯ ÀÌÈÄ ¹öÆ°
+    // ì„¸ì…˜ ì‹œê°„ ì¡°ì • ì»¨íŠ¸ë¡¤ëŸ¬ ì´í›„ ë²„íŠ¼
     void Next()
     {
         selected = (Kind)(((int)selected + 1) % 3);
@@ -95,26 +95,26 @@ public class SessionManager : MonoBehaviour
         UpdateLabelSelected();
         if (selected == Kind.Min5)
         {
-            GuideManager.Instance.setText("5ºĞ ¼¼¼ÇÀÌ ¼±ÅÃµÇ¾ú½À´Ï´Ù.");
+            GuideManager.Instance.setText("5ë¶„ ì„¸ì…˜ì´ ì„ íƒë˜ì—ˆìŠµë‹ˆë‹¤.");
         }
         else if (selected == Kind.Min10)
         {
-            GuideManager.Instance.setText("10ºĞ ¼¼¼ÇÀÌ ¼±ÅÃµÇ¾ú½À´Ï´Ù.");
+            GuideManager.Instance.setText("10ë¶„ ì„¸ì…˜ì´ ì„ íƒë˜ì—ˆìŠµë‹ˆë‹¤.");
         }
         else
         {
-            GuideManager.Instance.setText("ÀÚÀ¯ ¼¼¼ÇÀÌ ¼±ÅÃµÇ¾ú½À´Ï´Ù.");
+            GuideManager.Instance.setText("ììœ  ì„¸ì…˜ì´ ì„ íƒë˜ì—ˆìŠµë‹ˆë‹¤.");
         }
     }
 
-    // ¼¼¼Ç ½ÃÀÛ ·ÎÁ÷
+    // ì„¸ì…˜ ì‹œì‘ ë¡œì§
     void Play()
     {
         if(selected == Kind.Free) return;
 
         if (isRunning)
         {
-            GuideManager.Instance.setText("¼¼¼ÇÀÌ ÁßÁöµÇ¾ú½À´Ï´Ù.");
+            GuideManager.Instance.setText("ì„¸ì…˜ì´ ì¤‘ì§€ë˜ì—ˆìŠµë‹ˆë‹¤.");
             NextButton.interactable = true;
             BackButton.interactable = true;
             isRunning = false;
@@ -123,7 +123,7 @@ public class SessionManager : MonoBehaviour
         }
         else
         {
-            GuideManager.Instance.setText("¼¼¼ÇÀ» ½ÃÀÛÇß½À´Ï´Ù.");
+            GuideManager.Instance.setText("ì„¸ì…˜ì„ ì‹œì‘í–ˆìŠµë‹ˆë‹¤.");
             NextButton.interactable = false;
             BackButton.interactable = false;
             isRunning = true;
@@ -136,7 +136,7 @@ public class SessionManager : MonoBehaviour
         }
     }
 
-    // ¼¼¼Ç ¸¶¹«¸® ·ÎÁ÷
+    // ì„¸ì…˜ ë§ˆë¬´ë¦¬ ë¡œì§
     public void End()
     {
         isRunning = false;
@@ -147,7 +147,7 @@ public class SessionManager : MonoBehaviour
         sessionTime = setTime(selected);
         UpdateLabelSelected();
 
-        //¼¼¼Ç Á¾·á ½Ã GuideManager ¾Ë·Á¼­ ÈÄÃ³¸®
+        //ì„¸ì…˜ ì¢…ë£Œ ì‹œ GuideManager ì•Œë ¤ì„œ í›„ì²˜ë¦¬
         GuideManager.Instance.EndSession();
     }
 
