@@ -41313,6 +41313,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4278286976247629231, guid: 90179820296d041439f504acfad2282e, type: 3}
+      propertyPath: m_MoveSpeed
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 4841687796599501928, guid: 90179820296d041439f504acfad2282e, type: 3}
       propertyPath: m_IsActive
       value: 1
@@ -41404,6 +41408,10 @@ PrefabInstance:
     - target: {fileID: 8782238893574011683, guid: 90179820296d041439f504acfad2282e, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8815565662212652302, guid: 90179820296d041439f504acfad2282e, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8992500633897174707, guid: 90179820296d041439f504acfad2282e, type: 3}
       propertyPath: m_LocalPosition.y
