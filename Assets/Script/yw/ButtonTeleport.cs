@@ -64,6 +64,11 @@ public class ButtonTeleport : MonoBehaviour
         if(targetWorld == MeditationWorld.Base)
         {
             SessionManager.Instance.End();
+            PlayerMoveLogic.Instance.CanMove();
+        }
+        else
+        {
+            PlayerMoveLogic.Instance.StopMove();
         }
     }
 }

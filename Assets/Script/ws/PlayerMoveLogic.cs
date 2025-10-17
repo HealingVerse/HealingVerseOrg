@@ -4,7 +4,7 @@ using UnityEngine.XR.Interaction.Toolkit.Locomotion.Movement;
 public class PlayerMoveLogic : MonoBehaviour
 {
 
-    private static PlayerMoveLogic Instance;
+    public static PlayerMoveLogic Instance;
     public ContinuousMoveProvider moveProvider;
 
     void Awake()
