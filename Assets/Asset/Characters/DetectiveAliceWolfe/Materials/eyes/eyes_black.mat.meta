@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 60057a5b5e4bdd94492091fea41be9c4
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 195953
+  packageName: Detective Alice - 3D Stylized Humanoid Character
+  packageVersion: 1.1
+  assetPath: Assets/Characters/DetectiveAliceWolfe/Materials/eyes/eyes_black.mat
+  uploadId: 439187

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "481846232335",
+    "project_id": "healingverse",
+    "storage_bucket": "healingverse.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:481846232335:android:cda63e6a39ab8d20b6aa7a",
+        "android_client_info": {
+          "package_name": "com.defaultcompany.healingverse.vr"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCMnsUVmMUKm2l-wlw7h3QUicFCLqoJ7wA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
